@@ -1,0 +1,134 @@
+{
+  "bot_version": "V3-7",
+  "symbol": "BTCUSDT",
+  "leverage": 10,
+  "updated_at": "2026-11-29T10:27:56Z",
+  "updated_at_kst": "2026-11-29 19:27:56",
+  "btcPrice": 58409.0,
+  "btcChange": "-1.58%",
+  "cleanupStatus": "정상 작동중",
+  "accounts": {
+    "dad": {
+      "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
+      "total": 1394.78,
+      "avail": 1253.24,
+      "compounding": 139.48,
+      "realizedPnl": 8.73,
+      "realizedPct": "+0.63%",
+      "winText": "오늘 3승 0패 · 승률 100%",
+      "chartCum": "+0.00% (+$0.00)",
+      "chartSeries": [
+        {
+          "date": "11-29",
+          "bal": 1394.78,
+          "pct": 0.0
+        }
+      ]
+    },
+    "son": {
+      "label": "아들 계좌 · 서브 연동 (USDT)",
+      "total": 0.0,
+      "avail": 0.0,
+      "compounding": 0.0,
+      "realizedPnl": 0.0,
+      "realizedPct": "0.00%",
+      "winText": "연동 대기중",
+      "chartCum": "0.00% ($0.00)",
+      "chartSeries": []
+    },
+    "daughter": {
+      "label": "딸 계좌 · 서브 연동 (USDT)",
+      "total": 0.0,
+      "avail": 0.0,
+      "compounding": 0.0,
+      "realizedPnl": 0.0,
+      "realizedPct": "0.00%",
+      "winText": "연동 대기중",
+      "chartCum": "0.00% ($0.00)",
+      "chartSeries": []
+    }
+  },
+  "position": {
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.024 BTC",
+    "unrealized": "+$18.53",
+    "unrealizedPositive": true,
+    "entryBeText": "진입 59,181.0 · SL 0.0",
+    "tpSteps": [
+      {
+        "label": "TP1 +8% 대기",
+        "done": false
+      },
+      {
+        "label": "TP2 전환선 대기",
+        "done": false
+      },
+      {
+        "label": "TP3 구름대 대기",
+        "done": false
+      }
+    ]
+  },
+  "dailyBias": {
+    "text": "SHORT ONLY",
+    "color": "rose",
+    "score": "score -2",
+    "voters": "합의 기둥: Elliott+Ichi (2/3)",
+    "elliott": {
+      "vote": "-1",
+      "type": "bear",
+      "desc": "BEARISH 22 major swings (LL+LH)"
+    },
+    "harmonic": {
+      "vote": "0",
+      "type": "neutral",
+      "desc": "NO PRZ/EXT (L-H-L)"
+    },
+    "ichi": {
+      "vote": "-1",
+      "type": "bear",
+      "desc": "4/4: FwdCld=S,TK=S,Tenkan=S,Chikou=S"
+    }
+  },
+  "srMap": {
+    "blocked": false,
+    "badge": "S/R 가드: 안전 (돌파 구간)",
+    "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
+    "cloudBot": "$79,842.2",
+    "cloudTop": "$81,147.2",
+    "kijun": "$68,157.4"
+  },
+  "m1Filters": {
+    "statusText": "시그널 대기중",
+    "statusColor": "slate",
+    "items": [
+      {
+        "name": "일봉 2-of-3 바이어스 필터",
+        "val": "SHORT ONLY",
+        "ok": true
+      },
+      {
+        "name": "단기 이평 배열 (MA 2·4·8·16·32)",
+        "val": "수렴/혼조",
+        "ok": false
+      },
+      {
+        "name": "1분봉 일목 구름대 & 전환/기준선",
+        "val": "구름 하단 이탈",
+        "ok": true
+      },
+      {
+        "name": "거래량 필터 (Vol > MA20 × 0.9)",
+        "val": "0.52x 미달",
+        "ok": false
+      },
+      {
+        "name": "순매수 체결강도 (CVD vs MA20)",
+        "val": "매도 우위 (-)",
+        "ok": true
+      }
+    ]
+  },
+  "logs": []
+}
