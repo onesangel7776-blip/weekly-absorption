@@ -1,73 +1,73 @@
 {
-  "date": "D2026-11-30",
-  "balance": 50385.82,
+  "date": "D2026-12-01",
+  "balance": 49927.66,
   "max_tickers": 5,
   "best_tf_per_ticker": {
-    "MET": {
-      "tf": "1m",
-      "score": 112.2,
-      "entry": 22.22,
-      "sl": 21.84,
-      "tp1": 22.05,
-      "tp2": 22.21,
-      "tp3": 22.36,
+    "XLF": {
+      "tf": "2m",
+      "score": 110.1,
+      "entry": 38.18,
+      "sl": 37.65,
+      "tp1": 37.97,
+      "tp2": 38.18,
+      "tp3": 38.45,
       "side": "LONG",
       "pnl": null
     },
-    "MBT": {
-      "tf": "1m",
-      "score": 109.9,
-      "entry": 42.29,
-      "sl": 43.08,
-      "tp1": 42.53,
-      "tp2": 42.27,
-      "tp3": 42.05,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "MYM": {
+    "M6B": {
       "tf": "3m",
-      "score": 109.2,
-      "entry": 38.54,
-      "sl": 39.06,
-      "tp1": 38.8,
-      "tp2": 38.5,
-      "tp3": 39.02,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "TLT": {
-      "tf": "1m",
-      "score": 107.2,
-      "entry": 88.47,
-      "sl": 88.93,
-      "tp1": 88.49,
-      "tp2": 88.3,
-      "tp3": 88.15,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "GDX": {
-      "tf": "1m",
       "score": 108.6,
-      "entry": 32.24,
-      "sl": 32.76,
-      "tp1": 32.52,
-      "tp2": 32.27,
-      "tp3": 32.61,
+      "entry": 1.2,
+      "sl": 0.84,
+      "tp1": 1.04,
+      "tp2": 1.2,
+      "tp3": 1.22,
+      "side": "LONG",
+      "pnl": null
+    },
+    "M2K2": {
+      "tf": "1m",
+      "score": 108.7,
+      "entry": 18.89,
+      "sl": 19.46,
+      "tp1": 19.2,
+      "tp2": 18.89,
+      "tp3": 18.81,
       "side": "SHORT",
+      "pnl": null
+    },
+    "MGC": {
+      "tf": "3m",
+      "score": 107.9,
+      "entry": 32.36,
+      "sl": 31.68,
+      "tp1": 32.02,
+      "tp2": 32.38,
+      "tp3": 32.09,
+      "side": "LONG",
+      "pnl": null
+    },
+    "MET": {
+      "tf": "2m",
+      "score": 111.2,
+      "entry": 22.08,
+      "sl": 21.51,
+      "tp1": 21.84,
+      "tp2": 22.22,
+      "tp3": 21.99,
+      "side": "LONG",
       "pnl": null
     }
   },
   "topN_distinct": [
-    "MET",
-    "MBT",
-    "MYM",
-    "TLT",
-    "GDX"
+    "XLF",
+    "M6B",
+    "M2K2",
+    "MGC",
+    "MET"
   ],
   "top2_distinct": [
-    "MET",
-    "MBT"
+    "XLF",
+    "M6B"
   ]
 }
