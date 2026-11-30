@@ -1,73 +1,73 @@
 {
   "date": "D2026-11-30",
-  "balance": 50327.93,
+  "balance": 50385.82,
   "max_tickers": 5,
   "best_tf_per_ticker": {
-    "MYM2": {
-      "tf": "2m",
-      "score": 115.9,
-      "entry": 28.41,
-      "sl": 28.05,
-      "tp1": 28.46,
-      "tp2": 28.43,
-      "tp3": 28.57,
-      "side": "LONG",
-      "pnl": null
-    },
-    "M2K": {
-      "tf": "2m",
-      "score": 113.3,
-      "entry": 92.13,
-      "sl": 92.81,
-      "tp1": 92.36,
-      "tp2": 92.14,
-      "tp3": 92.24,
-      "side": "SHORT",
-      "pnl": null
-    },
     "MET": {
-      "tf": "2m",
-      "score": 113.2,
-      "entry": 22.01,
-      "sl": 21.26,
-      "tp1": 21.57,
-      "tp2": 21.75,
-      "tp3": 21.59,
+      "tf": "1m",
+      "score": 112.2,
+      "entry": 22.22,
+      "sl": 21.84,
+      "tp1": 22.05,
+      "tp2": 22.21,
+      "tp3": 22.36,
       "side": "LONG",
       "pnl": null
     },
     "MBT": {
       "tf": "1m",
-      "score": 111.2,
-      "entry": 42.35,
-      "sl": 43.12,
-      "tp1": 42.66,
-      "tp2": 42.44,
-      "tp3": 41.82,
+      "score": 109.9,
+      "entry": 42.29,
+      "sl": 43.08,
+      "tp1": 42.53,
+      "tp2": 42.27,
+      "tp3": 42.05,
       "side": "SHORT",
       "pnl": null
     },
-    "MGC2": {
+    "MYM": {
+      "tf": "3m",
+      "score": 109.2,
+      "entry": 38.54,
+      "sl": 39.06,
+      "tp1": 38.8,
+      "tp2": 38.5,
+      "tp3": 39.02,
+      "side": "SHORT",
+      "pnl": null
+    },
+    "TLT": {
       "tf": "1m",
-      "score": 110.8,
-      "entry": 15.27,
-      "sl": 15.74,
-      "tp1": 15.4,
-      "tp2": 15.33,
-      "tp3": 15.5,
+      "score": 107.2,
+      "entry": 88.47,
+      "sl": 88.93,
+      "tp1": 88.49,
+      "tp2": 88.3,
+      "tp3": 88.15,
+      "side": "SHORT",
+      "pnl": null
+    },
+    "GDX": {
+      "tf": "1m",
+      "score": 108.6,
+      "entry": 32.24,
+      "sl": 32.76,
+      "tp1": 32.52,
+      "tp2": 32.27,
+      "tp3": 32.61,
       "side": "SHORT",
       "pnl": null
     }
   },
   "topN_distinct": [
-    "MYM2",
-    "M2K",
     "MET",
     "MBT",
-    "MGC2"
+    "MYM",
+    "TLT",
+    "GDX"
   ],
   "top2_distinct": [
-    "MYM2",
-    "M2K"
+    "MET",
+    "MBT"
   ]
 }
