@@ -2,9 +2,9 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-01T14:03:03Z",
-  "updated_at_kst": "2026-12-01 23:03:03",
-  "btcPrice": 60588.1,
+  "updated_at": "2026-12-01T14:04:01Z",
+  "updated_at_kst": "2026-12-01 23:04:01",
+  "btcPrice": 60583.6,
   "btcChange": "+2.59%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
@@ -110,8 +110,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "역배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.26x 통과",
+        "val": "1.36x 통과",
         "ok": true
       },
       {
