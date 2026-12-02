@@ -2,25 +2,25 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-02T22:12:06Z",
-  "updated_at_kst": "2026-12-02 23:12:06",
-  "btcPrice": 59322.5,
-  "btcChange": "-1.53%",
+  "updated_at": "2026-12-02T22:13:07Z",
+  "updated_at_kst": "2026-12-02 23:13:07",
+  "btcPrice": 59345.6,
+  "btcChange": "-1.51%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1371.79,
-      "avail": 1336.14,
-      "compounding": 137.18,
-      "realizedPnl": -7.69,
-      "realizedPct": "-0.56%",
-      "winText": "오늘 9승 7패 · 승률 56%",
-      "chartCum": "-0.00% (-$0.00)",
+      "total": 1373.14,
+      "avail": 1373.14,
+      "compounding": 137.31,
+      "realizedPnl": -6.15,
+      "realizedPct": "-0.45%",
+      "winText": "오늘 10승 7패 · 승률 59%",
+      "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
         {
           "date": "12-02",
-          "bal": 1371.79,
+          "bal": 1373.14,
           "pct": 0.0
         }
       ]
@@ -51,8 +51,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.006 BTC",
-    "unrealized": "+$1.72",
+    "qty": "0.000 BTC",
+    "unrealized": "+$0.00",
     "unrealizedPositive": true,
     "entryBeText": "진입 59,608.8 · BE 59,579.0",
     "tpSteps": [
@@ -65,8 +65,8 @@
         "done": true
       },
       {
-        "label": "TP3 구름대 대기",
-        "done": false
+        "label": "TP3 구름대 완료",
+        "done": true
       }
     ]
   },
@@ -115,13 +115,13 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 상단 돌파",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.31x 미달",
-        "ok": false
+        "val": "1.01x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "23:13:04",
+      "type": "tp",
+      "msg": "[TP3_EXIT] Closed remaining 0.006"
+    },
     {
       "time": "22:58:05",
       "type": "tp",
