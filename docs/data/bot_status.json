@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-02T00:06:02Z",
-  "updated_at_kst": "2026-12-02 09:06:02",
-  "btcPrice": 59727.0,
-  "btcChange": "+0.51%",
+  "updated_at": "2026-12-02T00:07:00Z",
+  "updated_at_kst": "2026-12-02 09:07:00",
+  "btcPrice": 59700.1,
+  "btcChange": "+0.42%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -76,14 +76,14 @@
     ]
   },
   "dailyBias": {
-    "text": "NO TRADE",
-    "color": "slate",
-    "score": "score -1",
-    "voters": "Elliott(-1) · Harm(0) · Ichi(0)",
+    "text": "SHORT ONLY",
+    "color": "rose",
+    "score": "score -2",
+    "voters": "합의 기둥: Elliott+Ichi (2/3)",
     "elliott": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEARISH 18 major swings (LL+LH)"
+      "desc": "BEARISH 19 major swings (LL+LH)"
     },
     "harmonic": {
       "vote": "0",
@@ -91,27 +91,27 @@
       "desc": "NO PRZ/EXT (H-L-H)"
     },
     "ichi": {
-      "vote": "0",
-      "type": "neutral",
-      "desc": "2/4: FwdCld=N,TK=S,Tenkan=N,Chikou=S"
+      "vote": "-1",
+      "type": "bear",
+      "desc": "3/4: FwdCld=S,TK=S,Tenkan=B,Chikou=S"
     }
   },
   "srMap": {
     "blocked": false,
-    "badge": "S/R 가드: 대기",
-    "detail": "일봉 2-of-3 합의 점수 미달 (NO TRADE)",
-    "cloudBot": "$79,552.3",
+    "badge": "S/R 가드: 안전 (돌파 구간)",
+    "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
+    "cloudBot": "$79,286.2",
     "cloudTop": "$81,147.2",
-    "kijun": "$68,007.4"
+    "kijun": "$65,754.0"
   },
   "m1Filters": {
-    "statusText": "NO TRADE 잠금",
+    "statusText": "시그널 대기중",
     "statusColor": "slate",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
-        "val": "NO TRADE",
-        "ok": false
+        "val": "SHORT ONLY",
+        "ok": true
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.87x 통과",
-        "ok": true
+        "val": "0.83x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
