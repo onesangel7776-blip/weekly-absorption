@@ -81,7 +81,7 @@
             <span id="sync-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
           </span>
           <div class="text-xs">
-            <div class="font-semibold text-amber-400" id="sync-title">data/bot_status.json 연결 대기중...</div>
+            <div class="font-semibold text-amber-400" id="sync-title">docs/data/bot_status.json 연결 대기중...</div>
             <div class="text-slate-400 font-mono text-[11px]" id="sync-meta">스냅샷 수신 확인중 · API 키 서버 격리됨</div>
           </div>
         </div>
@@ -97,7 +97,7 @@
     <div id="connection-alert" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div>
         <span class="font-semibold text-amber-300">스냅샷 파일 대기 또는 경로 미발견:</span>
-        <span id="connection-alert-msg" class="ml-1 text-slate-300">VPS 봇에서 <code class="font-mono text-amber-300">data/bot_status.json</code> 파일을 생성·푸시하면 자동으로 실시간 데이터가 표시됩니다.</span>
+        <span id="connection-alert-msg" class="ml-1 text-slate-300">VPS 봇에서 <code class="font-mono text-amber-300">docs/data/bot_status.json</code> 파일을 생성·푸시하면 자동으로 실시간 데이터가 표시됩니다.</span>
       </div>
       <span class="font-mono text-[11px] text-amber-400 shrink-0">자동 폴링 주기: 15초</span>
     </div>
@@ -110,7 +110,7 @@
         </button>
         <button data-account="dad" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
           <span>아빠</span>
-          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">V3-5</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">V3-7</span>
         </button>
         <button data-account="son" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
           아들
@@ -195,7 +195,7 @@
       </div>
     </section>
 
-    <!-- V3-5 Algo Diagnostics & Telemetry Panel -->
+    <!-- V3-7 Algo Diagnostics & Telemetry Panel -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
       <!-- Left 7 Cols: Daily 2-of-3 Pillars & Ichimoku 0.8% Caution Zone Map -->
@@ -204,7 +204,7 @@
           <div>
             <h2 class="text-sm font-semibold text-white flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-              V3-5 일봉 2-of-3 투표 진단 &amp; 일목 0.8% 저항 가드
+              V3-7 일봉 2-of-3 투표 진단 &amp; 일목 0.8% 저항 가드
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">엘리어트 · 하모닉 · 일목(4조건 중 3개 이상) 다수결 합의 및 추격진입 차단 맵</p>
           </div>
@@ -284,7 +284,7 @@
 
           <div class="mt-4 space-y-2.5 text-xs font-mono" id="m1-filter-list">
             <div class="p-3 rounded-xl bg-obsidian/70 border border-borderSubtle text-slate-500 text-center">
-              data/bot_status.json 수신 후 시그널 필터 상태가 표시됩니다.
+              docs/data/bot_status.json 수신 후 시그널 필터 상태가 표시됩니다.
             </div>
           </div>
         </div>
@@ -326,10 +326,10 @@
         </div>
       </div>
 
-      <!-- Live V3-5 Bot Execution Log Feed (5 Cols) -->
+      <!-- Live V3-7 Bot Execution Log Feed (5 Cols) -->
       <div class="lg:col-span-5 p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
         <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-          <h2 class="text-sm font-semibold text-white">V3-5 실시간 실행 로그 (<code class="font-mono text-xs text-slate-400">trades.log</code>)</h2>
+          <h2 class="text-sm font-semibold text-white">V3-7 실시간 실행 로그 (<code class="font-mono text-xs text-slate-400">trades.log</code>)</h2>
           <span class="text-[11px] font-mono text-slate-400">최근 이벤트</span>
         </div>
         <div id="bot-log-feed" class="space-y-2 max-h-52 overflow-y-auto pr-1 font-mono text-[11px] leading-relaxed">
@@ -343,10 +343,12 @@
   </div>
 
   <script>
-    // GitHub Pages 배포 경로(루트 또는 서브폴더)에 관계없이 상대 경로로 JSON 스냅샷 조회
+    // GitHub Pages 배포 경로(docs/data/bot_status.json 또는 data/bot_status.json) 순차 조회
     const SNAPSHOT_URLS = [
       './data/bot_status.json',
-      '../data/bot_status.json'
+      '../data/bot_status.json',
+      './docs/data/bot_status.json',
+      '../docs/data/bot_status.json'
     ];
     const POLL_INTERVAL_MS = 15000;
 
@@ -383,14 +385,14 @@
         ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
         dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
         title.className = 'font-semibold text-emerald-400';
-        title.textContent = 'V3-5 봇 실시간 수신중';
+        title.textContent = 'V3-7 봇 실시간 수신중';
         meta.textContent = detailText;
         alertBox.classList.add('hidden');
       } else if (state === 'stale') {
         ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
         dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
         title.className = 'font-semibold text-amber-400';
-        title.textContent = 'V3-5 스냅샷 지연됨';
+        title.textContent = 'V3-7 스냅샷 지연됨';
         meta.textContent = detailText;
         alertBox.classList.remove('hidden');
         alertMsg.innerHTML = `마지막 스냅샷 수신 이후 시간이 경과했습니다 (${detailText}). VPS 봇 프로세스 및 GitHub 푸시 상태를 확인해 주세요.`;
@@ -401,7 +403,7 @@
         title.textContent = 'bot_status.json 연결 대기';
         meta.textContent = detailText;
         alertBox.classList.remove('hidden');
-        alertMsg.innerHTML = `아직 <code class="font-mono text-amber-300">data/bot_status.json</code> 파일을 찾을 수 없습니다. VPS 봇에서 JSON 스냅샷을 푸시하면 자동으로 전환됩니다.`;
+        alertMsg.innerHTML = `아직 <code class="font-mono text-amber-300">docs/data/bot_status.json</code> 파일을 찾을 수 없습니다. VPS 봇에서 JSON 스냅샷을 푸시하면 자동으로 전환됩니다.`;
       }
     }
 
@@ -433,7 +435,7 @@
 
       const relTime = formatRelativeTime(lastUpdatedIso);
       const parsedTime = lastUpdatedIso ? Date.parse(lastUpdatedIso) : NaN;
-      const isStale = !Number.isNaN(parsedTime) && (Date.now() - parsedTime > 180000); // 3분 초과 시 지연 표시
+      const isStale = !Number.isNaN(parsedTime) && (Date.now() - parsedTime > 180000);
 
       setConnectionStatus(
         isStale ? 'stale' : 'connected',
@@ -472,7 +474,6 @@
       const accounts = liveData.accounts || {};
       const acc = accounts[currentAccountKey] || (currentAccountKey === 'all' ? buildAllAccountFallback(accounts) : null);
 
-      // Header Price
       const btcPrice = Number(liveData.btcPrice ?? liveData.btc_price ?? 0);
       const btcChange = String(liveData.btcChange ?? liveData.btc_change ?? '0.00%');
       document.getElementById('btc-live-price').textContent = '$' + btcPrice.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -481,14 +482,12 @@
       priceChgEl.className = btcChange.includes('-') ? 'text-rose-400 tabular-nums' : 'text-emerald-400 tabular-nums';
 
       if (acc) {
-        // KPI 1: Balance
         document.getElementById('kpi-balance-label').textContent = acc.label || '계좌 자산 (USDT)';
         document.getElementById('kpi-total-balance').textContent = formatUSD(acc.total);
         document.getElementById('kpi-avail-balance').textContent = formatUSD(acc.avail);
         const compVal = acc.compounding !== undefined ? acc.compounding : (Number(acc.total) || 0) * 0.1;
         document.getElementById('kpi-compounding').textContent = `10% 복리: ${formatUSD(compVal)}`;
 
-        // KPI 2: Realized PnL
         const rPnl = Number(acc.realizedPnl) || 0;
         const rPnlEl = document.getElementById('kpi-realized-pnl');
         rPnlEl.textContent = (rPnl > 0 ? '+' : rPnl < 0 ? '-' : '') + formatUSD(Math.abs(rPnl));
@@ -499,12 +498,10 @@
         document.getElementById('kpi-realized-pct').textContent = rPct.includes('ROE') ? rPct : `${rPct} ROE`;
         document.getElementById('kpi-win-count').textContent = acc.winText || '-';
 
-        // Chart
         document.getElementById('chart-cum-pct').textContent = acc.chartCum || '0.00% ($0.00)';
         renderChart(acc.chartSeries || []);
       }
 
-      // KPI 3: Position
       const pos = liveData.position || {};
       const posBadge = document.getElementById('pos-side-badge');
       const isActive = Boolean(pos.active);
@@ -546,7 +543,6 @@
         </div>
       `).join('');
 
-      // KPI 4: Daily Bias
       const bias = liveData.dailyBias || {};
       const biasEl = document.getElementById('kpi-daily-bias');
       const scoreEl = document.getElementById('kpi-vote-score');
@@ -566,12 +562,10 @@
         scoreEl.className = 'px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700';
       }
 
-      // 3 Pillars
       applyPillar('elliott', bias.elliott || { vote: '0', type: 'neutral', desc: '-' });
       applyPillar('harmonic', bias.harmonic || { vote: '0', type: 'neutral', desc: '-' });
       applyPillar('ichi', bias.ichi || { vote: '0', type: 'neutral', desc: '-' });
 
-      // S/R Guard Map
       const srMap = liveData.srMap || {};
       const srBadge = document.getElementById('sr-guard-badge');
       srBadge.textContent = srMap.badge || 'S/R 가드: 대기';
@@ -583,7 +577,6 @@
       document.getElementById('map-cloud-top').textContent = srMap.cloudTop || '-';
       document.getElementById('map-kijun').textContent = srMap.kijun || '-';
 
-      // 1m Filters
       const m1 = liveData.m1Filters || {};
       const m1Status = document.getElementById('m1-signal-status');
       m1Status.textContent = m1.statusText || '대기중';
@@ -611,7 +604,6 @@
 
       document.getElementById('cleanup-status-badge').textContent = liveData.cleanupStatus || '정상 작동중';
 
-      // Logs
       const logColorMap = {
         tp: 'text-emerald-400',
         entry: 'text-cyan-300',
@@ -719,7 +711,6 @@
       });
     }
 
-    // Event Listeners: Account Tabs
     document.querySelectorAll('.acc-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         currentAccountKey = tab.getAttribute('data-account');
@@ -733,7 +724,6 @@
       });
     });
 
-    // Manual Refresh
     document.getElementById('manual-refresh-btn').addEventListener('click', async () => {
       const icon = document.getElementById('refresh-icon');
       icon.classList.add('rotate-180');
@@ -741,7 +731,6 @@
       setTimeout(() => icon.classList.remove('rotate-180'), 500);
     });
 
-    // Initial Fetch + Periodic Polling + Relative Timestamp Ticker
     fetchBotSnapshot();
     setInterval(fetchBotSnapshot, POLL_INTERVAL_MS);
     setInterval(() => {
