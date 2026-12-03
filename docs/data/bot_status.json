@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-02T23:59:04Z",
-  "updated_at_kst": "2026-12-03 00:59:04",
-  "btcPrice": 58940.1,
-  "btcChange": "-1.18%",
+  "updated_at": "2026-12-03T00:00:05Z",
+  "updated_at_kst": "2026-12-03 01:00:05",
+  "btcPrice": 58912.0,
+  "btcChange": "-1.20%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1372.46,
+      "total": 1372.56,
       "avail": 1236.96,
-      "compounding": 137.25,
+      "compounding": 137.26,
       "realizedPnl": -6.15,
       "realizedPct": "-0.45%",
       "winText": "오늘 10승 7패 · 승률 59%",
-      "chartCum": "-0.05% (-$0.68)",
+      "chartCum": "-0.04% (-$0.58)",
       "chartSeries": [
         {
           "date": "12-02",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-03",
-          "bal": 1372.46,
-          "pct": -0.05
+          "bal": 1372.56,
+          "pct": -0.04
         }
       ]
     },
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.023 BTC",
-    "unrealized": "+$2.96",
+    "unrealized": "+$3.60",
     "unrealizedPositive": true,
     "entryBeText": "진입 59,068.7 · SL 59,423.1",
     "tpSteps": [
@@ -105,8 +105,8 @@
     "kijun": "$65,754.0"
   },
   "m1Filters": {
-    "statusText": "SHORT 조건 충족",
-    "statusColor": "rose",
+    "statusText": "시그널 대기중",
+    "statusColor": "slate",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.94x 통과",
-        "ok": true
+        "val": "0.51x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
