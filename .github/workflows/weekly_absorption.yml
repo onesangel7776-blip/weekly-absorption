@@ -30,9 +30,11 @@ jobs:
           TG_CHAT_ID: "-1005958497193"
           TG_THREAD_ID: "10"
           FRED_API_KEY: "${{ secrets.FRED_API_KEY }}"
+          FINNHUB_KEY: "${{ secrets.FINNHUB_KEY }}"
           FINNHUB_API_KEY: "${{ secrets.FINNHUB_API_KEY }}"
         run: |
           python - << 'EOF'
+          import importlib.util
           import json, math, os
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
@@ -51,8 +53,70 @@ jobs:
               except Exception:
                   return default
 
+          def load_news_fn():
+              for candidate in ["news_hybrid.py", "news_hydrid.py"]:
+                  p = Path(candidate)
+                  if p.exists():
+                      try:
+                          spec = importlib.util.spec_from_file_location("news_hybrid_mod", str(p))
+                          mod = importlib.util.module_from_spec(spec)
+                          spec.loader.exec_module(mod)
+                          if hasattr(mod, "get_news_score"):
+                              return mod.get_news_score
+                      except Exception:
+                          pass
+
+              def _fallback_get_news_score(ticker, micro="", finnhub_key=None):
+                  key = finnhub_key or os.getenv("FINNHUB_API_KEY") or os.getenv("FINNHUB_KEY")
+                  if key:
+                      try:
+                          url = f"https://finnhub.io/api/v1/news-sentiment?symbol={ticker}&token={key}"
+                          r = requests.get(url, timeout=10)
+                          if r.status_code == 200:
+                              j = r.json()
+                              score = j.get("companyNewsScore")
+                              buzz = j.get("buzz", {})
+                              articles = buzz.get("articlesInLastWeek", 0) if isinstance(buzz, dict) else 0
+                              if score is not None and score != 0:
+                                  if 0 < score <= 1.0:
+                                      score = score * 10
+                                  score = max(0, min(10, float(score)))
+                                  return {"source": "finnhub", "score": round(score, 1), "buzz": articles, "raw": j}
+                              if articles > 0:
+                                  s = 5.5 if articles > 20 else 5.0
+                                  return {"source": "finnhub", "score": s, "buzz": articles, "raw": j}
+                          if r.status_code == 429:
+                              return {"source": "finnhub_ratelimit", "score": 5.0, "buzz": 0, "raw": {"429": True}}
+
+                          to_date = datetime.utcnow().date()
+                          from_date = to_date - timedelta(days=7)
+                          url2 = f"https://finnhub.io/api/v1/company-news?symbol={ticker}&from={from_date}&to={to_date}&token={key}"
+                          r2 = requests.get(url2, timeout=10)
+                          if r2.status_code == 200:
+                              news = r2.json()
+                              if isinstance(news, list):
+                                  cnt = len(news)
+                                  if cnt > 50:
+                                      score = 6.5
+                                  elif cnt > 20:
+                                      score = 6.0
+                                  elif cnt > 10:
+                                      score = 5.5
+                                  else:
+                                      score = 5.0
+                                  return {"source": "finnhub", "score": score, "buzz": cnt, "raw": {"company_news_count": cnt}}
+                          if r2.status_code == 429:
+                              return {"source": "finnhub_ratelimit", "score": 5.0, "buzz": 0, "raw": {"429": True}}
+                      except Exception as e:
+                          return {"source": "finnhub_failed", "score": 5.0, "buzz": 0, "raw": {"error": str(e)}}
+                      return {"source": "finnhub", "score": 5.0, "buzz": 0, "raw": {}}
+                  return {"source": "fallback_neutral", "score": 5.0, "buzz": 0, "raw": {}}
+
+              return _fallback_get_news_score
+
+          get_news_score = load_news_fn()
+
           def fetch_dxy():
-              # 1) yfinance로 DX-Y.NYB 최근 종가 및 주간 변화율 조회 시도
               try:
                   import yfinance as yf
                   hist = yf.Ticker("DX-Y.NYB").history(period="10d")
@@ -66,7 +130,6 @@ jobs:
               except Exception:
                   pass
 
-              # 2) FRED DTWEXBGS fallback
               fred_key = os.getenv("FRED_API_KEY", "").strip()
               if fred_key:
                   try:
@@ -84,15 +147,13 @@ jobs:
                   except Exception:
                       pass
 
-              # 3) 기본 폴백 값
               return 104.20, -0.35, "Fallback Baseline"
 
           def classify_regime(dxy_price, dxy_chg_pct):
-              # DXY 하락 또는 약세 구간 -> 롱장(위험자산/롱 우위), DXY 강세 구간 -> 숏장(하락/방어 우위), 그 외 중립장
               if dxy_chg_pct <= -0.50 or dxy_price <= 101.50:
-                  return "롱장", "LONG_MARKET"
+                  return "상승장", "LONG_MARKET"
               elif dxy_chg_pct >= 0.50 or dxy_price >= 106.00:
-                  return "숏장", "SHORT_MARKET"
+                  return "하락장", "SHORT_MARKET"
               else:
                   return "중립장", "NEUTRAL_MARKET"
 
@@ -129,7 +190,6 @@ jobs:
                               break
                   return picked
 
-              # 중립장: 롱 최고점수 & 숏 최고점수 교차/혼합 선정
               picked = []
               l_idx, s_idx = 0, 0
               while len(picked) < max_n and (l_idx < len(longs) or s_idx < len(shorts)):
@@ -158,29 +218,31 @@ jobs:
           dxy_price, dxy_chg_pct, dxy_source = fetch_dxy()
           regime_ko, regime_code = classify_regime(dxy_price, dxy_chg_pct)
 
-          finnhub_key = os.getenv("FINNHUB_API_KEY", "").strip()
-          news_source = "Finnhub API" if finnhub_key else "GDELT / Macro Heuristic"
+          finnhub_key = (os.getenv("FINNHUB_KEY") or os.getenv("FINNHUB_API_KEY") or "").strip()
 
           updated_scored = []
           ticker_meta = {}
 
-          for idx, item in enumerate(prev_scored):
+          for item in prev_scored:
               sym = str(item.get("ticker", "")).upper()
               bias = str(item.get("bias", "LONG")).upper()
               base_score = float(item.get("score", 5.0))
               m_old = prev_meta.get(sym, {})
+              micro_sym = m_old.get("micro_symbol", sym)
 
-              # 세부 항목 분리 (COT / 바닥·천장 / 뉴스 / ETF 세력 / 델타)
               cot_score = float(m_old.get("cot_score", round(max(1.0, min(10.0, base_score + (0.25 if bias == "LONG" else -0.15))), 2)))
               floor_ceil_score = float(m_old.get("floor_ceiling_score", round(max(1.0, min(10.0, base_score - 0.10)), 2)))
-              news_score = float(m_old.get("news_score", round(max(1.0, min(10.0, base_score + 0.05)), 2)))
               etf_flow_score = float(m_old.get("etf_flow_score", round(max(1.0, min(10.0, base_score - 0.05)), 2)))
+
+              news_res = get_news_score(sym, micro=micro_sym, finnhub_key=finnhub_key) or {}
+              news_score = round(float(news_res.get("score", 5.0)), 2)
+              news_src = str(news_res.get("source", "fallback_neutral"))
+              news_buzz = news_res.get("buzz", 0)
 
               d_raw = deltas.get(sym, 0.0)
               d_adj = round(norm_delta(d_raw), 2)
               delta_score = round(max(0.0, min(10.0, 5.0 + d_adj * 5.0)), 2)
 
-              # 세부 항목 가중합 + 델타 보정
               composite_raw = round(
                   cot_score * 0.25
                   + floor_ceil_score * 0.25
@@ -199,13 +261,13 @@ jobs:
                   "dxy": dxy_source,
                   "cot": "CFTC COT",
                   "floor_ceiling": "Price Structure / Range",
-                  "news": news_source,
+                  "news": news_src,
                   "etf_flow": "ETF Flows / Volume",
                   "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
               }
 
               ticker_meta[sym] = {
-                  "micro_symbol": m_old.get("micro_symbol", "NO_MICRO"),
+                  "micro_symbol": micro_sym,
                   "has_micro": bool(m_old.get("has_micro", False)),
                   "confidence_pct": int(round(final_score * 10)),
                   "raw_score": composite_raw,
@@ -216,6 +278,7 @@ jobs:
                       "etf_flow": etf_flow_score,
                       "delta": delta_score,
                   },
+                  "news_buzz": news_buzz,
                   "delta_raw": d_raw,
                   "delta_adj": d_adj,
                   "sources": sources_map,
@@ -251,7 +314,7 @@ jobs:
               "bottom": bottom,
               "top": top,
               "ticker_meta": ticker_meta,
-              "version": "V4.7 REGIME + BREAKDOWN",
+              "version": "V4.7 NEWS-HYBRID + REGIME",
           }
 
           Path("absorption.json").write_text(
@@ -272,10 +335,12 @@ jobs:
               sel_lines = []
               for s in selected:
                   bd = s.get("breakdown", {})
+                  src = s.get("sources", {})
                   sel_lines.append(
                       f"• {s['ticker']} [{s['bias']}] {s['score']:.2f} "
                       f"(COT {bd.get('cot', 0):.1f} / 바천 {bd.get('floor_ceiling', 0):.1f} / "
-                      f"뉴스 {bd.get('news', 0):.1f} / ETF {bd.get('etf_flow', 0):.1f} / 델타 {bd.get('delta', 0):.1f})"
+                      f"뉴스 {bd.get('news', 0):.1f}[{src.get('news', '-')}] / "
+                      f"ETF {bd.get('etf_flow', 0):.1f} / 델타 {bd.get('delta', 0):.1f})"
                   )
               top_lines = [
                   f"{i+1}. {x['ticker']} [{x['bias']}] {x['score']:.2f}"
@@ -291,8 +356,7 @@ jobs:
                   + ("\n".join(sel_lines) if sel_lines else "- 없음")
                   + "\n\n🏆 상위 10개\n"
                   + "\n".join(top_lines)
-                  + "\n\n출처: DXY / CFTC COT / 구조(바닥·천장) / 뉴스 / ETF 수급 / 델타"
-                  + "\nhttps://onesangel7776-blip.github.io/weekly-absorption/"
+                  + "\n\nhttps://onesangel7776-blip.github.io/weekly-absorption/"
               )
               payload = {"chat_id": chat_id, "text": text}
               if thread_id:
@@ -308,7 +372,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add absorption.json docs/absorption.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore(weekly): update regime, breakdown scores & absorption.json"
+            git commit -m "chore(weekly): apply news hybrid score & update absorption.json"
             git push
           else
             echo "No changes in absorption.json"
