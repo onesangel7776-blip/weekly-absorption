@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COMMAND CENTER V4.6 - 21 TICKERS SCORE BREAKDOWN</title>
+<title>COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-serif;font-size:12px;line-height:1.5}
 .header{padding:10px 14px;background:#090e17;border-bottom:1px solid #162233;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.bar{padding:8px 14px;background:#070a10;border-bottom:1px solid #162233;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#7a8ca0}
+.bar{padding:8px 14px;background:#070a10;border-bottom:1px solid #162233;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#7a8ca0;align-items:center}
 .bar b{color:#e0eaf6}
+.regime-pill{padding:3px 9px;border-radius:999px;font-weight:900;font-size:11px;letter-spacing:0.3px}
+.regime-long{background:#093b22;color:#4cffb0;border:1px solid #188a50}
+.regime-short{background:#471014;color:#ff8a8a;border:1px solid #a82832}
+.regime-neutral{background:#2d260b;color:#ffd54f;border:1px solid #8f741c}
 .wrap{padding:14px;max-width:1600px;margin:0 auto}
 .sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:11px;letter-spacing:1px;margin:18px 0 10px 0}
 .sec.g{color:#00e676}.sec.r{color:#ff5252}.sec.y{color:#ffd54f}.sec.b{color:#7ec8ff}
@@ -17,15 +21,31 @@ body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-
 .filter-group{display:flex;gap:6px;flex-wrap:wrap}
 .fbtn{background:#111b2b;color:#9cb0c4;border:1px solid #22354d;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer}
 .fbtn.active{background:#1c3554;color:#fff;border-color:#4c9eff}
-.grid-sel{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.grid-sel{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
 .grid-all{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
 @media(max-width:1150px){.grid-sel,.grid-all{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.grid-sel,.grid-all{grid-template-columns:1fr}}
 .card{background:#0e1622;border-radius:8px;padding:11px 12px;border:1px solid #1e2f44;position:relative;display:flex;flex-direction:column;gap:7px}
 .card.long{border-color:#195c38;background:#091710}
 .card.short{border-color:#691d1d;background:#170b0b}
-.card.sel-long{border-color:#ffd54f;border-width:2px;background:#181608;box-shadow:0 0 12px rgba(255,213,79,0.2)}
-.card.sel-short{border-color:#ff5252;border-width:2px;background:#1d090c;box-shadow:0 0 12px rgba(255,82,82,0.25)}
+.card.sel-banner-card{
+  border-width:2px;
+  padding:13px 14px;
+  background:linear-gradient(160deg,#1a1608 0%,#0d131f 65%);
+  border-color:#ffd54f;
+  box-shadow:0 0 18px rgba(255,213,79,0.22);
+}
+.card.sel-banner-card.short-pick{
+  background:linear-gradient(160deg,#220a0e 0%,#0e121c 65%);
+  border-color:#ff5252;
+  box-shadow:0 0 18px rgba(255,82,82,0.25);
+}
+.sel-top-banner{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;font-weight:900;letter-spacing:0.6px;
+  padding-bottom:6px;border-bottom:1px solid rgba(255,213,79,0.22);
+  color:#ffd54f;
+}
 .top-line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .left-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sym{font-size:14px;font-weight:900;color:#fff}
@@ -41,10 +61,9 @@ body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-
 .bd-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bd-row b{color:#e2ecf7}
 .bd-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
-.chip{background:#111c2c;border:1px solid #22354d;border-radius:4px;padding:1px 6px;font-size:10px;color:#b8cbe0}
+.chip{background:#111c2c;border:1px solid #22354d;border-radius:4px;padding:2px 6px;font-size:10px;color:#b8cbe0}
 .chip b{color:#fff}
-.meta-line{font-size:11px;color:#8fa3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.meta-line b{color:#d5e0ec}
+.source-line{font-size:10px;color:#6f849a;margin-top:2px}
 .bar-wrap{display:flex;align-items:center;gap:8px;font-size:11px;color:#95a8bc}
 .prog{flex:1;height:5px;background:#06090f;border-radius:3px;overflow:hidden;border:1px solid #182638}
 .fill-g{height:100%;background:#00e676}
@@ -58,8 +77,8 @@ body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-
 <body>
 <div class="header">
   <div>
-    <b id="title">COMMAND CENTER V4.6 - 21 TICKERS SCORE BREAKDOWN</b>
-    <span style="color:#00e676;font-weight:800;margin-left:6px" id="subtitle">21개 티커 항목별 점수 내역 및 선정 현황</span>
+    <b id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</b>
+    <span style="color:#00e676;font-weight:800;margin-left:6px" id="subtitle">21개 티커 항목별 점수 내역 및 시장 국면</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <span id="langBtn" class="btn" onclick="toggleLang()">한/영</span>
@@ -69,13 +88,21 @@ body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-
 <div class="bar" id="topBar">데이터 불러오는 중...</div>
 <div class="wrap">
   <div id="content"><div class="loading">21개 티커 및 점수 내역 로딩 중...</div></div>
-  <div class="footer" id="footer">COMMAND CENTER V4.6 - 21 TICKERS</div>
+  <div class="footer" id="footer">COMMAND CENTER - 21 TICKERS</div>
 </div>
 
 <script>
 let lang = 'ko';
 let currentData = null;
 let activeFilter = 'ALL';
+
+const LABEL_MAP = {
+  cot: { ko: 'COT', en: 'COT' },
+  floor_ceiling: { ko: '바닥/천장', en: 'Floor/Ceil' },
+  news: { ko: '뉴스', en: 'News' },
+  etf_flow: { ko: 'ETF세력', en: 'ETF Flow' },
+  delta: { ko: '델타', en: 'Delta' }
+};
 
 function toggleLang() {
   lang = lang === 'ko' ? 'en' : 'ko';
@@ -106,9 +133,10 @@ async function fetchRealData() {
   if (!absorption || !absorption.all_scored) {
     return {
       date: today,
-      balance_krw: 11086403,
+      market_regime: '중립장',
+      dxy: { price: 104.20, change_pct: 0.0, source: 'Fallback' },
       max_tickers: 3,
-      version: 'FALLBACK (JSON 미수신)',
+      version: 'FALLBACK',
       selected: [],
       all_scored: [],
       ticker_meta: {}
@@ -117,14 +145,33 @@ async function fetchRealData() {
   return absorption;
 }
 
+function getRegimeStyle(regimeText) {
+  const txt = String(regimeText || '');
+  if (txt.includes('상승') || txt.includes('롱장') || txt.toUpperCase().includes('LONG')) {
+    return 'regime-long';
+  }
+  if (txt.includes('하락') || txt.includes('숏장') || txt.toUpperCase().includes('SHORT')) {
+    return 'regime-short';
+  }
+  return 'regime-neutral';
+}
+
 function render(data) {
   currentData = data;
   const isKo = lang === 'ko';
   const dateStr = data.date || new Date().toISOString().slice(0, 10);
-  const capital = Number(data.balance_krw || 10000000);
   const maxTickers = Number(data.max_tickers || 3);
   const metaMap = data.ticker_meta || {};
   const selectedSyms = new Set((data.selected || []).map(x => x.ticker));
+
+  const regimeText = data.market_regime || (isKo ? '중립장' : 'NEUTRAL');
+  const regimeCls = getRegimeStyle(regimeText);
+
+  const dxyObj = data.dxy || {};
+  const dxyPrice = dxyObj.price !== undefined ? Number(dxyObj.price).toFixed(2) : '-';
+  const dxyChg = dxyObj.change_pct !== undefined ? Number(dxyObj.change_pct) : 0.0;
+  const dxySign = dxyChg > 0 ? '+' : '';
+  const dxySrc = dxyObj.source || 'DXY Feed';
 
   const allItems = (data.all_scored || []).map((item, idx) => {
     const sym = item.ticker;
@@ -138,11 +185,8 @@ function render(data) {
       ? Number(meta.confidence_pct)
       : Math.max(0, Math.min(100, Math.round(score * 10)));
 
-    // 세부 항목 점수가 JSON이나 ticker_meta에 있으면 우선 반영
-    const macroVal = meta.macro_flow ?? meta.macro ?? item.macro_flow ?? item.macro ?? null;
-    const techVal = meta.daily_tech ?? meta.tech ?? item.daily_tech ?? item.tech ?? null;
-    const deltaVal = meta.delta_score ?? meta.delta ?? item.delta_score ?? item.delta ?? null;
     const subItems = meta.breakdown || item.breakdown || null;
+    const sources = meta.sources || item.sources || null;
 
     return {
       rank: idx + 1,
@@ -154,10 +198,8 @@ function render(data) {
       micro,
       hasMicro,
       isSelected: selectedSyms.has(sym),
-      macroVal,
-      techVal,
-      deltaVal,
-      subItems
+      subItems,
+      sources
     };
   });
 
@@ -175,10 +217,8 @@ function render(data) {
       micro: s.ticker,
       hasMicro: true,
       isSelected: true,
-      macroVal: null,
-      techVal: null,
-      deltaVal: null,
-      subItems: null
+      subItems: s.breakdown || null,
+      sources: s.sources || null
     };
   });
 
@@ -189,40 +229,40 @@ function render(data) {
     return true;
   });
 
-  document.getElementById('metaBadge').innerText = `${dateStr} • ${data.version || 'V4.6 DYNAMIC'} • ${allItems.length} TICKERS`;
+  document.getElementById('metaBadge').innerText = `${dateStr} • ${regimeText} • ${allItems.length} TICKERS`;
   document.getElementById('topBar').innerHTML = `
     <span>${isKo ? '기준일' : 'DATE'} <b>${dateStr}</b></span>
-    <span>${isKo ? '자본금' : 'CAPITAL'} <b>${capital.toLocaleString()}원</b></span>
+    <span>${isKo ? '시장 상황' : 'MARKET'} <span class="regime-pill ${regimeCls}">${regimeText}</span></span>
+    <span><b>DXY</b> <b style="color:#ffd54f">${dxyPrice}</b> (${dxySign}${dxyChg.toFixed(2)}%) <span style="color:#6f849a">[${dxySrc}]</span></span>
     <span>${isKo ? '선정 한도' : 'MAX'} <b style="color:#ffd54f">${maxTickers}</b></span>
-    <span>${isKo ? '전체' : 'TOTAL'} <b>${allItems.length}</b></span>
     <span>LONG <b style="color:#00e676">${longCount}</b> / SHORT <b style="color:#ff5252">${shortCount}</b></span>
-    <span>${isKo ? '가중치: 매크로·수급 50% + 일봉 기술적 30% + 퀀타워 델타 20%' : 'Weights: Macro/Flow 50% + Tech 30% + Delta 20%'}</span>
   `;
 
   document.getElementById('subtitle').innerText = isKo
-    ? `전체 ${allItems.length}개 티커 점수 내역 • 선정 ${selectedList.length}개 (${selectedList.map(x => x.sym).join(', ') || '-'})`
-    : `ALL ${allItems.length} TICKERS WITH SCORE BREAKDOWN • SELECTED ${selectedList.length}`;
+    ? `[${regimeText}] 전체 ${allItems.length}개 티커 • 선정 ${selectedList.length}개 (${selectedList.map(x => x.sym).join(', ') || '-'})`
+    : `[${regimeText}] ALL ${allItems.length} TICKERS • SELECTED ${selectedList.length}`;
 
   function renderBreakdown(t) {
     const formulaLine = t.isLong
-      ? `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → ${isKo ? 'LONG 적용' : 'Long'} <b>${t.score.toFixed(2)}</b>`
+      ? `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → LONG <b>${t.score.toFixed(2)}</b>`
       : `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → ${isKo ? '숏 역치환(10-원점수)' : 'Short Inv(10-Raw)'} <b>${t.score.toFixed(2)}</b>`;
 
     let chipsHtml = '';
     if (t.subItems && typeof t.subItems === 'object') {
       chipsHtml = Object.entries(t.subItems)
-        .map(([k, v]) => `<span class="chip">${k}: <b>${typeof v === 'number' ? v.toFixed(2) : v}</b></span>`)
+        .map(([k, v]) => {
+          const lbl = LABEL_MAP[k] ? (isKo ? LABEL_MAP[k].ko : LABEL_MAP[k].en) : k;
+          const valStr = typeof v === 'number' ? v.toFixed(2) : v;
+          return `<span class="chip">${lbl}: <b>${valStr}</b></span>`;
+        })
         .join('');
     } else {
-      const mTxt = t.macroVal !== null ? Number(t.macroVal).toFixed(2) : (isKo ? '합산 반영' : 'Included');
-      const dTxt = t.techVal !== null ? Number(t.techVal).toFixed(2) : (isKo ? '합산 반영' : 'Included');
-      const qTxt = t.deltaVal !== null ? Number(t.deltaVal).toFixed(2) : (isKo ? '기본 5.0' : 'Base 5.0');
-      chipsHtml = `
-        <span class="chip">${isKo ? '매크로·수급(50%)' : 'Macro/Flow(50%)'}: <b>${mTxt}</b></span>
-        <span class="chip">${isKo ? '일봉 기술적(30%)' : 'Daily Tech(30%)'}: <b>${dTxt}</b></span>
-        <span class="chip">${isKo ? '퀀타워 델타(20%)' : 'Delta(20%)'}: <b>${qTxt}</b></span>
-      `;
+      chipsHtml = `<span class="chip">${isKo ? '세부점수: 합산 반영' : 'Breakdown: Aggregated'}</span>`;
     }
+
+    const srcSummary = t.sources
+      ? `${isKo ? '출처' : 'Src'}: DXY(${t.sources.dxy || '-'}) · COT(${t.sources.cot || '-'}) · 바천(${t.sources.floor_ceiling || '-'}) · 뉴스(${t.sources.news || '-'}) · ETF(${t.sources.etf_flow || '-'})`
+      : `${isKo ? '출처: DXY / COT / 바닥·천장 / 뉴스 / ETF / 델타' : 'Source: DXY / COT / Structure / News / ETF / Delta'}`;
 
     return `
       <div class="breakdown-box">
@@ -231,25 +271,36 @@ function render(data) {
           <span>${isKo ? '신뢰도' : 'Conf'} <b>${t.trust}%</b></span>
         </div>
         <div class="bd-chips">${chipsHtml}</div>
+        <div class="source-line">${srcSummary}</div>
       </div>
     `;
   }
 
-  function mkCard(t) {
+  function mkCard(t, isFeaturedPick = false) {
     const dirTag = t.isLong
       ? `<span class="tag-dir tag-long">LONG</span>`
       : `<span class="tag-dir tag-short">SHORT</span>`;
     const selTag = t.isSelected
-      ? `<span class="tag-sel">${isKo ? '선정' : 'SEL'}</span>`
+      ? `<span class="tag-sel">${isKo ? '선정 PICK' : 'SELECTED'}</span>`
       : '';
     const kindTag = `<span class="tag-kind">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>`;
     const scoreCls = t.isLong ? 'g' : 'r';
-    const cardCls = t.isSelected
-      ? (t.isLong ? 'sel-long' : 'sel-short')
-      : (t.isLong ? 'long' : 'short');
+
+    let cardCls = t.isLong ? 'long' : 'short';
+    if (isFeaturedPick) {
+      cardCls = `sel-banner-card ${t.isLong ? 'long-pick' : 'short-pick'}`;
+    }
+
+    const bannerHtml = isFeaturedPick
+      ? `<div class="sel-top-banner">
+           <span>★ ${regimeText} ${isKo ? '주간 선정 종목' : 'WEEKLY PICK'}</span>
+           <span>${t.isLong ? 'LONG BIAS' : 'SHORT INVERTED'}</span>
+         </div>`
+      : '';
 
     return `
       <div class="card ${cardCls}">
+        ${bannerHtml}
         <div class="top-line">
           <div class="left-tags">
             <span class="sym">#${t.rank} ${t.sym}</span>
@@ -272,12 +323,12 @@ function render(data) {
 
   let html = `
     <div class="sec y">
-      <span>SELECTED - THIS WEEK (MAX ${maxTickers} / ${capital.toLocaleString()}원)</span>
+      <span>★ ${regimeText} — SELECTED THIS WEEK (MAX ${maxTickers})</span>
       <span>${selectedList.length} SELECTED</span>
     </div>
     <div class="grid-sel">
   `;
-  selectedList.forEach(t => html += mkCard(t));
+  selectedList.forEach(t => html += mkCard(t, true));
   html += `</div>`;
 
   html += `
@@ -298,11 +349,11 @@ function render(data) {
     </div>
     <div class="grid-all">
   `;
-  filteredItems.forEach(t => html += mkCard(t));
+  filteredItems.forEach(t => html += mkCard(t, false));
   html += `</div>`;
 
   document.getElementById('content').innerHTML = html;
-  document.getElementById('footer').innerHTML = `${data.version || 'V4.6 DYNAMIC'} • ${dateStr} • ${allItems.length} TICKERS SCORE BREAKDOWN`;
+  document.getElementById('footer').innerHTML = `${regimeText} • DXY ${dxyPrice} (${dxySrc}) • ${dateStr} • ${allItems.length} TICKERS`;
 }
 
 (async () => {
