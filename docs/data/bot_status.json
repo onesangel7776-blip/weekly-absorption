@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T19:46:08Z",
-  "updated_at_kst": "2026-12-03 20:46:08",
-  "btcPrice": 51835.9,
-  "btcChange": "-13.22%",
+  "updated_at": "2026-12-03T19:57:05Z",
+  "updated_at_kst": "2026-12-03 20:57:05",
+  "btcPrice": 51453.7,
+  "btcChange": "-13.98%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -49,24 +49,24 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
+    "active": false,
+    "side": "FLAT (대기중)",
     "qty": "0.000 BTC",
-    "unrealized": "+$0.00",
+    "unrealized": "$0.00",
     "unrealizedPositive": true,
-    "entryBeText": "진입 54,040.6 · BE 54,013.6",
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
-        "label": "TP1 완료 (BE)",
-        "done": true
+        "label": "TP1 +8% 대기",
+        "done": false
       },
       {
-        "label": "TP2 전환선 완료",
-        "done": true
+        "label": "TP2 전환선 대기",
+        "done": false
       },
       {
-        "label": "TP3 구름대 완료",
-        "done": true
+        "label": "TP3 구름대 대기",
+        "done": false
       }
     ]
   },
@@ -115,22 +115,27 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.29x 통과",
-        "ok": true
+        "val": "0.75x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매수 우위 (+)",
+        "val": "매도 우위 (-)",
         "ok": true
       }
     ]
   },
   "logs": [
+    {
+      "time": "20:46:09",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 51835.9"
+    },
     {
       "time": "20:46:05",
       "type": "tp",
