@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T07:25:05Z",
-  "updated_at_kst": "2026-12-03 08:25:05",
-  "btcPrice": 56233.2,
-  "btcChange": "-5.96%",
+  "updated_at": "2026-12-03T07:26:03Z",
+  "updated_at_kst": "2026-12-03 08:26:03",
+  "btcPrice": 56153.5,
+  "btcChange": "-6.14%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.025 BTC",
-    "unrealized": "+$3.81",
+    "unrealized": "+$5.80",
     "unrealizedPositive": true,
     "entryBeText": "진입 56,385.6 · SL 56,723.9",
     "tpSteps": [
@@ -105,8 +105,8 @@
     "kijun": "$65,668.5"
   },
   "m1Filters": {
-    "statusText": "시그널 대기중",
-    "statusColor": "slate",
+    "statusText": "SHORT 조건 충족",
+    "statusColor": "rose",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.76x 미달",
-        "ok": false
+        "val": "1.65x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
