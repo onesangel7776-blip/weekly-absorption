@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T05:22:03Z",
-  "updated_at_kst": "2026-12-03 06:22:03",
-  "btcPrice": 58138.0,
-  "btcChange": "-3.23%",
+  "updated_at": "2026-12-03T05:23:08Z",
+  "updated_at_kst": "2026-12-03 06:23:08",
+  "btcPrice": 58026.1,
+  "btcChange": "-3.37%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.006 BTC",
-    "unrealized": "+$6.85",
+    "unrealized": "+$7.52",
     "unrealizedPositive": true,
     "entryBeText": "진입 59,280.1 · BE 59,250.5",
     "tpSteps": [
@@ -125,7 +125,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.89x 통과",
+        "val": "1.99x 통과",
         "ok": true
       },
       {
