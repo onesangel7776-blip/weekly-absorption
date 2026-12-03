@@ -1,0 +1,157 @@
+name: Weekly 21-Ticker Absorption & Telegram
+
+on:
+  schedule:
+    # 매주 토요일 06:30 KST (= 금요일 15:30 CT / 21:30 UTC)
+    - cron: "30 21 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Merge weekly delta, update absorption.json & send Telegram
+        env:
+          TG_BOT_TOKEN: "9041822286:AAHWnBBDPsr8LNKD4NzWNJC-fWAIv7ALy0Q"
+          TG_CHAT_ID: "-1005958497193"
+          TG_THREAD_ID: "10"
+        run: |
+          python - << 'EOF'
+          import json, math, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          import requests
+
+          KST = timezone(timedelta(hours=9))
+          now_kst = datetime.now(KST)
+          today_str = now_kst.strftime("%Y-%m-%d")
+
+          def load_json(p, default):
+              path = Path(p)
+              if not path.exists():
+                  return default
+              try:
+                  return json.loads(path.read_text(encoding="utf-8"))
+              except Exception:
+                  return default
+
+          abs_data = load_json("absorption.json", {})
+          delta_data = load_json("data/weekly_delta.json", {})
+          deltas = delta_data.get("deltas", {}) if isinstance(delta_data, dict) else {}
+
+          balance_krw = int(abs_data.get("balance_krw", 11086403))
+          max_tickers = int(abs_data.get("max_tickers", 3))
+          all_scored = abs_data.get("all_scored", [])
+          ticker_meta = abs_data.get("ticker_meta", {})
+
+          def norm_delta(val):
+              try:
+                  f = float(val)
+                  if math.isnan(f) or math.isinf(f):
+                      return 0.0
+                  return max(-1.0, min(1.0, f / 10000.0))
+              except Exception:
+                  return 0.0
+
+          updated_scored = []
+          for item in all_scored:
+              sym = str(item.get("ticker", "")).upper()
+              bias = str(item.get("bias", "LONG")).upper()
+              base_score = float(item.get("score", 5.0))
+              d_raw = deltas.get(sym, 0.0)
+              adj = round(norm_delta(d_raw), 2)
+              new_score = round(max(0.0, min(10.0, base_score + adj)), 2)
+
+              meta = ticker_meta.get(sym, {})
+              meta["delta_raw"] = d_raw
+              meta["delta_adj"] = adj
+              meta["confidence_pct"] = int(round(new_score * 10))
+              ticker_meta[sym] = meta
+
+              updated_scored.append({
+                  "ticker": sym,
+                  "score": new_score,
+                  "bias": bias,
+              })
+
+          updated_scored.sort(key=lambda x: x["score"], reverse=True)
+          selected = updated_scored[:max_tickers]
+          bottom = [x for x in updated_scored if x["bias"] == "LONG"]
+          top = [x for x in updated_scored if x["bias"] == "SHORT"]
+
+          new_abs = {
+              "date": today_str,
+              "updated_at_kst": now_kst.isoformat(),
+              "delta_week_date": delta_data.get("week_date", ""),
+              "balance_krw": balance_krw,
+              "balance_source": abs_data.get("balance_source", "journal_data.json"),
+              "max_tickers": max_tickers,
+              "max_tickers_formula": abs_data.get("max_tickers_formula", "10M=3, 20M=4, 30M=5, 40M=6..."),
+              "selected": selected,
+              "all_scored": updated_scored,
+              "bottom": bottom,
+              "top": top,
+              "ticker_meta": ticker_meta,
+              "version": "V4.6 DYNAMIC - capital based ticker count",
+          }
+
+          Path("absorption.json").write_text(
+              json.dumps(new_abs, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+
+          # docs/absorption.json 동기화 (홈페이지가 ../absorption.json 또는 ./absorption.json 읽음)
+          Path("docs").mkdir(exist_ok=True)
+          Path("docs/absorption.json").write_text(
+              json.dumps(new_abs, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+
+          token = os.getenv("TG_BOT_TOKEN", "").strip()
+          chat_id = os.getenv("TG_CHAT_ID", "").strip()
+          thread_id = os.getenv("TG_THREAD_ID", "").strip()
+
+          if token and chat_id:
+              sel_txt = "\n".join([f"• {s['ticker']} ({s['bias']}) - {s['score']:.2f}" for s in selected]) or "- 없음"
+              top_txt = "\n".join([f"{i+1}. {x['ticker']} [{x['bias']}] {x['score']:.2f}" for i, x in enumerate(updated_scored[:10])])
+              text = (
+                  f"📊 주간 롱숏 점수표 ({today_str})\n"
+                  f"- 자본금: {balance_krw:,}원 (최대 {max_tickers}개)\n"
+                  f"- 델타 기준일: {delta_data.get('week_date', '-')}\n\n"
+                  f"⭐ 선정 종목\n{sel_txt}\n\n"
+                  f"🏆 상위 10개\n{top_txt}\n\n"
+                  f"https://onesangel7776-blip.github.io/weekly-absorption/"
+              )
+              payload = {"chat_id": chat_id, "text": text}
+              if thread_id:
+                  payload["message_thread_id"] = int(thread_id)
+              r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=15)
+              r.raise_for_status()
+              print("Telegram sent successfully.")
+          EOF
+
+      - name: Commit updated absorption.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add absorption.json docs/absorption.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(weekly): merge delta into absorption.json"
+            git push
+          else
+            echo "No changes in absorption.json"
+          fi
