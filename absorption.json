@@ -1,151 +1,369 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-12-03",
   "balance_krw": 11086403,
   "balance_source": "journal_data.json",
   "max_tickers": 3,
   "max_tickers_formula": "10M=3, 20M=4, 30M=5, 40M=6...",
   "selected": [
     {
-      "ticker": "UNG",
-      "score": 6.5,
+      "ticker": "TLT",
+      "score": 6.1,
       "bias": "LONG"
     },
     {
-      "ticker": "XLF",
-      "score": 6.35,
-      "bias": "SHORT"
+      "ticker": "UNG",
+      "score": 6.02,
+      "bias": "LONG"
     },
     {
-      "ticker": "TLT",
-      "score": 6.2,
+      "ticker": "MES",
+      "score": 6.0,
       "bias": "LONG"
     }
   ],
   "all_scored": [
     {
-      "ticker": "UNG",
-      "score": 6.5,
-      "bias": "LONG"
-    },
-    {
-      "ticker": "XLF",
-      "score": 6.35,
-      "bias": "SHORT"
-    },
-    {
       "ticker": "TLT",
-      "score": 6.2,
+      "score": 6.1,
       "bias": "LONG"
     },
     {
-      "ticker": "QQQ",
-      "score": 6.05,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "IBIT",
-      "score": 5.9,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "MGC",
-      "score": 5.75,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "MNQ",
-      "score": 5.6,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "M2K",
-      "score": 5.45,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "M6E",
-      "score": 5.3,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "M6B",
-      "score": 5.15,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "MCL",
-      "score": 5.0,
-      "bias": "SHORT"
+      "ticker": "UNG",
+      "score": 6.02,
+      "bias": "LONG"
     },
     {
       "ticker": "MES",
-      "score": 4.85,
-      "bias": "SHORT"
+      "score": 6.0,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MGC",
+      "score": 5.98,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MNQ",
+      "score": 5.84,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M6E",
+      "score": 5.76,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M2K",
+      "score": 5.63,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MCL",
+      "score": 5.52,
+      "bias": "LONG"
     },
     {
       "ticker": "MYM",
-      "score": 4.7,
-      "bias": "SHORT"
+      "score": 5.5,
+      "bias": "LONG"
     },
     {
       "ticker": "SIL",
-      "score": 4.55,
-      "bias": "SHORT"
+      "score": 5.36,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M6B",
+      "score": 5.34,
+      "bias": "LONG"
     },
     {
       "ticker": "GLD",
-      "score": 4.4,
+      "score": 4.1,
       "bias": "SHORT"
     },
     {
-      "ticker": "SLV",
-      "score": 4.25,
+      "ticker": "USO",
+      "score": 3.78,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "AAPL",
+      "score": 3.7,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "IWM",
+      "score": 3.57,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "ETH",
+      "score": 3.49,
       "bias": "SHORT"
     },
     {
       "ticker": "SPY",
-      "score": 4.1,
+      "score": 3.41,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "BTC",
+      "score": 3.28,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "QQQ",
+      "score": 3.2,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "XLF",
+      "score": 3.04,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "NVDA",
+      "score": 2.85,
       "bias": "SHORT"
     }
   ],
   "bottom": [
     {
-      "ticker": "UNG",
-      "score": 6.5,
+      "ticker": "TLT",
+      "score": 6.1,
       "bias": "LONG"
     },
     {
-      "ticker": "TLT",
-      "score": 6.2,
+      "ticker": "UNG",
+      "score": 6.02,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MES",
+      "score": 6.0,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MGC",
+      "score": 5.98,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MNQ",
+      "score": 5.84,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M6E",
+      "score": 5.76,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M2K",
+      "score": 5.63,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MCL",
+      "score": 5.52,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "MYM",
+      "score": 5.5,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "SIL",
+      "score": 5.36,
+      "bias": "LONG"
+    },
+    {
+      "ticker": "M6B",
+      "score": 5.34,
       "bias": "LONG"
     }
   ],
   "top": [
     {
-      "ticker": "XLF",
-      "score": 6.35,
+      "ticker": "GLD",
+      "score": 4.1,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "USO",
+      "score": 3.78,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "AAPL",
+      "score": 3.7,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "IWM",
+      "score": 3.57,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "ETH",
+      "score": 3.49,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "SPY",
+      "score": 3.41,
+      "bias": "SHORT"
+    },
+    {
+      "ticker": "BTC",
+      "score": 3.28,
       "bias": "SHORT"
     },
     {
       "ticker": "QQQ",
-      "score": 6.05,
+      "score": 3.2,
       "bias": "SHORT"
     },
     {
-      "ticker": "IBIT",
-      "score": 5.9,
+      "ticker": "XLF",
+      "score": 3.04,
       "bias": "SHORT"
     },
     {
-      "ticker": "MGC",
-      "score": 5.75,
-      "bias": "SHORT"
-    },
-    {
-      "ticker": "MNQ",
-      "score": 5.6,
+      "ticker": "NVDA",
+      "score": 2.85,
       "bias": "SHORT"
     }
   ],
+  "ticker_meta": {
+    "TLT": {
+      "micro_symbol": "10Y/TLT",
+      "has_micro": false,
+      "confidence_pct": 61,
+      "raw_score": 6.1
+    },
+    "UNG": {
+      "micro_symbol": "MNG/UNG",
+      "has_micro": false,
+      "confidence_pct": 60,
+      "raw_score": 6.02
+    },
+    "MES": {
+      "micro_symbol": "MES",
+      "has_micro": true,
+      "confidence_pct": 60,
+      "raw_score": 6.0
+    },
+    "MGC": {
+      "micro_symbol": "MGC",
+      "has_micro": true,
+      "confidence_pct": 60,
+      "raw_score": 5.98
+    },
+    "MNQ": {
+      "micro_symbol": "MNQ",
+      "has_micro": true,
+      "confidence_pct": 58,
+      "raw_score": 5.84
+    },
+    "M6E": {
+      "micro_symbol": "M6E",
+      "has_micro": true,
+      "confidence_pct": 58,
+      "raw_score": 5.76
+    },
+    "M2K": {
+      "micro_symbol": "M2K",
+      "has_micro": true,
+      "confidence_pct": 56,
+      "raw_score": 5.63
+    },
+    "MCL": {
+      "micro_symbol": "MCL",
+      "has_micro": true,
+      "confidence_pct": 55,
+      "raw_score": 5.52
+    },
+    "MYM": {
+      "micro_symbol": "MYM",
+      "has_micro": true,
+      "confidence_pct": 55,
+      "raw_score": 5.5
+    },
+    "SIL": {
+      "micro_symbol": "SIL",
+      "has_micro": true,
+      "confidence_pct": 54,
+      "raw_score": 5.36
+    },
+    "M6B": {
+      "micro_symbol": "M6B",
+      "has_micro": true,
+      "confidence_pct": 53,
+      "raw_score": 5.34
+    },
+    "GLD": {
+      "micro_symbol": "MGC",
+      "has_micro": false,
+      "confidence_pct": 41,
+      "raw_score": 5.9
+    },
+    "USO": {
+      "micro_symbol": "MCL",
+      "has_micro": false,
+      "confidence_pct": 38,
+      "raw_score": 6.22
+    },
+    "AAPL": {
+      "micro_symbol": "NO_MICRO",
+      "has_micro": false,
+      "confidence_pct": 37,
+      "raw_score": 6.3
+    },
+    "IWM": {
+      "micro_symbol": "M2K",
+      "has_micro": false,
+      "confidence_pct": 36,
+      "raw_score": 6.43
+    },
+    "ETH": {
+      "micro_symbol": "NO_MICRO",
+      "has_micro": false,
+      "confidence_pct": 35,
+      "raw_score": 6.51
+    },
+    "SPY": {
+      "micro_symbol": "MES",
+      "has_micro": false,
+      "confidence_pct": 34,
+      "raw_score": 6.59
+    },
+    "BTC": {
+      "micro_symbol": "NO_MICRO",
+      "has_micro": false,
+      "confidence_pct": 33,
+      "raw_score": 6.72
+    },
+    "QQQ": {
+      "micro_symbol": "MNQ",
+      "has_micro": false,
+      "confidence_pct": 32,
+      "raw_score": 6.8
+    },
+    "XLF": {
+      "micro_symbol": "XLF",
+      "has_micro": false,
+      "confidence_pct": 30,
+      "raw_score": 6.96
+    },
+    "NVDA": {
+      "micro_symbol": "NO_MICRO",
+      "has_micro": false,
+      "confidence_pct": 28,
+      "raw_score": 7.15
+    }
+  },
   "version": "V4.6 DYNAMIC - capital based ticker count"
 }
