@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v-1 유로봇 다중 프랍 관제 (TPT · MFFU · TradeDay · Tradeify) | H_G</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182133;
+      --line: #243047;
+      --text: #e6edf7;
+      --muted: #8fa1bf;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .title-group h1 { font-size: 1.25rem; font-weight: 700; }
+    .title-group p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+    .badge.live { color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
+    .badge.dedup { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge.feed-rithmic { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+    .badge.feed-dxfeed { color: #c084fc; border-color: rgba(192, 132, 252, 0.35); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card .label { color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+    .card .val { font-size: 1.4rem; font-weight: 700; }
+    .card .sub { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--panel-2);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+    .nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .firms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .firm-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .firm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .firm-title { font-size: 0.96rem; font-weight: 700; }
+    .firm-conn { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .firm-kpi { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 10px; color: var(--muted); }
+    .acct-list { list-style: none; display: grid; gap: 6px; }
+    .acct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      font-size: 0.82rem;
+    }
+    .acct-row.slot-ready { opacity: 0.55; border: 1px dashed var(--line); }
+    .acct-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .pill {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .pill.active { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+    .pill.ready { background: rgba(143, 161, 191, 0.15); color: var(--muted); }
+    .arch-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.86rem;
+    }
+    .arch-box h2 { font-size: 0.98rem; margin-bottom: 8px; }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+    }
+    .flow-step {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>v-1 유로봇 다중 프랍 관제 · H_G-2Bot-M6E-V1.0</h1>
+        <p>Quantower 1.145.11 All-in-One · Rithmic 3사(TPT · TradeDay · Tradeify) + dxFeed 1사(MFFU) · 50K 확장(최대 15계정)</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge live" id="statusBadge">실시간 · M6E</span>
+        <span class="badge dedup">텔레그램 중복방지 (토픽 6 · 1회만 전송)</span>
+      </div>
+    </header>
+
+    <section class="grid-4">
+      <div class="card">
+        <div class="label">전체 합산 계좌자산 (4개사 통합)</div>
+        <div class="val" id="totalEquity">-</div>
+        <div class="sub" id="acctCapacitySub">가동 4 / 최대 15 계정 (50K 단위 확장)</div>
+      </div>
+      <div class="card">
+        <div class="label">금일 통합 손익</div>
+        <div class="val pos" id="totalDailyPnl">-</div>
+        <div class="sub" id="exposureSub">포지션 4건 · 총 수량 20.0 랏</div>
+      </div>
+      <div class="card">
+        <div class="label">마스터 시그널 &amp; 현재가</div>
+        <div class="val" id="priceVal">-</div>
+        <div class="sub" id="eventSub">-</div>
+      </div>
+      <div class="card">
+        <div class="label">누적 승 / 패 (전략 기준)</div>
+        <div class="val" id="wlVal">-</div>
+        <div class="sub" id="updatedSub">-</div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="tabs" id="firmTabs">
+        <button class="tab-btn active" data-firm="ALL">전체 합산 (4개사)</button>
+        <button class="tab-btn" data-firm="TPT">1. TPT (Rithmic)</button>
+        <button class="tab-btn" data-firm="MFFU">2. MFFU (dxFeed)</button>
+        <button class="tab-btn" data-firm="TRADEDAY">3. TradeDay (Rithmic)</button>
+        <button class="tab-btn" data-firm="TRADEIFY">4. Tradeify (Rithmic)</button>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html">메인 허브</a>
+        <a href="../v2-binance/">v-2 바이낸스</a>
+        <a href="../v3-dividend/">v-3 배당</a>
+        <a href="../journal.html">저널</a>
+      </div>
+    </div>
+
+    <section class="firms-grid" id="firmsGrid"></section>
+
+    <section class="arch-box">
+      <h2>봇 소스 무수정 유지 · 깃허브(docs/) 관제 구성</h2>
+      <div class="arch-flow">
+        <span class="flow-step">1. 유로봇 C# 소스/빌드 유지</span>
+        <span>→</span>
+        <span class="flow-step">2. 텔레그램 토픽 6 (진입·청산 1회 알림)</span>
+        <span>→</span>
+        <span class="flow-step">3. 4개사 50K 계좌 (최대 15개 슬롯 관리)</span>
+        <span>→</span>
+        <span class="flow-step">4. docs/v1-euro/index.html + docs/data/euro_status.json</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let cachedData = null;
+    let selectedFirm = "ALL";
+
+    function renderFirms() {
+      if (!cachedData) return;
+      const grid = document.getElementById("firmsGrid");
+      grid.innerHTML = "";
+      const firms = (cachedData.firms || []).filter(f => selectedFirm === "ALL" || f.firm_id === selectedFirm);
+      firms.forEach(f => {
+        const pnl = Number(f.firm_daily_pnl || 0);
+        const isDx = (f.feed_type || "").toLowerCase() === "dxfeed";
+        const card = document.createElement("div");
+        card.className = "firm-card";
+        const rows = (f.accounts || []).map(a => {
+          const isReady = a.status === "추가대기" || a.status === "SLOT_READY";
+          const aPnl = Number(a.daily_pnl || 0);
+          return `
+            <li class="acct-row ${isReady ? "slot-ready" : ""}">
+              <div>
+                <div>
+                  <strong>${a.id}</strong>
+                  <span class="pill ${isReady ? "ready" : "active"}">${isReady ? "추가대기" : a.lots + " 랏"}</span>
+                </div>
+                ${a.sub_id ? `<div class="acct-sub">${a.sub_id}</div>` : ""}
+              </div>
+              <div style="text-align:right;">
+                <div>$${Number(a.equity || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
+                <div class="${aPnl >= 0 ? "pos" : "neg"}" style="font-size:0.75rem;">
+                  ${isReady ? "세일 시 추가 예정" : (aPnl >= 0 ? "+$" : "-$") + Math.abs(aPnl).toFixed(2)}
+                </div>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="firm-header">
+            <div>
+              <div class="firm-title">${f.firm_name}</div>
+              <div class="firm-conn">${f.connection || ""}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge ${isDx ? "feed-dxfeed" : "feed-rithmic"}">${f.feed_type || ""}</span>
+              <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">가동 ${f.active_accounts}/${f.target_accounts}</div>
+            </div>
+          </div>
+          <div class="firm-kpi">
+            <span>회사 합산: <strong>$${Number(f.firm_equity || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong></span>
+            <span class="${pnl >= 0 ? "pos" : "neg"}"><strong>${pnl >= 0 ? "+$" : "-$"}${Math.abs(pnl).toFixed(2)}</strong></span>
+          </div>
+          <ul class="acct-list">${rows}</ul>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch("../data/euro_status.json?t=" + Date.now());
+        const d = await res.json();
+        cachedData = d;
+        const s = d.summary || {};
+        document.getElementById("totalEquity").textContent = "$" + Number(s.total_equity || 0).toLocaleString("en-US", { minimumFractionDigits: 2 });
+        document.getElementById("acctCapacitySub").textContent = `가동 ${s.active_accounts || 0} / 최대 ${s.max_capacity_accounts || 15} 계정 (${s.total_firms || 4}개 프랍사)`;
+        const tpnl = Number(s.total_daily_pnl || 0);
+        const tpnlEl = document.getElementById("totalDailyPnl");
+        tpnlEl.textContent = (tpnl >= 0 ? "+$" : "-$") + Math.abs(tpnl).toFixed(2);
+        tpnlEl.className = "val " + (tpnl >= 0 ? "pos" : "neg");
+        document.getElementById("exposureSub").textContent = `포지션 ${s.total_open_positions || 0}건 · 총 수량 ${s.total_exposure_lots || 0} 랏`;
+        document.getElementById("priceVal").textContent = Number(d.price || 0).toFixed(5);
+        document.getElementById("eventSub").textContent = d.detail || d.event || "-";
+        document.getElementById("wlVal").textContent = `${s.wins || 0}승 / ${s.losses || 0}패`;
+        document.getElementById("updatedSub").textContent = "기준시각(UTC): " + (d.updated_at_utc || "-");
+        renderFirms();
+      } catch (e) {
+        document.getElementById("eventSub").textContent = "데이터 로딩 대기: " + e.message;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFirm = btn.dataset.firm;
+        renderFirms();
+      });
+    });
+
+    loadStatus();
+    setInterval(loadStatus, 30000);
+  </script>
+</body>
+</html>
