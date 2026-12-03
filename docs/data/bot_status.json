@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T05:14:04Z",
-  "updated_at_kst": "2026-12-03 06:14:04",
-  "btcPrice": 58625.7,
-  "btcChange": "-2.47%",
+  "updated_at": "2026-12-03T05:15:07Z",
+  "updated_at_kst": "2026-12-03 06:15:07",
+  "btcPrice": 58599.9,
+  "btcChange": "-2.48%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1367.71,
-      "avail": 1296.87,
-      "compounding": 136.77,
-      "realizedPnl": 7.41,
-      "realizedPct": "+0.54%",
-      "winText": "오늘 11승 5패 · 승률 69%",
-      "chartCum": "-0.40% (-$5.43)",
+      "total": 1371.64,
+      "avail": 1336.22,
+      "compounding": 137.16,
+      "realizedPnl": 11.51,
+      "realizedPct": "+0.85%",
+      "winText": "오늘 12승 5패 · 승률 71%",
+      "chartCum": "-0.11% (-$1.50)",
       "chartSeries": [
         {
           "date": "12-02",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-03",
-          "bal": 1367.71,
-          "pct": -0.4
+          "bal": 1371.64,
+          "pct": -0.11
         }
       ]
     },
@@ -56,8 +56,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.012 BTC",
-    "unrealized": "+$7.85",
+    "qty": "0.006 BTC",
+    "unrealized": "+$4.08",
     "unrealizedPositive": true,
     "entryBeText": "진입 59,280.1 · BE 59,250.5",
     "tpSteps": [
@@ -66,8 +66,8 @@
         "done": true
       },
       {
-        "label": "TP2 전환선 대기",
-        "done": false
+        "label": "TP2 전환선 완료",
+        "done": true
       },
       {
         "label": "TP3 구름대 대기",
@@ -120,12 +120,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.36x 미달",
+        "val": "0.33x 미달",
         "ok": false
       },
       {
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "06:15:06",
+      "type": "tp",
+      "msg": "[TP2_EXIT] Closed 0.006 (rem 0.006)"
+    },
     {
       "time": "05:45:55",
       "type": "info",
