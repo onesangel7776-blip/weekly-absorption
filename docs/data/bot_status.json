@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T23:43:05Z",
-  "updated_at_kst": "2026-12-04 00:43:05",
-  "btcPrice": 53012.8,
-  "btcChange": "-10.14%",
+  "updated_at": "2026-12-03T23:49:03Z",
+  "updated_at_kst": "2026-12-04 00:49:03",
+  "btcPrice": 53152.0,
+  "btcChange": "-9.76%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1434.48,
-      "avail": 1359.95,
-      "compounding": 143.45,
-      "realizedPnl": 72.1,
-      "realizedPct": "+5.29%",
-      "winText": "오늘 13승 6패 · 승률 68%",
-      "chartCum": "+0.30% (+$4.35)",
+      "total": 1436.71,
+      "avail": 1399.45,
+      "compounding": 143.67,
+      "realizedPnl": 74.52,
+      "realizedPct": "+5.47%",
+      "winText": "오늘 14승 6패 · 승률 70%",
+      "chartCum": "+0.46% (+$6.58)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-04",
-          "bal": 1434.48,
-          "pct": 0.3
+          "bal": 1436.71,
+          "pct": 0.46
         }
       ]
     },
@@ -56,8 +56,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.014 BTC",
-    "unrealized": "+$6.99",
+    "qty": "0.007 BTC",
+    "unrealized": "+$2.52",
     "unrealizedPositive": true,
     "entryBeText": "진입 53,512.0 · BE 53,485.2",
     "tpSteps": [
@@ -66,8 +66,8 @@
         "done": true
       },
       {
-        "label": "TP2 전환선 대기",
-        "done": false
+        "label": "TP2 전환선 완료",
+        "done": true
       },
       {
         "label": "TP3 구름대 대기",
@@ -120,13 +120,13 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.23x 미달",
-        "ok": false
+        "val": "1.47x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "00:49:02",
+      "type": "tp",
+      "msg": "[TP2_EXIT] Closed 0.007 (rem 0.007)"
+    },
     {
       "time": "00:22:25",
       "type": "info",
