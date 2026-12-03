@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T07:31:06Z",
-  "updated_at_kst": "2026-12-03 08:31:06",
-  "btcPrice": 56217.4,
-  "btcChange": "-5.95%",
+  "updated_at": "2026-12-03T07:31:57Z",
+  "updated_at_kst": "2026-12-03 08:31:57",
+  "btcPrice": 55970.0,
+  "btcChange": "-6.53%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1382.27,
-      "avail": 1242.01,
-      "compounding": 138.23,
-      "realizedPnl": 23.02,
-      "realizedPct": "+1.69%",
-      "winText": "오늘 13승 5패 · 승률 72%",
-      "chartCum": "+0.67% (+$9.13)",
+      "total": 1387.81,
+      "avail": 1320.48,
+      "compounding": 138.78,
+      "realizedPnl": 28.93,
+      "realizedPct": "+2.13%",
+      "winText": "오늘 14승 5패 · 승률 74%",
+      "chartCum": "+1.07% (+$14.67)",
       "chartSeries": [
         {
           "date": "12-02",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-03",
-          "bal": 1382.27,
-          "pct": 0.66
+          "bal": 1387.81,
+          "pct": 1.07
         }
       ]
     },
@@ -56,14 +56,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.025 BTC",
-    "unrealized": "+$4.20",
+    "qty": "0.012 BTC",
+    "unrealized": "+$4.99",
     "unrealizedPositive": true,
-    "entryBeText": "진입 56,385.6 · SL 56,723.9",
+    "entryBeText": "진입 56,385.6 · BE 56,357.4",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -137,6 +137,16 @@
   },
   "logs": [
     {
+      "time": "08:31:56",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 56357.4 (qty 0.012)"
+    },
+    {
+      "time": "08:31:50",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.012 -> BE move"
+    },
+    {
       "time": "08:20:12",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.025 BTC @ 56385.6 (SL 56723.9 / TP1 55934.5)"
@@ -200,16 +210,6 @@
       "time": "22:34:49",
       "type": "info",
       "msg": "[BE_MOVE] BUY @ 59579.0 (qty 0.012)"
-    },
-    {
-      "time": "22:34:43",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.012 -> BE move"
-    },
-    {
-      "time": "22:00:17",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.023 BTC @ 59608.8 (SL 59966.5 / TP1 59131.9)"
     }
   ]
 }
