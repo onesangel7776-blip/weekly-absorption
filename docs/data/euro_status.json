@@ -1,1 +1,83 @@
-{"bot":"H_G-2Bot-M6E-V1.0","bot_id":"v-1","symbol":"M6E","account":"Account 1 (USD)","event":"BOT_STARTED","detail":"Topic=6","price":0,"equity":50000,"daily_pnl":0,"open_positions":0,"exposure":0,"wins":1,"losses":0,"updated_at_utc":"2026-12-03T07:25:02Z"}
+{
+  "bot": "H_G-2Bot-M6E-V1.0",
+  "bot_id": "v-1",
+  "symbol": "M6E",
+  "account": "4개 프랍사 통합 (TPT · MFFU · TradeDay · Tradeify)",
+  "event": "BOT_STARTED",
+  "detail": "Topic=6 | 마스터 신호 1회 발송",
+  "price": 0,
+  "equity": 200000,
+  "daily_pnl": 0,
+  "open_positions": 0,
+  "exposure": 0,
+  "wins": 1,
+  "losses": 0,
+  "updated_at_utc": "2026-12-03T07:25:02Z",
+  "telegram_dedup": {
+    "topic_id": 6,
+    "mode": "MASTER_SIGNAL_ONCE",
+    "sent_count_this_bar": 1
+  },
+  "summary": {
+    "total_firms": 4,
+    "active_accounts": 4,
+    "max_capacity_accounts": 15
+  },
+  "firms": [
+    {
+      "firm_id": "TPT",
+      "firm_name": "TPT",
+      "feed_type": "Rithmic",
+      "connection": "Rithmic Chicago Area → All-in-One",
+      "target_accounts": 4,
+      "active_accounts": 1,
+      "accounts": [
+        { "id": "TPTINTRA7332265", "sub_id": "HK179127", "size_k": 50, "status": "가동중", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TPT-50K-02", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TPT-50K-03", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TPT-50K-04", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 }
+      ]
+    },
+    {
+      "firm_id": "MFFU",
+      "firm_name": "MFFU",
+      "feed_type": "dxFeed",
+      "connection": "dxFeed (MFFUPwFgTfVHol) → All-in-One",
+      "target_accounts": 4,
+      "active_accounts": 1,
+      "accounts": [
+        { "id": "MFFUEVRPD775102001", "sub_id": "dxFeed: MFFUPwFgTfVHol", "size_k": 50, "status": "가동중", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "MFFU-50K-02", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "MFFU-50K-03", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "MFFU-50K-04", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 }
+      ]
+    },
+    {
+      "firm_id": "TRADEDAY",
+      "firm_name": "TradeDay",
+      "feed_type": "Rithmic",
+      "connection": "Rithmic Paper Trading Chicago A → All-in-One",
+      "target_accounts": 4,
+      "active_accounts": 1,
+      "accounts": [
+        { "id": "TRADEDAY-50K-01", "sub_id": "50k Intraday Quickpay", "size_k": 50, "status": "가동중", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TRADEDAY-50K-02", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TRADEDAY-50K-03", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TRADEDAY-50K-04", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 }
+      ]
+    },
+    {
+      "firm_id": "TRADEIFY",
+      "firm_name": "Tradeify",
+      "feed_type": "Rithmic",
+      "connection": "Rithmic Chicago Area → All-in-One",
+      "target_accounts": 3,
+      "active_accounts": 1,
+      "accounts": [
+        { "id": "RTU524433011", "sub_id": "Select 50k", "size_k": 50, "status": "가동중", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TRADEIFY-50K-02", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 },
+        { "id": "TRADEIFY-50K-03", "size_k": 50, "status": "추가대기", "equity": 50000, "daily_pnl": 0, "open_pos": 0, "lots": 0 }
+      ]
+    }
+  ]
+}
