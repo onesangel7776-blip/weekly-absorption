@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T21:28:06Z",
-  "updated_at_kst": "2026-12-04 22:28:06",
-  "btcPrice": 48081.8,
-  "btcChange": "-10.69%",
+  "updated_at": "2026-12-04T21:29:11Z",
+  "updated_at_kst": "2026-12-04 22:29:11",
+  "btcPrice": 47933.5,
+  "btcChange": "-10.88%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1437.72,
-      "avail": 1437.72,
-      "compounding": 143.77,
+      "total": 1437.0,
+      "avail": 1293.53,
+      "compounding": 143.7,
       "realizedPnl": 26.23,
       "realizedPct": "+1.86%",
       "winText": "오늘 26승 27패 · 승률 49%",
-      "chartCum": "+0.53% (+$7.59)",
+      "chartCum": "+0.48% (+$6.87)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-04",
-          "bal": 1437.72,
-          "pct": 0.53
+          "bal": 1437.0,
+          "pct": 0.48
         }
       ]
     },
@@ -54,12 +54,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.030 BTC",
+    "unrealized": "+$0.45",
     "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "entryBeText": "진입 47,948.5 · SL 48,236.2",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -125,7 +125,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.13x 통과",
+        "val": "1.90x 통과",
         "ok": true
       },
       {
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "22:29:11",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.03 BTC @ 47948.5 (SL 48236.2 / TP1 47564.9)"
+    },
     {
       "time": "21:56:10",
       "type": "clean",
@@ -205,11 +210,6 @@
       "time": "16:31:10",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.028 BTC @ 50789.3 (SL 51094.0 / TP1 50383.0)"
-    },
-    {
-      "time": "16:02:56",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 51661.0"
     }
   ]
 }
