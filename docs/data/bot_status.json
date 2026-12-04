@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T03:00:05Z",
-  "updated_at_kst": "2026-12-04 04:00:05",
-  "btcPrice": 51988.5,
-  "btcChange": "-12.27%",
+  "updated_at": "2026-12-04T03:03:10Z",
+  "updated_at_kst": "2026-12-04 04:03:10",
+  "btcPrice": 52130.0,
+  "btcChange": "-12.09%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1431.98,
-      "avail": 1358.46,
-      "compounding": 143.2,
-      "realizedPnl": 80.79,
-      "realizedPct": "+5.98%",
-      "winText": "오늘 16승 9패 · 승률 64%",
-      "chartCum": "+0.13% (+$1.85)",
+      "total": 1435.91,
+      "avail": 1399.15,
+      "compounding": 143.59,
+      "realizedPnl": 84.91,
+      "realizedPct": "+6.28%",
+      "winText": "오늘 17승 9패 · 승률 65%",
+      "chartCum": "+0.40% (+$5.78)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-04",
-          "bal": 1431.98,
-          "pct": 0.13
+          "bal": 1435.91,
+          "pct": 0.4
         }
       ]
     },
@@ -56,8 +56,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.014 BTC",
-    "unrealized": "+$9.92",
+    "qty": "0.007 BTC",
+    "unrealized": "+$3.97",
     "unrealizedPositive": true,
     "entryBeText": "진입 52,696.9 · BE 52,670.6",
     "tpSteps": [
@@ -66,8 +66,8 @@
         "done": true
       },
       {
-        "label": "TP2 전환선 대기",
-        "done": false
+        "label": "TP2 전환선 완료",
+        "done": true
       },
       {
         "label": "TP3 구름대 대기",
@@ -120,12 +120,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.56x 미달",
+        "val": "0.64x 미달",
         "ok": false
       },
       {
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "04:03:09",
+      "type": "tp",
+      "msg": "[TP2_EXIT] Closed 0.007 (rem 0.007)"
+    },
     {
       "time": "03:18:19",
       "type": "info",
@@ -205,11 +210,6 @@
       "time": "21:08:06",
       "type": "clean",
       "msg": "[POS_CLOSED] Closed @ 51404.7"
-    },
-    {
-      "time": "21:07:07",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.028 BTC @ 51166.1 (SL 51473.1 / TP1 50756.8)"
     }
   ]
 }
