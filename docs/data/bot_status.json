@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-03T23:59:06Z",
-  "updated_at_kst": "2026-12-04 00:59:06",
-  "btcPrice": 52948.5,
-  "btcChange": "-10.12%",
+  "updated_at": "2026-12-04T00:10:03Z",
+  "updated_at_kst": "2026-12-04 01:10:03",
+  "btcPrice": 52831.6,
+  "btcChange": "-10.50%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1436.71,
+      "total": 1436.74,
       "avail": 1399.45,
       "compounding": 143.67,
       "realizedPnl": 74.52,
       "realizedPct": "+5.47%",
       "winText": "오늘 14승 6패 · 승률 70%",
-      "chartCum": "+0.46% (+$6.58)",
+      "chartCum": "+0.46% (+$6.61)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,7 +25,7 @@
         },
         {
           "date": "12-04",
-          "bal": 1436.71,
+          "bal": 1436.74,
           "pct": 0.46
         }
       ]
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.007 BTC",
-    "unrealized": "+$3.94",
+    "unrealized": "+$4.76",
     "unrealizedPositive": true,
     "entryBeText": "진입 53,512.0 · BE 53,485.2",
     "tpSteps": [
@@ -83,12 +83,12 @@
     "elliott": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEARISH 20 major swings (LL+LH)"
+      "desc": "BEARISH 21 major swings (LL+LH)"
     },
     "harmonic": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEAR EXT (CD/BC=0.67)"
+      "desc": "BEAR EXT (CD/BC=1.90)"
     },
     "ichi": {
       "vote": "-1",
@@ -100,9 +100,9 @@
     "blocked": false,
     "badge": "S/R 가드: 안전 (돌파 구간)",
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
-    "cloudBot": "$79,112.6",
+    "cloudBot": "$78,921.2",
     "cloudTop": "$81,098.0",
-    "kijun": "$65,668.5"
+    "kijun": "$63,493.9"
   },
   "m1Filters": {
     "statusText": "SHORT 조건 충족",
@@ -120,12 +120,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 하단 이탈",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.14x 통과",
+        "val": "1.09x 통과",
         "ok": true
       },
       {
