@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T14:16:04Z",
-  "updated_at_kst": "2026-12-04 15:16:04",
-  "btcPrice": 51718.9,
-  "btcChange": "-2.97%",
+  "updated_at": "2026-12-04T14:17:11Z",
+  "updated_at_kst": "2026-12-04 15:17:11",
+  "btcPrice": 51669.7,
+  "btcChange": "-2.63%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1437.46,
-      "avail": 1437.46,
-      "compounding": 143.75,
+      "total": 1436.74,
+      "avail": 1292.57,
+      "compounding": 143.67,
       "realizedPnl": 34.02,
-      "realizedPct": "+2.42%",
+      "realizedPct": "+2.43%",
       "winText": "오늘 18승 27패 · 승률 40%",
-      "chartCum": "+0.51% (+$7.33)",
+      "chartCum": "+0.46% (+$6.61)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-04",
-          "bal": 1437.46,
-          "pct": 0.51
+          "bal": 1436.74,
+          "pct": 0.46
         }
       ]
     },
@@ -54,12 +54,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.028 BTC",
+    "unrealized": "+$0.11",
     "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "entryBeText": "진입 51,673.5 · SL 51,983.5",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -125,7 +125,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.13x 통과",
+        "val": "1.88x 통과",
         "ok": true
       },
       {
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "15:17:10",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.028 BTC @ 51673.5 (SL 51983.5 / TP1 51260.1)"
+    },
     {
       "time": "15:05:20",
       "type": "clean",
@@ -205,11 +210,6 @@
       "time": "07:57:08",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.028 BTC @ 51455.6 (SL 51764.3 / TP1 51044.0)"
-    },
-    {
-      "time": "06:46:07",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 51869.1"
     }
   ]
 }
