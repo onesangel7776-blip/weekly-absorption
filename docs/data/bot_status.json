@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T20:08:03Z",
-  "updated_at_kst": "2026-12-04 21:08:03",
-  "btcPrice": 48341.8,
-  "btcChange": "-5.47%",
+  "updated_at": "2026-12-04T20:18:07Z",
+  "updated_at_kst": "2026-12-04 21:18:07",
+  "btcPrice": 48339.0,
+  "btcChange": "-8.25%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1429.46,
       "avail": 1361.13,
       "compounding": 142.95,
-      "realizedPnl": 0.88,
-      "realizedPct": "+0.06%",
-      "winText": "오늘 20승 32패 · 승률 38%",
+      "realizedPnl": 9.13,
+      "realizedPct": "+0.64%",
+      "winText": "오늘 20승 30패 · 승률 40%",
       "chartCum": "-0.05% (-$0.67)",
       "chartSeries": [
         {
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.014 BTC",
-    "unrealized": "+$9.88",
+    "unrealized": "+$9.92",
     "unrealizedPositive": true,
     "entryBeText": "진입 49,047.7 · BE 49,023.2",
     "tpSteps": [
@@ -105,8 +105,8 @@
     "kijun": "$63,493.9"
   },
   "m1Filters": {
-    "statusText": "시그널 대기중",
-    "statusColor": "slate",
+    "statusText": "SHORT 조건 충족",
+    "statusColor": "rose",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.65x 미달",
-        "ok": false
+        "val": "1.22x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
