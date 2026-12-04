@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T10:41:06Z",
-  "updated_at_kst": "2026-12-04 11:41:06",
-  "btcPrice": 51527.4,
-  "btcChange": "-3.00%",
+  "updated_at": "2026-12-04T10:52:03Z",
+  "updated_at_kst": "2026-12-04 11:52:03",
+  "btcPrice": 51297.1,
+  "btcChange": "-3.61%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -105,8 +105,8 @@
     "kijun": "$63,493.9"
   },
   "m1Filters": {
-    "statusText": "시그널 대기중",
-    "statusColor": "slate",
+    "statusText": "SHORT 조건 충족",
+    "statusColor": "rose",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -120,17 +120,17 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
-      },
-      {
-        "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.25x 미달",
+        "val": "구름대 중립",
         "ok": false
       },
       {
+        "name": "거래량 필터 (Vol > MA20 × 0.9)",
+        "val": "1.47x 통과",
+        "ok": true
+      },
+      {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매수 우위 (+)",
+        "val": "매도 우위 (-)",
         "ok": true
       }
     ]
