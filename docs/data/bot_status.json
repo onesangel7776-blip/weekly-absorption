@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-04T17:47:01Z",
-  "updated_at_kst": "2026-12-04 18:47:01",
-  "btcPrice": 50370.1,
-  "btcChange": "-5.25%",
+  "updated_at": "2026-12-04T17:53:10Z",
+  "updated_at_kst": "2026-12-04 18:53:10",
+  "btcPrice": 50293.0,
+  "btcChange": "-5.24%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1406.86,
-      "avail": 1265.78,
-      "compounding": 140.69,
-      "realizedPnl": 2.84,
-      "realizedPct": "+0.20%",
-      "winText": "오늘 17승 32패 · 승률 35%",
-      "chartCum": "-1.63% (-$23.27)",
+      "total": 1412.13,
+      "avail": 1341.59,
+      "compounding": 141.21,
+      "realizedPnl": 8.46,
+      "realizedPct": "+0.60%",
+      "winText": "오늘 19승 32패 · 승률 37%",
+      "chartCum": "-1.26% (-$18.00)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-04",
-          "bal": 1406.86,
-          "pct": -1.63
+          "bal": 1412.13,
+          "pct": -1.26
         }
       ]
     },
@@ -56,14 +56,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.028 BTC",
-    "unrealized": "+$7.03",
+    "qty": "0.014 BTC",
+    "unrealized": "+$4.59",
     "unrealizedPositive": true,
-    "entryBeText": "진입 50,621.1 · SL 50,924.8",
+    "entryBeText": "진입 50,621.1 · BE 50,595.8",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -115,8 +115,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "수렴/혼조",
-        "ok": false
+        "val": "역배열 유지",
+        "ok": true
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -125,7 +125,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.54x 미달",
+        "val": "0.73x 미달",
         "ok": false
       },
       {
@@ -136,6 +136,16 @@
     ]
   },
   "logs": [
+    {
+      "time": "18:53:09",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 50595.8 (qty 0.014)"
+    },
+    {
+      "time": "18:53:03",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
+    },
     {
       "time": "17:33:09",
       "type": "entry",
@@ -200,16 +210,6 @@
       "time": "09:15:08",
       "type": "tp",
       "msg": "[TP2_EXIT] Closed 0.007 (rem 0.007)"
-    },
-    {
-      "time": "08:50:29",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 50974.5 (qty 0.014)"
-    },
-    {
-      "time": "08:50:22",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
     }
   ]
 }
