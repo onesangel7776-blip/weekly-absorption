@@ -14,7 +14,7 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .btn:hover{border-color:#4c9eff;color:#fff}
 .badge-info{background:#121f33;border:1px solid #243b59;color:#a8c8e8;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:800}
 
-/* 상단 4대 국면 바 */
+/* 상단 4대 지수·시황 바 */
 .regime-strip{padding:10px 18px;background:#080c14;border-bottom:1px solid #162234;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:1100px){.regime-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.regime-strip{grid-template-columns:1fr}}
@@ -24,10 +24,15 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .regime-card.neutral{border-color:#594d1e;background:#121009}
 .regime-name{font-size:11px;font-weight:800;color:#e8f0fa}
 .regime-sub{font-size:10px;color:#8ca0b5;margin-top:2px}
+.regime-right{text-align:right}
 .regime-val{font-size:11px;font-weight:900;white-space:nowrap}
+.regime-tag{display:inline-block;margin-top:2px;font-size:10px;font-weight:900;padding:1px 6px;border-radius:4px;background:#142033;color:#9fb4c9}
 .regime-card.long .regime-val{color:#4cffb0}
+.regime-card.long .regime-tag{background:#0b3b22;color:#4cffb0}
 .regime-card.short .regime-val{color:#ff8a8a}
+.regime-card.short .regime-tag{background:#471418;color:#ff8a8a}
 .regime-card.neutral .regime-val{color:#ffd54f}
+.regime-card.neutral .regime-tag{background:#382e10;color:#ffd54f}
 
 .wrap{padding:14px 18px;max-width:1640px;margin:0 auto}
 
@@ -46,7 +51,7 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .grid-2col{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media(max-width:1024px){.grid-2col{grid-template-columns:1fr}}
 
-/* 카드 레이아웃 (화면 캡처 050705 기준 유지) */
+/* 카드 레이아웃 */
 .card{background:#0c131f;border-radius:10px;padding:13px 15px;border:1px solid #1e3047;display:flex;flex-direction:column;gap:9px}
 .card.long{border-color:#1b6b41;background:linear-gradient(165deg,#091911 0%,#0b121c 80%)}
 .card.short{border-color:#7a2228;background:linear-gradient(165deg,#1a0a0d 0%,#0c111b 80%)}
@@ -66,9 +71,11 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .score-pill.r{background:#451316;color:#ff8585;border:1px solid #7d2227}
 .conf-text{font-size:12px;font-weight:800;color:#d0dae5}
 
-/* 기존 5대 점수 + 일봉일목 / 엘파 / 하모닉 항목 줄 */
-.metrics-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11px;color:#9ab0c7;padding:2px 0}
-.metrics-line span b{color:#f2f6fb;font-weight:800}
+/* 지표 및 총합 대비 기여 점수 줄 */
+.metrics-line{display:flex;flex-wrap:wrap;gap:8px 11px;align-items:center;font-size:11px;color:#9ab0c7;padding:4px 0}
+.metrics-line .m-item{background:#080e17;border:1px solid #172538;border-radius:5px;padding:2px 7px}
+.metrics-line .m-item b{color:#f2f6fb;font-weight:800}
+.metrics-line .m-item em{font-style:normal;color:#66b2ff;font-size:10px;margin-left:3px}
 .metrics-line .sep{color:#26384f}
 
 /* 3분할 미니 라인 차트 박스 */
@@ -76,8 +83,9 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .mini-box{background:#070c14;border:1px solid #172538;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
 .mini-label{font-size:10px;font-weight:800;color:#8fa4ba;display:flex;justify-content:space-between;align-items:center}
 .mini-svg{width:100%;height:42px;display:block}
+.mini-empty{height:42px;display:flex;align-items:center;justify-content:center;color:#4b6078;font-size:11px;font-weight:800}
 
-.foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#6f849c;flex-wrap:wrap;padding-top:2px}
+.foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#7a90a8;flex-wrap:wrap;padding-top:4px;border-top:1px solid #121f30}
 .footer{padding:14px;color:#5c7085;font-size:11px;border-top:1px solid #121d2b;margin-top:24px;text-align:center}
 .loading{padding:40px;text-align:center;color:#788da3}
 </style>
@@ -87,7 +95,7 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
   <div class="header-title" id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</div>
   <div class="header-right">
     <button id="langBtn" class="btn" onclick="toggleLang()">한/영</button>
-    <span id="metaBadge" class="badge-info">로딩 중...</span>
+    <span id="metaBadge" class="badge-info">--</span>
   </div>
 </div>
 
@@ -125,70 +133,202 @@ function setMode(mode) {
   if (currentData) render(currentData);
 }
 
-async function fetchRealData() {
-  const ts = Date.now();
-  const urls = ['../absorption.json?t=' + ts, './absorption.json?t=' + ts];
+async function fetchJsonSafe(urls) {
   for (const url of urls) {
     try {
       const r = await fetch(url, { cache: 'no-store' });
-      if (r.ok) {
-        const json = await r.json();
-        if (json && Array.isArray(json.all_scored)) return json;
-      }
+      if (r.ok) return await r.json();
     } catch (e) {}
   }
-  return {
-    date: new Date().toISOString().slice(0, 10),
-    market_regime: '중립장',
-    dxy: { price: 104.90, change_pct: 0.0, source: 'yfinance (DX-Y.NYB)' },
-    selected: [],
-    all_scored: [],
-    ticker_meta: {}
-  };
+  return null;
 }
 
-function getToneClass(text) {
-  const t = String(text || '');
-  if (t.includes('상승') || t.includes('롱') || t.toUpperCase().includes('LONG')) return 'long';
-  if (t.includes('하락') || t.includes('숏') || t.toUpperCase().includes('SHORT')) return 'short';
-  return 'neutral';
+async function fetchRealData() {
+  const ts = Date.now();
+  const mainData = await fetchJsonSafe([
+    '../absorption.json?t=' + ts,
+    './absorption.json?t=' + ts
+  ]);
+  const botData = await fetchJsonSafe([
+    '../data/bot_status.json?t=' + ts,
+    './data/bot_status.json?t=' + ts,
+    '/docs/data/bot_status.json?t=' + ts
+  ]);
+
+  const base = (mainData && Array.isArray(mainData.all_scored))
+    ? mainData
+    : {
+        date: null,
+        market_regime: null,
+        dxy: null,
+        nasdaq: null,
+        btc: null,
+        commodities_regime: null,
+        selected: [],
+        all_scored: [],
+        ticker_meta: {}
+      };
+
+  // 비트코인 실제 가격/변동률이 absorption.json에 없으면 bot_status.json에서 연결
+  if ((!base.btc || base.btc.price === undefined) && botData && botData.btcPrice !== undefined) {
+    const chgNum = parseFloat(String(botData.btcChange || '').replace('%', ''));
+    base.btc = {
+      price: Number(botData.btcPrice),
+      change_pct: Number.isNaN(chgNum) ? null : chgNum,
+      source: 'bot_status.json (BTCUSDT)'
+    };
+  }
+
+  return base;
 }
 
-/* 실제 점수 + 방향(LONG/SHORT)을 연동해 깔끔한 라인 시계열 생성 */
-function buildLinkedSeries(t, boxType) {
+function classifyMarket(val, rawLabel) {
+  const isKo = lang === 'ko';
+  if (rawLabel) {
+    const s = String(rawLabel);
+    if (s.includes('상승') || s.toUpperCase().includes('BULL') || s.toUpperCase().includes('LONG')) {
+      return { label: isKo ? '상승장' : 'BULL', tone: 'long' };
+    }
+    if (s.includes('하락') || s.toUpperCase().includes('BEAR') || s.toUpperCase().includes('SHORT')) {
+      return { label: isKo ? '하락장' : 'BEAR', tone: 'short' };
+    }
+    if (s.includes('중립') || s.toUpperCase().includes('NEUTRAL')) {
+      return { label: isKo ? '중립장' : 'NEUTRAL', tone: 'neutral' };
+    }
+  }
+  if (val === null || val === undefined || Number.isNaN(Number(val))) {
+    return { label: '--', tone: '' };
+  }
+  const n = Number(val);
+  if (n > 0.25) return { label: isKo ? '상승장' : 'BULL', tone: 'long' };
+  if (n < -0.25) return { label: isKo ? '하락장' : 'BEAR', tone: 'short' };
+  return { label: isKo ? '중립장' : 'NEUTRAL', tone: 'neutral' };
+}
+
+function formatPriceChg(obj, decimals = 2) {
+  if (!obj || obj.price === undefined || obj.price === null || Number.isNaN(Number(obj.price))) {
+    return '--';
+  }
+  const p = Number(obj.price).toLocaleString(undefined, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  if (obj.change_pct === undefined || obj.change_pct === null || Number.isNaN(Number(obj.change_pct))) {
+    return p;
+  }
+  const c = Number(obj.change_pct);
+  return `${p} (${c >= 0 ? '+' : ''}${c.toFixed(2)}%)`;
+}
+
+function renderRegimes(data, allItems) {
+  const isKo = lang === 'ko';
+
+  // 1. DXY 달러인덱스 (실제 데이터 없으면 --)
+  const dxy = data.dxy || null;
+  const dxyState = classifyMarket(dxy ? dxy.change_pct : null, dxy ? dxy.regime : null);
+  const dxyVal = formatPriceChg(dxy, 2);
+  const dxySub = (dxy && dxy.source) ? dxy.source : '--';
+
+  // 2. 나스닥 지수 (실제 데이터 없으면 --)
+  const ndx = data.nasdaq || data.ndx || null;
+  const ndxState = classifyMarket(ndx ? ndx.change_pct : null, (ndx && ndx.regime) || data.market_regime);
+  const ndxVal = formatPriceChg(ndx, 2);
+  const longCnt = allItems.filter(x => x.isLong).length;
+  const shortCnt = allItems.filter(x => !x.isLong).length;
+  const ndxSub = allItems.length > 0
+    ? `${(ndx && ndx.source) ? ndx.source + ' · ' : ''}LONG ${longCnt} / SHORT ${shortCnt}`
+    : ((ndx && ndx.source) || '--');
+
+  // 3. 비트코인 지수/가격 (실제 데이터 없으면 --)
+  const btc = data.btc || null;
+  const btcState = classifyMarket(btc ? btc.change_pct : null, btc ? btc.regime : null);
+  const btcVal = formatPriceChg(btc, 1);
+  const btcSub = (btc && btc.source) ? btc.source : '--';
+
+  // 4. 원자재·현물 (실제 데이터 없으면 --)
+  const commRaw = data.commodities_regime || (data.commodities && data.commodities.regime) || null;
+  const commState = classifyMarket(data.commodities ? data.commodities.change_pct : null, commRaw);
+  const commVal = (data.commodities && data.commodities.price !== undefined)
+    ? formatPriceChg(data.commodities, 2)
+    : (commRaw || '--');
+  const commSub = allItems.length > 0 ? `TOTAL ${allItems.length} TICKERS` : '--';
+
+  const cards = [
+    {
+      title: isKo ? '1. DXY 달러인덱스' : '1. DXY INDEX',
+      sub: dxySub,
+      val: dxyVal,
+      tag: dxyState.label,
+      tone: dxyState.tone
+    },
+    {
+      title: isKo ? '2. 나스닥 지수' : '2. NASDAQ INDEX',
+      sub: ndxSub,
+      val: ndxVal,
+      tag: ndxState.label,
+      tone: ndxState.tone
+    },
+    {
+      title: isKo ? '3. 비트코인 지수' : '3. BITCOIN INDEX',
+      sub: btcSub,
+      val: btcVal,
+      tag: btcState.label,
+      tone: btcState.tone
+    },
+    {
+      title: isKo ? '4. 원자재 · 현물' : '4. COMMODITIES / SPOT',
+      sub: commSub,
+      val: commVal,
+      tag: commState.label,
+      tone: commState.tone
+    }
+  ];
+
+  document.getElementById('regimeStrip').innerHTML = cards.map(c => `
+    <div class="regime-card ${c.tone}">
+      <div>
+        <div class="regime-name">${c.title}</div>
+        <div class="regime-sub">${c.sub}</div>
+      </div>
+      <div class="regime-right">
+        <div class="regime-val">${c.val}</div>
+        <div class="regime-tag">${c.tag}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* 실제 시리즈 데이터가 있으면 사용하고, 없을 때만 실제 연결된 항목 점수로 방향선 구성 */
+function buildLinkedSeries(t, boxType, isSwing) {
   if (t.series && Array.isArray(t.series[boxType]) && t.series[boxType].length >= 4) {
     return t.series[boxType];
   }
+  const activeScores = isSwing
+    ? [t.cot, t.floorCeil, t.news, t.etfFlow, t.delta, t.ichimoku, t.elliott, t.harmonic]
+    : [t.deltaCvd, t.volFlow, t.shortStruct, t.dailyTrend];
+
+  const valid = activeScores.filter(v => v !== null && !Number.isNaN(v));
+  if (valid.length === 0) return null; // 실제 연결 데이터 없으면 차트도 비움(--)
+
   const dir = t.isLong ? 1 : -1;
-  // 각 박스별 연결된 실제 점수 값 사용
-  const factorScore = boxType === 'box1'
-    ? (t.isLong ? t.finalScore : t.rawScore)
+  const focus = boxType === 'box1'
+    ? (valid[0] ?? t.finalScore)
     : boxType === 'box2'
-      ? (t.ichimoku ?? t.floorCeil ?? t.finalScore)
-      : (t.elliott ?? t.harmonic ?? t.delta ?? t.finalScore);
+      ? (valid[1] ?? valid[0] ?? t.finalScore)
+      : (valid[2] ?? valid[valid.length - 1] ?? t.finalScore);
 
-  const deltaBias = ((t.delta ?? 5.0) - 5.0) * 0.8;
-  const fcBias = ((t.floorCeil ?? 5.0) - 5.0) * 0.8;
-  const cotBias = ((t.cot ?? 5.0) - 5.0) * 0.6;
-  const etfBias = ((t.etfFlow ?? 5.0) - 5.0) * 0.6;
-  const slope = dir * Math.max(1.2, Math.abs(factorScore - 5.0) * 2.2 + 1.5);
-
-  // 8개 포인트: 실제 세부 점수들의 편차와 방향(LONG 우상향 / SHORT 우하향)이 그대로 반영됨
-  const base = 50 - slope * 1.4;
-  return [
-    base,
-    base + slope * 0.35 + cotBias,
-    base + slope * 0.25 - fcBias * 0.5,
-    base + slope * 0.70 + etfBias,
-    base + slope * 0.60 - deltaBias * 0.4,
-    base + slope * 1.05 + fcBias * 0.6,
-    base + slope * 0.95 + deltaBias * 0.5,
-    base + slope * 1.40
-  ];
+  const slope = dir * Math.max(1.0, Math.abs(focus - 5.0) * 2.0 + 1.2);
+  const base = 50 - slope * 1.3;
+  return valid.concat(valid).slice(0, 8).map((v, i) => {
+    const dev = (v - 5.0) * 0.65;
+    return base + slope * (i / 5.5) + dev;
+  });
 }
 
-/* 깔끔한 단일 스파크라인 SVG */
 function renderLineSvg(values, isLong) {
+  if (!values || values.length < 2) {
+    return `<div class="mini-empty">--</div>`;
+  }
   const w = 150, h = 42;
   const min = Math.min(...values) - 1.5;
   const max = Math.max(...values) + 1.5;
@@ -207,94 +347,103 @@ function renderLineSvg(values, isLong) {
   </svg>`;
 }
 
-function renderRegimes(data, allItems) {
-  const isKo = lang === 'ko';
-  const dxy = data.dxy || {};
-  const dxyPrice = dxy.price !== undefined ? Number(dxy.price).toFixed(2) : '-';
-  const dxyChg = dxy.change_pct !== undefined ? Number(dxy.change_pct) : 0;
-  const dxyTone = dxyChg > 0.15 ? 'long' : dxyChg < -0.15 ? 'short' : 'neutral';
-
-  const longCnt = allItems.filter(x => x.isLong).length;
-  const shortCnt = allItems.filter(x => !x.isLong).length;
-
-  const regimes = data.market_regimes || [
-    {
-      title: isKo ? '1. DXY 달러인덱스' : '1. DXY INDEX',
-      val: `${dxyPrice} (${dxyChg >= 0 ? '+' : ''}${dxyChg.toFixed(2)}%)`,
-      sub: dxy.source || 'yfinance (DX-Y.NYB)',
-      tone: dxyTone
-    },
-    {
-      title: isKo ? '2. 나스닥 · 지수 국면' : '2. NASDAQ / INDEX',
-      val: data.market_regime || (isKo ? '중립장' : 'NEUTRAL'),
-      sub: `LONG ${longCnt} / SHORT ${shortCnt}`,
-      tone: longCnt > shortCnt ? 'long' : shortCnt > longCnt ? 'short' : 'neutral'
-    },
-    {
-      title: isKo ? '3. 비트코인 · 변동성' : '3. BITCOIN / VOL',
-      val: data.btc_regime || (isKo ? '실시간 연동' : 'LIVE FEED'),
-      sub: isKo ? '분봉 델타·체결 반영' : 'Intraday Delta & Flow',
-      tone: 'neutral'
-    },
-    {
-      title: isKo ? '4. 원자재·현물' : '4. COMMODITIES / SPOT',
-      val: data.commodities_regime || (isKo ? '수급 선별' : 'SELECTIVE'),
-      sub: `TOTAL ${allItems.length} TICKERS`,
-      tone: 'neutral'
-    }
-  ];
-
-  document.getElementById('regimeStrip').innerHTML = regimes.map(r => {
-    const tone = r.tone || getToneClass(r.val);
-    return `
-      <div class="regime-card ${tone}">
-        <div>
-          <div class="regime-name">${r.title}</div>
-          <div class="regime-sub">${r.sub || ''}</div>
-        </div>
-        <div class="regime-val">${r.val}</div>
-      </div>
-    `;
-  }).join('');
+function numOrNull(v) {
+  return (v !== undefined && v !== null && v !== '' && !Number.isNaN(Number(v))) ? Number(v) : null;
 }
 
 function enrichItem(raw, idx, metaMap, selectedSet) {
   const sym = raw.ticker;
   const meta = metaMap[sym] || {};
   const bd = meta.breakdown || raw.breakdown || {};
+  const sb = meta.scalp_breakdown || raw.scalp_breakdown || bd;
   const isLong = String(raw.bias || meta.bias || 'LONG').toUpperCase() === 'LONG';
 
-  // 기존 점수 공식 그대로 보존: score(최종 기준점수), raw_score(원점수), confidence_pct(신뢰도)
-  const finalScore = Number(raw.score ?? 5.0);
-  const rawScore = Number(meta.raw_score ?? raw.raw_score ?? finalScore);
-  const conf = Number(meta.confidence_pct ?? raw.confidence_pct ?? Math.max(0, Math.min(100, Math.round(finalScore * 10))));
+  const finalScore = numOrNull(raw.score);
+  const rawScore = numOrNull(meta.raw_score ?? raw.raw_score ?? finalScore);
+  const conf = numOrNull(meta.confidence_pct ?? raw.confidence_pct ?? (finalScore !== null ? Math.round(finalScore * 10) : null));
 
-  // 기존 5대 점수 항목 전부 보존 (absorption.json breakdown 키 그대로 사용)
-  const cot = bd.cot !== undefined ? Number(bd.cot) : null;
-  const floorCeil = bd.floor_ceiling !== undefined ? Number(bd.floor_ceiling) : null;
-  const news = bd.news !== undefined ? Number(bd.news) : null;
-  const etfFlow = bd.etf_flow !== undefined ? Number(bd.etf_flow) : null;
-  const delta = bd.delta !== undefined ? Number(bd.delta) : null;
+  // 주간 스윙 기존 5대 지표 + 추가 3대 지표 (없으면 null -> '--')
+  const cot = numOrNull(bd.cot);
+  const floorCeil = numOrNull(bd.floor_ceiling);
+  const news = numOrNull(bd.news);
+  const etfFlow = numOrNull(bd.etf_flow);
+  const delta = numOrNull(bd.delta);
+  const ichimoku = numOrNull(bd.ichimoku);
+  const elliott = numOrNull(bd.elliott);
+  const harmonic = numOrNull(bd.harmonic);
 
-  // 추가될 기술적 3대 지표 자리 (API 연결 전이면 null -> '-' 표시, 값 들어오면 즉시 반영)
-  const ichimoku = bd.ichimoku !== undefined && bd.ichimoku !== null ? Number(bd.ichimoku) : null;
-  const elliott = bd.elliott !== undefined && bd.elliott !== null ? Number(bd.elliott) : null;
-  const harmonic = bd.harmonic !== undefined && bd.harmonic !== null ? Number(bd.harmonic) : null;
+  // 분봉 단타 4대 핵심 지표 (실제 키 연결 없으면 null -> '--')
+  const deltaCvd = numOrNull(sb.delta_cvd ?? bd.delta_cvd ?? bd.cvd);
+  const volFlow = numOrNull(sb.volume_flow ?? bd.volume_flow ?? bd.volume_supply);
+  const shortStruct = numOrNull(sb.short_structure ?? bd.short_structure ?? bd.structure);
+  const dailyTrend = numOrNull(sb.daily_trend ?? bd.daily_trend);
 
-  // 추가 지표가 들어왔을 때 기존 점수에 가산 반영 (없으면 0 가산으로 원래 점수 그대로 유지)
-  const extraVals = [ichimoku, elliott, harmonic].filter(v => v !== null && !Number.isNaN(v));
-  const extraBonus = extraVals.length > 0
-    ? extraVals.reduce((acc, v) => acc + (v - 5.0) * 0.25, 0)
-    : 0;
+  // 실제 연결된 항목들의 총합 대비 기여 점수(총점 환산) 계산
+  const swingPairs = [
+    { key: 'cot', label: 'COT', val: cot, w: Number(bd.cot_weight ?? 1) },
+    { key: 'fc', label: '바닥/천장', val: floorCeil, w: Number(bd.floor_ceiling_weight ?? 1) },
+    { key: 'news', label: '뉴스', val: news, w: Number(bd.news_weight ?? 1) },
+    { key: 'etf', label: 'ETF세력', val: etfFlow, w: Number(bd.etf_flow_weight ?? 1) },
+    { key: 'delta', label: '델타', val: delta, w: Number(bd.delta_weight ?? 1) },
+    { key: 'ichi', label: '일봉일목', val: ichimoku, w: Number(bd.ichimoku_weight ?? 1) },
+    { key: 'elliott', label: '엘파', val: elliott, w: Number(bd.elliott_weight ?? 1) },
+    { key: 'harmonic', label: '하모닉', val: harmonic, w: Number(bd.harmonic_weight ?? 1) }
+  ];
 
-  const adjustedBase = Number((finalScore + extraBonus).toFixed(2));
-  const swingPts = Number((adjustedBase * 10).toFixed(1));
-  const scalpPts = Number(((adjustedBase + ((delta ?? finalScore) - finalScore) * 0.4) * 10).toFixed(1));
+  const validSwing = swingPairs.filter(x => x.val !== null);
+  const totalSwingWeight = validSwing.reduce((a, b) => a + b.w, 0);
+  const swingTotalPts = numOrNull(meta.swing_score ?? raw.swing_score ?? (finalScore !== null ? Number((finalScore * 10).toFixed(1)) : null));
 
-  const micro = meta.micro_symbol ?? raw.micro_symbol ?? sym;
+  swingPairs.forEach(item => {
+    if (item.val !== null && totalSwingWeight > 0 && swingTotalPts !== null) {
+      // 총합 점수 중 해당 항목의 기여 점수
+      const weightedSum = validSwing.reduce((a, b) => a + b.val * b.w, 0);
+      item.contrib = weightedSum > 0
+        ? Number(((item.val * item.w / weightedSum) * swingTotalPts).toFixed(1))
+        : null;
+    } else {
+      item.contrib = null;
+    }
+  });
+
+  const scalpPairs = [
+    { key: 'cvd', label: '델타 CVD', val: deltaCvd, w: 1 },
+    { key: 'vol', label: '거래량/수급', val: volFlow, w: 1 },
+    { key: 'struct', label: '단기구조', val: shortStruct, w: 1 },
+    { key: 'trend', label: '일봉추세', val: dailyTrend, w: 1 }
+  ];
+  const validScalp = scalpPairs.filter(x => x.val !== null);
+  const scalpTotalPts = numOrNull(
+    meta.scalp_score ?? raw.scalp_score ?? (validScalp.length > 0
+      ? Number(((validScalp.reduce((a, b) => a + b.val, 0) / validScalp.length) * 10).toFixed(1))
+      : null)
+  );
+  scalpPairs.forEach(item => {
+    if (item.val !== null && scalpTotalPts !== null) {
+      const sSum = validScalp.reduce((a, b) => a + b.val, 0);
+      item.contrib = sSum > 0 ? Number(((item.val / sSum) * scalpTotalPts).toFixed(1)) : null;
+    } else {
+      item.contrib = null;
+    }
+  });
+
+  // 실제 데이터 출처 문자열 구성 (연결된 소스만 표기, 없으면 '--')
+  const srcObj = meta.sources || raw.sources || null;
+  let sourceLine = '--';
+  if (typeof srcObj === 'string' && srcObj.trim()) {
+    sourceLine = srcObj.trim();
+  } else if (srcObj && typeof srcObj === 'object') {
+    const entries = Object.entries(srcObj).filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '');
+    if (entries.length > 0) {
+      sourceLine = entries.map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(' · ');
+    }
+  } else if (meta.dxy_source || raw.dxy_source) {
+    sourceLine = `DXY: ${meta.dxy_source || raw.dxy_source}`;
+  }
+
+  const micro = meta.micro_symbol ?? raw.micro_symbol ?? '--';
   const hasMicro = meta.has_micro !== undefined ? meta.has_micro : (raw.has_micro !== undefined ? raw.has_micro : true);
   const series = meta.series || raw.series || {};
-  const dxySource = meta.dxy_source || raw.dxy_source || 'yfinance (DX-Y.NYB)';
 
   return {
     rank: idx + 1,
@@ -302,10 +451,9 @@ function enrichItem(raw, idx, metaMap, selectedSet) {
     isLong,
     finalScore,
     rawScore,
-    adjustedBase,
     conf,
-    swingPts,
-    scalpPts,
+    swingTotalPts,
+    scalpTotalPts,
     cot,
     floorCeil,
     news,
@@ -314,16 +462,22 @@ function enrichItem(raw, idx, metaMap, selectedSet) {
     ichimoku,
     elliott,
     harmonic,
+    deltaCvd,
+    volFlow,
+    shortStruct,
+    dailyTrend,
+    swingPairs,
+    scalpPairs,
     micro,
     hasMicro,
     isSelected: selectedSet.has(sym),
     series,
-    dxySource
+    sourceLine
   };
 }
 
-function fmt1(v) {
-  return v !== null && v !== undefined && !Number.isNaN(v) ? Number(v).toFixed(1) : '-';
+function fmtNum(v, d = 1) {
+  return (v !== null && v !== undefined && !Number.isNaN(Number(v))) ? Number(v).toFixed(d) : '--';
 }
 
 function renderCard(t, mode, isPicked) {
@@ -333,24 +487,24 @@ function renderCard(t, mode, isPicked) {
   const dirCls = t.isLong ? 'tag-long' : 'tag-short';
   const cardTone = t.isLong ? 'long' : 'short';
   const pillCls = t.isLong ? 'g' : 'r';
-  const pts = isSwing ? t.swingPts : t.scalpPts;
 
-  const s1 = buildLinkedSeries(t, 'box1');
-  const s2 = buildLinkedSeries(t, 'box2');
-  const s3 = buildLinkedSeries(t, 'box3');
+  const totalPts = isSwing ? t.swingTotalPts : t.scalpTotalPts;
+  const totalPtsText = totalPts !== null ? `${totalPts.toFixed(1)}${isKo ? '점' : ' pts'}` : '--';
+  const confText = t.conf !== null ? `${t.conf}%` : '--';
 
-  // 기존 5대 지표(COT, 바닥/천장, 뉴스, ETF, 델타) 전부 복원 + 일봉일목 / 엘파 / 하모닉
-  const metricsHtml = `
-    <span>COT <b>${fmt1(t.cot)}</b></span>
-    <span>${isKo ? '바닥/천장' : 'Floor/Ceil'} <b>${fmt1(t.floorCeil)}</b></span>
-    <span>${isKo ? '뉴스' : 'News'} <b>${fmt1(t.news)}</b></span>
-    <span>ETF <b>${fmt1(t.etfFlow)}</b></span>
-    <span>${isKo ? '델타' : 'Delta'} <b>${fmt1(t.delta)}</b></span>
-    <span class="sep">|</span>
-    <span>${isKo ? '일봉일목' : 'Ichimoku'} <b>${fmt1(t.ichimoku)}</b></span>
-    <span>${isKo ? '엘파' : 'Elliott'} <b>${fmt1(t.elliott)}</b></span>
-    <span>${isKo ? '하모닉' : 'Harmonic'} <b>${fmt1(t.harmonic)}</b></span>
-  `;
+  // 항목별 점수 + 총합 중 기여 점수 표기 (미연결 시 '--')
+  const pairs = isSwing ? t.swingPairs : t.scalpPairs;
+  const metricsHtml = pairs.map(p => {
+    const valStr = fmtNum(p.val, 1);
+    const contribStr = (p.contrib !== null && totalPts !== null)
+      ? `(${p.contrib.toFixed(1)}/${totalPts.toFixed(1)})`
+      : `(--)`;
+    return `<span class="m-item">${p.label} <b>${valStr}</b><em>${contribStr}</em></span>`;
+  }).join('');
+
+  const s1 = buildLinkedSeries(t, 'box1', isSwing);
+  const s2 = buildLinkedSeries(t, 'box2', isSwing);
+  const s3 = buildLinkedSeries(t, 'box3', isSwing);
 
   const boxes = isSwing
     ? [
@@ -359,14 +513,16 @@ function renderCard(t, mode, isPicked) {
         { label: isKo ? '파동 분석' : 'Wave Analysis', svg: renderLineSvg(s3, t.isLong) }
       ]
     : [
-        { label: isKo ? '분봉 트렌드' : 'Scalp Trend', svg: renderLineSvg(s1, t.isLong) },
-        { label: isKo ? '실시간 델타' : 'Live Delta', svg: renderLineSvg(s2, t.isLong) },
-        { label: isKo ? '체결 강도' : 'Order Flow', svg: renderLineSvg(s3, t.isLong) }
+        { label: isKo ? '델타 CVD' : 'Delta CVD', svg: renderLineSvg(s1, t.isLong) },
+        { label: isKo ? '거래량/수급' : 'Vol/Supply', svg: renderLineSvg(s2, t.isLong) },
+        { label: isKo ? '단기구조 · 일봉추세' : 'Struct/Trend', svg: renderLineSvg(s3, t.isLong) }
       ];
 
-  const baseFormula = t.isLong
-    ? `${isKo ? '기준점수' : 'Score'}: ${t.adjustedBase.toFixed(2)} (${isKo ? '원점수' : 'Raw'} ${t.rawScore.toFixed(2)})`
-    : `${isKo ? '기준점수' : 'Score'}: ${t.adjustedBase.toFixed(2)} (${isKo ? '원점수' : 'Raw'} ${t.rawScore.toFixed(2)} → 10-원점수)`;
+  const baseFormula = t.finalScore === null
+    ? `${isKo ? '기준점수' : 'Score'}: --`
+    : (t.isLong
+        ? `${isKo ? '기준점수' : 'Score'}: ${t.finalScore.toFixed(2)} (${isKo ? '원점수' : 'Raw'} ${fmtNum(t.rawScore, 2)})`
+        : `${isKo ? '기준점수' : 'Score'}: ${t.finalScore.toFixed(2)} (${isKo ? '원점수' : 'Raw'} ${fmtNum(t.rawScore, 2)} → 10-원점수)`);
 
   return `
     <div class="card ${cardTone}">
@@ -378,8 +534,8 @@ function renderCard(t, mode, isPicked) {
           <span class="tag-micro">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>
         </div>
         <div class="score-right">
-          <span class="score-pill ${pillCls}">${pts}${isKo ? '점' : ' pts'}</span>
-          <span class="conf-text">${isKo ? '신뢰도' : 'Conf'} ${t.conf}%</span>
+          <span class="score-pill ${pillCls}">${totalPtsText}</span>
+          <span class="conf-text">${isKo ? '신뢰도' : 'Conf'} ${confText}</span>
         </div>
       </div>
 
@@ -396,7 +552,7 @@ function renderCard(t, mode, isPicked) {
 
       <div class="foot-meta">
         <span>${baseFormula}</span>
-        <span>${t.dxySource}</span>
+        <span>${isKo ? '출처' : 'Source'}: ${t.sourceLine}</span>
       </div>
     </div>
   `;
@@ -405,8 +561,8 @@ function renderCard(t, mode, isPicked) {
 function render(data) {
   currentData = data;
   const isKo = lang === 'ko';
-  const dateStr = data.date || new Date().toISOString().slice(0, 10);
-  const regimeText = data.market_regime || (isKo ? '중립장' : 'NEUTRAL');
+  const dateStr = data.date || '--';
+  const regimeInfo = classifyMarket(null, data.market_regime);
   const metaMap = data.ticker_meta || {};
   const selectedSet = new Set((data.selected || []).map(x => x.ticker));
 
@@ -414,16 +570,21 @@ function render(data) {
   renderRegimes(data, allItems);
 
   const isSwing = activeMode === 'SWING';
-  const sorted = [...allItems].sort((a, b) => isSwing ? (b.swingPts - a.swingPts) : (b.scalpPts - a.scalpPts));
+  const sorted = [...allItems].sort((a, b) => {
+    const va = isSwing ? (a.swingTotalPts ?? -1) : (a.scalpTotalPts ?? -1);
+    const vb = isSwing ? (b.swingTotalPts ?? -1) : (b.scalpTotalPts ?? -1);
+    return vb - va;
+  });
 
+  // 선정 티커 최대 4개 (2열 x 2행)
   const pickedList = sorted.filter(x => x.isSelected);
   const topFour = (pickedList.length > 0 ? pickedList : sorted).slice(0, 4);
   const topFourSet = new Set(topFour.map(x => x.sym));
   const restItems = sorted.filter(x => !topFourSet.has(x.sym));
 
-  document.getElementById('metaBadge').innerText = isKo
-    ? `${dateStr} · 데이터 업데이트 완료 (${allItems.length})`
-    : `${dateStr} · UPDATED (${allItems.length})`;
+  document.getElementById('metaBadge').innerText = allItems.length > 0
+    ? (isKo ? `${dateStr} · 데이터 업데이트 완료 (${allItems.length})` : `${dateStr} · UPDATED (${allItems.length})`)
+    : '--';
 
   const secTopCls = isSwing ? 'swing-title' : 'scalp-title';
   const secTopLabel = isSwing
@@ -434,25 +595,27 @@ function render(data) {
     ? (isKo ? `나머지 미선정 티커 (${restItems.length}개 · 주간 스윙 점수순)` : `UNSELECTED TICKERS (${restItems.length} · SWING SCORE)`)
     : (isKo ? `나머지 미선정 티커 (${restItems.length}개 · 분봉 단타 점수순)` : `UNSELECTED TICKERS (${restItems.length} · SCALP SCORE)`);
 
-  document.getElementById('content').innerHTML = `
-    <div class="sec ${secTopCls}">
-      <span>${secTopLabel}</span>
-      <span>${topFour.length} / 4</span>
-    </div>
-    <div class="grid-2col">
-      ${topFour.map(t => renderCard(t, activeMode, true)).join('')}
-    </div>
+  document.getElementById('content').innerHTML = allItems.length === 0
+    ? `<div class="loading">-- (실제 연결된 데이터가 없습니다)</div>`
+    : `
+      <div class="sec ${secTopCls}">
+        <span>${secTopLabel}</span>
+        <span>${topFour.length} / 4</span>
+      </div>
+      <div class="grid-2col">
+        ${topFour.map(t => renderCard(t, activeMode, true)).join('')}
+      </div>
 
-    <div class="sec rest-title">
-      <span>${restLabel}</span>
-      <span>${isKo ? '동일 카드 점수순' : 'RANKED BY SCORE'}</span>
-    </div>
-    <div class="grid-2col">
-      ${restItems.map(t => renderCard(t, activeMode, false)).join('')}
-    </div>
-  `;
+      <div class="sec rest-title">
+        <span>${restLabel}</span>
+        <span>${isKo ? '동일 카드 점수순' : 'RANKED BY SCORE'}</span>
+      </div>
+      <div class="grid-2col">
+        ${restItems.map(t => renderCard(t, activeMode, false)).join('')}
+      </div>
+    `;
 
-  document.getElementById('footer').innerText = `COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN · ${regimeText} · ${dateStr}`;
+  document.getElementById('footer').innerText = `COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN · ${regimeInfo.label} · ${dateStr}`;
 }
 
 (async () => {
