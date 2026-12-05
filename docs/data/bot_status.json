@@ -2,25 +2,25 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T20:04:08Z",
-  "updated_at_kst": "2026-12-05 21:04:08",
-  "btcPrice": 43317.0,
-  "btcChange": "-10.76%",
+  "updated_at": "2026-12-05T20:07:06Z",
+  "updated_at_kst": "2026-12-05 21:07:06",
+  "btcPrice": 43358.7,
+  "btcChange": "-10.56%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1339.08,
-      "avail": 1303.96,
-      "compounding": 133.91,
-      "realizedPnl": -57.63,
-      "realizedPct": "-4.13%",
-      "winText": "오늘 30승 44패 · 승률 41%",
-      "chartCum": "+0.00% (+$0.00)",
+      "total": 1340.81,
+      "avail": 1340.81,
+      "compounding": 134.08,
+      "realizedPnl": -55.74,
+      "realizedPct": "-3.99%",
+      "winText": "오늘 31승 44패 · 승률 41%",
+      "chartCum": "-0.00% (-$0.00)",
       "chartSeries": [
         {
           "date": "12-05",
-          "bal": 1339.08,
+          "bal": 1340.81,
           "pct": 0.0
         }
       ]
@@ -51,8 +51,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.008 BTC",
-    "unrealized": "+$2.39",
+    "qty": "0.000 BTC",
+    "unrealized": "+$0.00",
     "unrealizedPositive": true,
     "entryBeText": "진입 43,615.8 · BE 43,594.0",
     "tpSteps": [
@@ -65,8 +65,8 @@
         "done": true
       },
       {
-        "label": "TP3 구름대 대기",
-        "done": false
+        "label": "TP3 구름대 완료",
+        "done": true
       }
     ]
   },
@@ -115,12 +115,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 상단 돌파",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.52x 미달",
+        "val": "0.76x 미달",
         "ok": false
       },
       {
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "21:07:03",
+      "type": "tp",
+      "msg": "[TP3_EXIT] Closed remaining 0.008"
+    },
     {
       "time": "20:33:06",
       "type": "tp",
