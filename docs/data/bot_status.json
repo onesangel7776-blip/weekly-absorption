@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T14:18:06Z",
-  "updated_at_kst": "2026-12-05 15:18:06",
-  "btcPrice": 43346.1,
-  "btcChange": "-16.15%",
+  "updated_at": "2026-12-05T14:29:04Z",
+  "updated_at_kst": "2026-12-05 15:29:04",
+  "btcPrice": 43548.3,
+  "btcChange": "-15.97%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1349.73,
       "avail": 1349.73,
       "compounding": 134.97,
-      "realizedPnl": -52.0,
-      "realizedPct": "-3.71%",
-      "winText": "오늘 33승 47패 · 승률 41%",
+      "realizedPnl": -43.22,
+      "realizedPct": "-3.10%",
+      "winText": "오늘 33승 44패 · 승률 43%",
       "chartCum": "-0.00% (-$0.00)",
       "chartSeries": [
         {
@@ -110,8 +110,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "정배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -120,8 +120,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.51x 통과",
-        "ok": true
+        "val": "0.42x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
