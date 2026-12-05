@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T05:45:05Z",
-  "updated_at_kst": "2026-12-05 06:45:05",
-  "btcPrice": 44461.2,
-  "btcChange": "-14.13%",
+  "updated_at": "2026-12-05T05:46:06Z",
+  "updated_at_kst": "2026-12-05 06:46:06",
+  "btcPrice": 44536.8,
+  "btcChange": "-14.14%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1438.14,
       "avail": 1438.14,
       "compounding": 143.81,
-      "realizedPnl": 18.3,
-      "realizedPct": "+1.29%",
-      "winText": "오늘 32승 41패 · 승률 44%",
+      "realizedPnl": 17.59,
+      "realizedPct": "+1.24%",
+      "winText": "오늘 31승 41패 · 승률 43%",
       "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
         {
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.99x 통과",
+        "val": "0.95x 통과",
         "ok": true
       },
       {
@@ -130,5 +130,11 @@
       }
     ]
   },
-  "logs": []
+  "logs": [
+    {
+      "time": "06:46:05",
+      "type": "warn",
+      "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 44536.8"
+    }
+  ]
 }
