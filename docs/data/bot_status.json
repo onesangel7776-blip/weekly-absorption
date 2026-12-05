@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T00:19:06Z",
-  "updated_at_kst": "2026-12-05 01:19:06",
-  "btcPrice": 45011.7,
-  "btcChange": "-14.42%",
+  "updated_at": "2026-12-05T00:29:07Z",
+  "updated_at_kst": "2026-12-05 01:29:07",
+  "btcPrice": 45218.8,
+  "btcChange": "-15.26%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1458.51,
       "avail": 1458.51,
       "compounding": 145.85,
-      "realizedPnl": 43.48,
-      "realizedPct": "+3.07%",
-      "winText": "오늘 32승 42패 · 승률 43%",
+      "realizedPnl": 42.15,
+      "realizedPct": "+2.98%",
+      "winText": "오늘 31승 42패 · 승률 42%",
       "chartCum": "+1.98% (+$28.38)",
       "chartSeries": [
         {
@@ -130,12 +130,12 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.69x 미달",
+        "val": "0.42x 미달",
         "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매도 우위 (-)",
+        "val": "매수 우위 (+)",
         "ok": true
       }
     ]
