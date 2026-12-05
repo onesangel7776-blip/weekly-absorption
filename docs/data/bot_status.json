@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T00:45:42Z",
-  "updated_at_kst": "2026-12-05 01:45:42",
-  "btcPrice": 44480.2,
-  "btcChange": "-16.37%",
+  "updated_at": "2026-12-05T00:46:49Z",
+  "updated_at_kst": "2026-12-05 01:46:49",
+  "btcPrice": 44616.9,
+  "btcChange": "-15.67%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1463.85,
-      "avail": 1392.6,
-      "compounding": 146.38,
-      "realizedPnl": 48.6,
-      "realizedPct": "+3.43%",
-      "winText": "오늘 34승 42패 · 승률 45%",
-      "chartCum": "+2.36% (+$33.72)",
+      "total": 1464.03,
+      "avail": 1464.03,
+      "compounding": 146.4,
+      "realizedPnl": 49.14,
+      "realizedPct": "+3.47%",
+      "winText": "오늘 35승 42패 · 승률 45%",
+      "chartCum": "+2.37% (+$33.90)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -30,8 +30,8 @@
         },
         {
           "date": "12-05",
-          "bal": 1463.85,
-          "pct": 2.36
+          "bal": 1464.03,
+          "pct": 2.37
         }
       ]
     },
@@ -59,16 +59,16 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
-    "qty": "0.016 BTC",
-    "unrealized": "+$4.01",
+    "active": false,
+    "side": "FLAT (대기중)",
+    "qty": "0.000 BTC",
+    "unrealized": "$0.00",
     "unrealizedPositive": true,
-    "entryBeText": "진입 44,730.7 · BE 44,708.3",
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
-        "label": "TP1 완료 (BE)",
-        "done": true
+        "label": "TP1 +8% 대기",
+        "done": false
       },
       {
         "label": "TP2 전환선 대기",
@@ -130,7 +130,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.26x 통과",
+        "val": "1.31x 통과",
         "ok": true
       },
       {
@@ -141,6 +141,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "01:46:46",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 44616.9"
+    },
     {
       "time": "01:45:42",
       "type": "info",
@@ -210,11 +215,6 @@
       "time": "21:56:10",
       "type": "clean",
       "msg": "[POS_CLOSED] Closed @ 48448.8"
-    },
-    {
-      "time": "21:56:06",
-      "type": "tp",
-      "msg": "[TP3_EXIT] Closed remaining 0.007"
     }
   ]
 }
