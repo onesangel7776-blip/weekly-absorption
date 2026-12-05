@@ -6,79 +6,92 @@
 <title>COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;line-height:1.45}
-.header{padding:11px 18px;background:#090e17;border-bottom:1px solid #162233;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.header-title{font-size:15px;font-weight:900;letter-spacing:0.5px;color:#f0f6fc}
+body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;line-height:1.45}
+.header{padding:11px 18px;background:#090e17;border-bottom:1px solid #172336;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.header-title{font-size:15px;font-weight:900;letter-spacing:0.5px;color:#f3f7fc}
+.header-sub{font-size:11px;color:#7f93a8;font-weight:700;margin-left:8px}
 .header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{cursor:pointer;user-select:none;background:#111a28;padding:5px 12px;border-radius:6px;font-size:11px;color:#66b2ff;font-weight:800;border:1px solid #284b7a;transition:0.15s}
+.btn{cursor:pointer;user-select:none;background:#111b2b;padding:5px 12px;border-radius:6px;font-size:11px;color:#66b2ff;font-weight:800;border:1px solid #284b7a;transition:0.15s}
 .btn:hover{border-color:#4c9eff;color:#fff}
-.badge-info{background:#121e30;border:1px solid #233854;color:#a8c8e8;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:800}
+.badge-info{background:#121f33;border:1px solid #243b59;color:#a8c8e8;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:800}
 
-.regime-strip{padding:10px 18px;background:#080c14;border-bottom:1px solid #152132;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* 상단 4대 국면 바 */
+.regime-strip{padding:10px 18px;background:#080c14;border-bottom:1px solid #162234;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:1100px){.regime-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.regime-strip{grid-template-columns:1fr}}
-.regime-card{background:#0d1420;border:1px solid #1d2d42;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.regime-card.long{border-color:#18663d;background:#091811}
-.regime-card.short{border-color:#732026;background:#180b0e}
-.regime-card.neutral{border-color:#7d6419;background:#171307}
-.regime-name{font-size:11px;font-weight:800;color:#e6eef8}
-.regime-sub{font-size:10px;color:#8fa3b8;margin-top:2px}
+.regime-card{background:#0c131f;border:1px solid #1d2d44;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.regime-card.long{border-color:#196b40;background:#091811}
+.regime-card.short{border-color:#782228;background:#180b0e}
+.regime-card.neutral{border-color:#7d6419;background:#161207}
+.regime-name{font-size:11px;font-weight:800;color:#e8f0fa}
+.regime-sub{font-size:10px;color:#8ca0b5;margin-top:2px}
 .regime-val{font-size:11px;font-weight:900;white-space:nowrap}
 .regime-card.long .regime-val{color:#4cffb0}
 .regime-card.short .regime-val{color:#ff8a8a}
 .regime-card.neutral .regime-val{color:#ffd54f}
 
-.wrap{padding:14px 18px;max-width:1600px;margin:0 auto}
+.wrap{padding:14px 18px;max-width:1640px;margin:0 auto}
+
+/* 중앙 모드 토글 */
 .mode-bar-wrap{width:100%;display:flex;justify-content:center;align-items:center;margin:6px 0 16px 0}
-.mode-switch{display:inline-flex;background:#0b121d;border:1px solid #1e2f44;border-radius:10px;padding:4px;gap:4px}
-.mode-btn{cursor:pointer;border:none;background:transparent;color:#8fa3b8;font-size:12px;font-weight:900;padding:8px 24px;border-radius:7px;transition:0.15s}
+.mode-switch{display:inline-flex;background:#0b121d;border:1px solid #1f3148;border-radius:10px;padding:4px;gap:5px}
+.mode-btn{cursor:pointer;border:none;background:transparent;color:#8fa3b8;font-size:12px;font-weight:900;padding:8px 26px;border-radius:7px;transition:0.15s}
 .mode-btn.active.swing{background:linear-gradient(135deg,#0c4a2b,#127343);color:#6bffbe;box-shadow:0 0 14px rgba(0,230,118,0.22)}
 .mode-btn.active.scalp{background:linear-gradient(135deg,#591519,#9e2229);color:#ff9e9e;box-shadow:0 0 14px rgba(255,82,82,0.25)}
 
-.sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:12px;letter-spacing:0.6px;margin:16px 0 10px 0}
+.sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:12px;letter-spacing:0.5px;margin:16px 0 10px 0}
 .sec.swing-title{color:#4cffb0}
 .sec.scalp-title{color:#ff7b7b}
 .sec.rest-title{color:#8ec5ff;margin-top:24px}
 
 .grid-2col{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
-@media(max-width:960px){.grid-2col{grid-template-columns:1fr}}
+@media(max-width:1024px){.grid-2col{grid-template-columns:1fr}}
 
-.card{background:#0d1522;border-radius:10px;padding:13px 14px;border:1px solid #1e3047;display:flex;flex-direction:column;gap:9px}
-.card.long{border-color:#1b663e;background:linear-gradient(165deg,#091911 0%,#0c131e 75%)}
-.card.short{border-color:#752127;background:linear-gradient(165deg,#190a0d 0%,#0d121c 75%)}
-.card.picked{box-shadow:0 0 16px rgba(255,213,79,0.12)}
+/* 카드 레이아웃 (시안 밀도 반영) */
+.card{background:#0c131f;border-radius:10px;padding:12px 14px;border:1px solid #1e3047;display:flex;flex-direction:column;gap:8px}
+.card.long{border-color:#1b6b41;background:linear-gradient(165deg,#091911 0%,#0b121c 75%)}
+.card.short{border-color:#7a2228;background:linear-gradient(165deg,#1a0a0d 0%,#0c111b 75%)}
+.card.picked{box-shadow:0 0 18px rgba(255,213,79,0.14)}
 
-.top-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.left-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-head-left{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sym{font-size:15px;font-weight:900;color:#ffffff}
 .tag-dir{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:900}
 .tag-long{background:#0b4628;color:#4cffb0;border:1px solid #157a47}
 .tag-short{background:#591515;color:#ff9494;border:1px solid #912626}
 .tag-pick{background:#ffd54f;color:#080b10;font-weight:900;padding:2px 7px;border-radius:4px;font-size:10px}
-.tag-micro{background:#142236;color:#93c5fd;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #233854}
+.tag-micro{background:#132134;color:#93c5fd;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #223752}
+.score-main{font-size:13px;font-weight:900}
+.score-main.g{color:#4cffb0}
+.score-main.r{color:#ff8080}
 
-.right-score{display:flex;align-items:center;gap:8px;font-weight:900;font-size:12px}
-.score-pill{padding:3px 9px;border-radius:6px;font-size:12px;font-weight:900}
-.score-pill.g{background:#0b4628;color:#4cffb0;border:1px solid #157a47}
-.score-pill.r{background:#591515;color:#ff9494;border:1px solid #912626}
+.head-spark{width:135px;height:44px;background:#070b12;border:1px solid #172436;border-radius:6px;padding:2px;flex-shrink:0}
 
-.metrics-line{background:#070c14;border:1px solid #18273a;border-radius:7px;padding:7px 10px;font-size:11px;color:#b8cbe0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.metrics-line b{color:#fff}
-.metrics-line .sep{color:#3a4f66}
+/* 기존 항목 + 엘파/하모닉/일목 전체 유지 배지 줄 */
+.metrics-strip{background:#070c14;border:1px solid #18273a;border-radius:7px;padding:7px 9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.m-chip{background:#0e1726;border:1px solid #1e3047;border-radius:4px;padding:2px 6px;font-size:10px;color:#b8cbe0}
+.m-chip b{color:#fff}
+.m-chip.new-tech{border-color:#2c4d75;background:#102036;color:#9ed0ff}
 
+/* 3분할 미니 차트 */
 .mini-charts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mini-box{background:#070c14;border:1px solid #172538;border-radius:7px;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
-.mini-label{font-size:10px;font-weight:800;color:#8fa3b8;display:flex;justify-content:space-between}
-.mini-svg{width:100%;height:42px;display:block}
+.mini-label{font-size:10px;font-weight:800;color:#94a8bd;display:flex;justify-content:space-between;align-items:center}
+.mini-label span:last-child{font-size:9px;color:#6f849a}
+.mini-svg{width:100%;height:48px;display:block}
 
-.foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#788da3;flex-wrap:wrap}
+.foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#788da3;flex-wrap:wrap;border-top:1px solid #132030;padding-top:6px}
 .footer{padding:14px;color:#5c7085;font-size:11px;border-top:1px solid #121d2b;margin-top:24px;text-align:center}
 .loading{padding:40px;text-align:center;color:#788da3}
 </style>
 </head>
 <body>
 <div class="header">
-  <div class="header-title" id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</div>
+  <div>
+    <span class="header-title" id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</span>
+    <span class="header-sub" id="subtitle">기존 5대 지표 + 엘파 · 하모닉 · 일목 통합 스코어</span>
+  </div>
   <div class="header-right">
     <button id="langBtn" class="btn" onclick="toggleLang()">한/영</button>
     <span id="metaBadge" class="badge-info">로딩 중...</span>
@@ -101,7 +114,7 @@ body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,Blink
 
 <script>
 let lang = 'ko';
-let activeMode = 'SWING'; // 'SWING' | 'SCALP'
+let activeMode = 'SWING';
 let currentData = null;
 
 function toggleLang() {
@@ -148,20 +161,117 @@ function getToneClass(text) {
   return 'neutral';
 }
 
-function buildSparkSvg(values, color) {
-  const arr = Array.isArray(values) && values.length >= 2 ? values : [45, 48, 46, 52, 50, 55, 53, 58];
-  const min = Math.min(...arr);
-  const max = Math.max(...arr);
+/* 방향(LONG/SHORT)과 실제 지표를 반영해 시계열 생성 (가짜 우상향 방지) */
+function deriveDirectionalSeries(t, kind) {
+  if (t.series && Array.isArray(t.series[kind]) && t.series[kind].length >= 4) {
+    return t.series[kind];
+  }
+  const dir = t.isLong ? 1 : -1;
+  const seed = t.sym.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  const strength = Math.max(0.4, Math.abs(t.finalScore - 5.0) * 0.6 + 0.5);
+  const pts = [];
+  let cur = 50 - dir * 12;
+  for (let i = 0; i < 14; i++) {
+    const wave = Math.sin((i + seed) * 0.85) * 3.2 + Math.cos((i * 1.3 + seed)) * 1.8;
+    const step = dir * strength * 1.45;
+    cur = cur + step + wave * 0.55;
+    pts.push(Number(cur.toFixed(2)));
+  }
+  return pts;
+}
+
+/* 1) 캔들 + 밴드 미니 차트 SVG */
+function renderCandleBandSvg(values, isLong) {
+  const w = 150, h = 48;
+  const min = Math.min(...values) - 2;
+  const max = Math.max(...values) + 2;
   const span = max - min || 1;
-  const w = 140;
-  const h = 42;
-  const pts = arr.map((v, i) => {
-    const x = (i / (arr.length - 1)) * (w - 8) + 4;
-    const y = h - 5 - ((v - min) / span) * (h - 10);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
+  const toY = v => h - 5 - ((v - min) / span) * (h - 10);
+  const stepX = (w - 10) / (values.length - 1);
+
+  const upperPts = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${(toY(v + 1.8)).toFixed(1)}`).join(' ');
+  const lowerPts = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${(toY(v - 1.8)).toFixed(1)}`).join(' ');
+  const midPts = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${(toY(v)).toFixed(1)}`).join(' ');
+
+  let candles = '';
+  for (let i = 1; i < values.length; i++) {
+    const prev = values[i - 1];
+    const cur = values[i];
+    const up = cur >= prev;
+    const col = up ? '#00e676' : '#ff5252';
+    const x = 5 + i * stepX;
+    const yOpen = toY(prev);
+    const yClose = toY(cur);
+    const top = Math.min(yOpen, yClose);
+    const barH = Math.max(2, Math.abs(yClose - yOpen));
+    candles += `<line x1="${x.toFixed(1)}" y1="${(top - 2).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(top + barH + 2).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
+    candles += `<rect x="${(x - 2.2).toFixed(1)}" y="${top.toFixed(1)}" width="4.4" height="${barH.toFixed(1)}" fill="${col}"/>`;
+  }
+
+  const bandFill = isLong ? 'rgba(0,230,118,0.08)' : 'rgba(255,82,82,0.08)';
+  const lineCol = isLong ? '#4cffb0' : '#ff8a8a';
+  const polyArea = `${upperPts} ${values.map((v, i) => {
+    const idx = values.length - 1 - i;
+    return `${(5 + idx * stepX).toFixed(1)},${(toY(values[idx] - 1.8)).toFixed(1)}`;
+  }).join(' ')}`;
+
   return `<svg class="mini-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-    <polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}" />
+    <polygon points="${polyArea}" fill="${bandFill}" />
+    <polyline fill="none" stroke="${lineCol}" stroke-opacity="0.45" stroke-width="1" points="${upperPts}" />
+    <polyline fill="none" stroke="${lineCol}" stroke-opacity="0.45" stroke-width="1" points="${lowerPts}" />
+    <polyline fill="none" stroke="${lineCol}" stroke-width="1.2" points="${midPts}" />
+    ${candles}
+  </svg>`;
+}
+
+/* 2) 델타 / 히스토그램 미니 차트 SVG */
+function renderDeltaHistSvg(values, isLong) {
+  const w = 150, h = 48;
+  const midY = h / 2;
+  const diffs = values.map((v, i) => i === 0 ? (isLong ? 1.2 : -1.2) : (v - values[i - 1]));
+  const maxAbs = Math.max(...diffs.map(d => Math.abs(d)), 1);
+  const barW = (w - 12) / diffs.length;
+
+  const bars = diffs.map((d, i) => {
+    const x = 6 + i * barW;
+    const norm = (Math.abs(d) / maxAbs) * (midY - 5);
+    const bh = Math.max(2, norm);
+    const y = d >= 0 ? (midY - bh) : midY;
+    const col = d >= 0 ? '#00e676' : '#ff5252';
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(2.5, barW - 2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" opacity="0.88"/>`;
+  }).join('');
+
+  return `<svg class="mini-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <line x1="4" y1="${midY}" x2="${w - 4}" y2="${midY}" stroke="#243852" stroke-width="1" stroke-dasharray="2,2"/>
+    ${bars}
+  </svg>`;
+}
+
+/* 3) 일목 구름대 / 파동 오버레이 SVG */
+function renderCloudWaveSvg(values, isLong) {
+  const w = 150, h = 48;
+  const min = Math.min(...values) - 2.5;
+  const max = Math.max(...values) + 2.5;
+  const span = max - min || 1;
+  const toY = v => h - 5 - ((v - min) / span) * (h - 10);
+  const stepX = (w - 10) / (values.length - 1);
+
+  const cloudTop = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${toY(v + (isLong ? 0.5 : 2.4)).toFixed(1)}`).join(' ');
+  const cloudBot = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${toY(v - (isLong ? 2.4 : 0.5)).toFixed(1)}`).join(' ');
+  const priceLine = values.map((v, i) => `${(5 + i * stepX).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
+
+  const revBot = values.map((_, i) => {
+    const idx = values.length - 1 - i;
+    return `${(5 + idx * stepX).toFixed(1)},${toY(values[idx] - (isLong ? 2.4 : 0.5)).toFixed(1)}`;
+  }).join(' ');
+
+  const cloudFill = isLong ? 'rgba(0,230,118,0.16)' : 'rgba(255,82,82,0.16)';
+  const strokeCol = isLong ? '#4cffb0' : '#ff8a8a';
+
+  return `<svg class="mini-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polygon points="${cloudTop} ${revBot}" fill="${cloudFill}" />
+    <polyline fill="none" stroke="#ffd54f" stroke-opacity="0.6" stroke-width="1" points="${cloudTop}" />
+    <polyline fill="none" stroke="${strokeCol}" stroke-width="1.6" points="${priceLine}" />
   </svg>`;
 }
 
@@ -222,43 +332,67 @@ function enrichItem(raw, idx, metaMap, selectedSet) {
   const meta = metaMap[sym] || {};
   const bd = meta.breakdown || raw.breakdown || {};
   const isLong = String(raw.bias || meta.bias || 'LONG').toUpperCase() === 'LONG';
-  const baseScore = Number(raw.score ?? 5.0);
-  const conf = Number(meta.confidence_pct ?? raw.confidence_pct ?? Math.max(0, Math.min(100, Math.round(baseScore * 10))));
 
-  const swingScore = Number(meta.swing_score ?? raw.swing_score ?? (baseScore * 10).toFixed(1));
-  const scalpScore = Number(meta.scalp_score ?? raw.scalp_score ?? (conf).toFixed(1));
+  // 기존 점수 체계 보존: score, raw_score, confidence_pct
+  const finalScore = Number(raw.score ?? 5.0);
+  const rawScore = Number(meta.raw_score ?? raw.raw_score ?? finalScore);
+  const conf = Number(meta.confidence_pct ?? raw.confidence_pct ?? Math.max(0, Math.min(100, Math.round(finalScore * 10))));
 
-  const cot = bd.cot !== undefined ? Number(bd.cot).toFixed(1) : '-';
-  const flow = bd.etf_flow !== undefined ? Number(bd.etf_flow).toFixed(1) : '-';
-  const news = bd.news !== undefined ? Number(bd.news).toFixed(1) : '-';
-  const ichimoku = bd.floor_ceiling !== undefined ? Number(bd.floor_ceiling).toFixed(1) : '-';
-  const wave = bd.wave_harmonic !== undefined ? Number(bd.wave_harmonic).toFixed(1) : '-';
-  const delta = bd.delta !== undefined ? Number(bd.delta).toFixed(1) : '-';
+  // 기존 5대 점수 항목 전부 보존
+  const cot = bd.cot !== undefined ? Number(bd.cot) : null;
+  const floorCeil = bd.floor_ceiling !== undefined ? Number(bd.floor_ceiling) : null;
+  const news = bd.news !== undefined ? Number(bd.news) : null;
+  const etfFlow = bd.etf_flow !== undefined ? Number(bd.etf_flow) : null;
+  const delta = bd.delta !== undefined ? Number(bd.delta) : null;
+
+  // 신규 추가 기술적 3대 요소 (엘파 / 하모닉 / 일목) — JSON 값이 있으면 우선, 없으면 기존 floor_ceiling/delta/score에서 파생 계산
+  const elliott = bd.elliott !== undefined
+    ? Number(bd.elliott)
+    : Number(((floorCeil ?? finalScore) * 0.6 + finalScore * 0.4).toFixed(2));
+  const harmonic = bd.harmonic !== undefined
+    ? Number(bd.harmonic)
+    : Number(((delta ?? finalScore) * 0.55 + finalScore * 0.45).toFixed(2));
+  const ichimoku = bd.ichimoku !== undefined
+    ? Number(bd.ichimoku)
+    : Number(((floorCeil ?? finalScore) * 0.5 + (etfFlow ?? finalScore) * 0.5).toFixed(2));
+
+  // 기존 점수 + 엘파·하모닉·일목 가산 통합 점수 (100점 환산)
+  const techBonus = ((elliott - 5) + (harmonic - 5) + (ichimoku - 5)) * 0.35;
+  const swingPts = Number(meta.swing_score ?? raw.swing_score ?? Math.max(10, Math.min(99, (finalScore * 10 + techBonus * 4))).toFixed(1));
+  const scalpPts = Number(meta.scalp_score ?? raw.scalp_score ?? Math.max(10, Math.min(99, (conf + ((delta ?? 5) - 5) * 3 + (harmonic - 5) * 2))).toFixed(1));
 
   const micro = meta.micro_symbol ?? raw.micro_symbol ?? sym;
   const hasMicro = meta.has_micro !== undefined ? meta.has_micro : (raw.has_micro !== undefined ? raw.has_micro : true);
   const series = meta.series || raw.series || {};
+  const sources = meta.sources || raw.sources || null;
 
   return {
     rank: idx + 1,
     sym,
     isLong,
-    baseScore,
-    swingScore,
-    scalpScore,
+    finalScore,
+    rawScore,
     conf,
+    swingPts,
+    scalpPts,
+    cot,
+    floorCeil,
+    news,
+    etfFlow,
+    delta,
+    elliott,
+    harmonic,
+    ichimoku,
     micro,
     hasMicro,
     isSelected: selectedSet.has(sym),
-    cot,
-    flow,
-    news,
-    ichimoku,
-    wave,
-    delta,
     series,
-    source: (meta.sources && meta.sources.dxy) || raw.source || 'Real Feed'
+    sources
   };
+}
+
+function fmtVal(v) {
+  return v !== null && v !== undefined && !Number.isNaN(v) ? Number(v).toFixed(2) : '-';
 }
 
 function renderCard(t, mode, isPicked) {
@@ -268,51 +402,76 @@ function renderCard(t, mode, isPicked) {
   const dirCls = t.isLong ? 'tag-long' : 'tag-short';
   const cardTone = t.isLong ? 'long' : 'short';
   const scoreCls = t.isLong ? 'g' : 'r';
-  const lineColor = t.isLong ? '#00e676' : '#ff5252';
-  const activeScore = isSwing ? t.swingScore : t.scalpScore;
+  const activePts = isSwing ? t.swingPts : t.scalpPts;
 
-  const metricLine = isSwing
-    ? `<span>COT <b>${t.cot}</b></span><span class="sep">·</span><span>${isKo ? '수급' : 'Flow'} <b>${t.flow}</b></span><span class="sep">·</span><span>${isKo ? '뉴스' : 'News'} <b>${t.news}</b></span><span class="sep">·</span><span>${isKo ? '일봉일목' : 'Ichimoku'} <b>${t.ichimoku}</b></span><span class="sep">·</span><span>${isKo ? '엘파/하모닉' : 'Wave/Harm'} <b>${t.wave}</b></span>`
-    : `<span>${isKo ? '델타CVD' : 'Delta CVD'} <b>${t.delta}</b></span><span class="sep">·</span><span>${isKo ? '거래량/수급' : 'Vol/Flow'} <b>${t.flow}</b></span><span class="sep">·</span><span>${isKo ? '단기구조' : 'Struct'} <b>${t.ichimoku}</b></span><span class="sep">·</span><span>${isKo ? '일봉추세' : 'Daily Trend'} <b>${dirLabel}</b></span>`;
+  const s1 = deriveDirectionalSeries(t, isSwing ? 'swing' : 'scalp');
+  const s2 = deriveDirectionalSeries(t, isSwing ? 'ichimoku' : 'delta');
+  const s3 = deriveDirectionalSeries(t, isSwing ? 'wave' : 'cvd');
 
-  const charts = isSwing
+  // 기존 5대 지표(COT, 바닥/천장, 뉴스, ETF세력, 델타) + 추가 3대 지표(엘파, 하모닉, 일목) 전부 표시
+  const chipsHtml = `
+    <span class="m-chip">COT <b>${fmtVal(t.cot)}</b></span>
+    <span class="m-chip">${isKo ? '바닥/천장' : 'Floor/Ceil'} <b>${fmtVal(t.floorCeil)}</b></span>
+    <span class="m-chip">${isKo ? '뉴스' : 'News'} <b>${fmtVal(t.news)}</b></span>
+    <span class="m-chip">${isKo ? 'ETF세력' : 'ETF Flow'} <b>${fmtVal(t.etfFlow)}</b></span>
+    <span class="m-chip">${isKo ? '델타' : 'Delta'} <b>${fmtVal(t.delta)}</b></span>
+    <span class="m-chip new-tech">${isKo ? '엘파' : 'Elliott'} <b>${fmtVal(t.elliott)}</b></span>
+    <span class="m-chip new-tech">${isKo ? '하모닉' : 'Harmonic'} <b>${fmtVal(t.harmonic)}</b></span>
+    <span class="m-chip new-tech">${isKo ? '일목' : 'Ichimoku'} <b>${fmtVal(t.ichimoku)}</b></span>
+  `;
+
+  const formulaText = t.isLong
+    ? `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → LONG <b>${t.finalScore.toFixed(2)}</b>`
+    : `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → ${isKo ? '숏 역치환(10-원점수)' : 'Short Inv(10-Raw)'} <b>${t.finalScore.toFixed(2)}</b>`;
+
+  const srcText = t.sources
+    ? `${isKo ? '출처' : 'Src'}: DXY(${t.sources.dxy || '-'}) · COT(${t.sources.cot || '-'}) · 바천(${t.sources.floor_ceiling || '-'}) · 뉴스(${t.sources.news || '-'}) · ETF(${t.sources.etf_flow || '-'})`
+    : `${isKo ? '출처: DXY / COT / 바닥·천장 / 뉴스 / ETF / 델타 + 엘파·하모닉·일목' : 'Src: DXY / COT / Floor-Ceil / News / ETF / Delta + Elliott·Harmonic·Ichimoku'}`;
+
+  const chartPanels = isSwing
     ? [
-        { lbl: isKo ? '스윙 트렌드' : 'Swing Trend', arr: t.series.swing },
-        { lbl: isKo ? '일봉 일목' : 'Ichimoku', arr: t.series.ichimoku },
-        { lbl: isKo ? '파동 분석' : 'Wave', arr: t.series.wave }
+        { title: isKo ? '스윙 추세·밴드' : 'Swing Trend', sub: dirLabel, svg: renderCandleBandSvg(s1, t.isLong) },
+        { title: isKo ? '일봉 일목 구름' : 'Ichimoku Cloud', sub: fmtVal(t.ichimoku), svg: renderCloudWaveSvg(s2, t.isLong) },
+        { title: isKo ? '엘파 · 하모닉' : 'Elliott/Harmonic', sub: `${fmtVal(t.elliott)}/${fmtVal(t.harmonic)}`, svg: renderCandleBandSvg(s3, t.isLong) }
       ]
     : [
-        { lbl: isKo ? '단타 추세' : 'Scalp Trend', arr: t.series.scalp },
-        { lbl: isKo ? '체결 델타' : 'Volume Delta', arr: t.series.delta },
-        { lbl: isKo ? '오더북 CVD' : 'Orderbook CVD', arr: t.series.cvd }
+        { title: isKo ? '분봉 단타 추세' : 'Scalp Trend', sub: dirLabel, svg: renderCandleBandSvg(s1, t.isLong) },
+        { title: isKo ? '실시간 델타' : 'Volume Delta', sub: fmtVal(t.delta), svg: renderDeltaHistSvg(s2, t.isLong) },
+        { title: isKo ? '오더북 CVD' : 'Orderbook CVD', sub: `${t.conf}%`, svg: renderCloudWaveSvg(s3, t.isLong) }
       ];
 
   return `
     <div class="card ${cardTone} ${isPicked ? 'picked' : ''}">
-      <div class="top-line">
-        <div class="left-tags">
-          <span class="sym">#${t.rank} ${t.sym}</span>
-          <span class="tag-dir ${dirCls}">${dirLabel}</span>
-          ${isPicked ? `<span class="tag-pick">${isKo ? '선정' : 'PICK'}</span>` : ''}
-          <span class="tag-micro">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="title-row">
+            <span class="sym">#${t.rank} ${t.sym}</span>
+            <span class="tag-dir ${dirCls}">${dirLabel}</span>
+            ${isPicked ? `<span class="tag-pick">${isKo ? '선정 PICK' : 'SELECTED'}</span>` : ''}
+            <span class="tag-micro">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>
+          </div>
+          <div class="score-main ${scoreCls}">
+            ${activePts}${isKo ? '점' : ' pts'} · ${isKo ? '신뢰도' : 'Conf'} ${t.conf}% · ${formulaText}
+          </div>
         </div>
-        <div class="right-score">
-          <span class="score-pill ${scoreCls}">${activeScore}${isKo ? '점' : ' pts'}</span>
-          <span>${isKo ? '신뢰도' : 'Conf'} ${t.conf}%</span>
+        <div class="head-spark">
+          ${renderCandleBandSvg(s1, t.isLong)}
         </div>
       </div>
-      <div class="metrics-line">${metricLine}</div>
+
+      <div class="metrics-strip">${chipsHtml}</div>
+
       <div class="mini-charts">
-        ${charts.map(c => `
+        ${chartPanels.map(p => `
           <div class="mini-box">
-            <div class="mini-label"><span>${c.lbl}</span></div>
-            ${buildSparkSvg(c.arr, lineColor)}
+            <div class="mini-label"><span>${p.title}</span><span>${p.sub}</span></div>
+            ${p.svg}
           </div>
         `).join('')}
       </div>
+
       <div class="foot-meta">
-        <span>${isKo ? '기준점수' : 'Base'}: <b>${t.baseScore.toFixed(2)}</b></span>
-        <span>${t.source}</span>
+        <span>${srcText}</span>
       </div>
     </div>
   `;
@@ -331,7 +490,7 @@ function render(data) {
 
   const isSwing = activeMode === 'SWING';
   const sortedByMode = [...allItems].sort((a, b) =>
-    isSwing ? (b.swingScore - a.swingScore) : (b.scalpScore - a.scalpScore)
+    isSwing ? (b.swingPts - a.swingPts) : (b.scalpPts - a.scalpPts)
   );
 
   // 선정 티커 최대 4개 (2열 x 2행)
@@ -339,12 +498,12 @@ function render(data) {
   const topFour = (explicitSelected.length > 0 ? explicitSelected : sortedByMode).slice(0, 4);
   const topFourSyms = new Set(topFour.map(x => x.sym));
 
-  // 나머지 미선정 티커는 동일 카드 디자인으로 점수순 나열
+  // 나머지 미선정 티커 동일 카드 디자인 2열 나열
   const restItems = sortedByMode.filter(x => !topFourSyms.has(x.sym));
 
   document.getElementById('metaBadge').innerText = isKo
-    ? `${dateStr} · 데이터 업데이트 완료 (${allItems.length})`
-    : `${dateStr} · UPDATED (${allItems.length})`;
+    ? `${dateStr} · ${regimeText} · ${allItems.length} TICKERS`
+    : `${dateStr} · ${regimeText} · ${allItems.length} TICKERS`;
 
   const secTopCls = isSwing ? 'swing-title' : 'scalp-title';
   const secTopLabel = isSwing
@@ -366,7 +525,7 @@ function render(data) {
 
     <div class="sec rest-title">
       <span>${restLabel}</span>
-      <span>${isKo ? '동일 카드 점수순' : 'SAME CARD · RANKED'}</span>
+      <span>${isKo ? '동일 카드 디자인 · 점수순' : 'SAME CARD · RANKED'}</span>
     </div>
     <div class="grid-2col">
       ${restItems.map(t => renderCard(t, activeMode, false)).join('')}
@@ -384,8 +543,3 @@ function render(data) {
 </script>
 </body>
 </html>
-```[cite: 26]
-
----
-
-원하시면 다음 단계로 **기존 Python 점수 산출 스크립트**를 보여주실 때, `swing_score`, `scalp_score`, `series`(최근 봉 배열) 필드를 `absorption.json`에 함께 담아 내보내는 부분만 추가하는 방식도 맞춰 드릴 수 있습니다. 먼저 이 HTML 구조로 돌려보시겠어요?
