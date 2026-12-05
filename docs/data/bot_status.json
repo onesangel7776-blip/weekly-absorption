@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T03:30:04Z",
-  "updated_at_kst": "2026-12-05 04:30:04",
-  "btcPrice": 44406.1,
-  "btcChange": "-15.52%",
+  "updated_at": "2026-12-05T03:48:27Z",
+  "updated_at_kst": "2026-12-05 04:48:27",
+  "btcPrice": 44223.7,
+  "btcChange": "-15.46%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -16,22 +16,12 @@
       "realizedPnl": 26.18,
       "realizedPct": "+1.85%",
       "winText": "오늘 34승 41패 · 승률 45%",
-      "chartCum": "+0.56% (+$8.01)",
+      "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
-        {
-          "date": "12-03",
-          "bal": 1430.13,
-          "pct": 0.0
-        },
-        {
-          "date": "12-04",
-          "bal": 1421.75,
-          "pct": -0.59
-        },
         {
           "date": "12-05",
           "bal": 1438.14,
-          "pct": 0.56
+          "pct": 0.0
         }
       ]
     },
@@ -125,96 +115,20 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.73x 미달",
+        "val": "0.61x 미달",
         "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매수 우위 (+)",
+        "val": "매도 우위 (-)",
         "ok": true
       }
     ]
   },
-  "logs": [
-    {
-      "time": "03:47:50",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 43907.8"
-    },
-    {
-      "time": "03:43:10",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.033 BTC @ 43658.3 (SL 43920.2 / TP1 43309.0)"
-    },
-    {
-      "time": "03:01:11",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 43436.3"
-    },
-    {
-      "time": "02:55:08",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.034 BTC @ 43254.2 (SL 43513.7 / TP1 42908.2)"
-    },
-    {
-      "time": "02:49:52",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 43920.5"
-    },
-    {
-      "time": "02:42:10",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.034 BTC @ 43688.1 (SL 43950.2 / TP1 43338.6)"
-    },
-    {
-      "time": "02:05:14",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 43947.1"
-    },
-    {
-      "time": "02:04:18",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 44064.2 (qty 0.016)"
-    },
-    {
-      "time": "02:04:12",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.016 -> BE move"
-    },
-    {
-      "time": "01:59:07",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.033 BTC @ 44086.2 (SL 44350.7 / TP1 43733.5)"
-    },
-    {
-      "time": "01:46:46",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 44616.9"
-    },
-    {
-      "time": "01:45:42",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 44708.3 (qty 0.016)"
-    },
-    {
-      "time": "01:45:35",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.016 -> BE move"
-    },
-    {
-      "time": "01:42:07",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.033 BTC @ 44730.7 (SL 44999.1 / TP1 44372.9)"
-    },
-    {
-      "time": "00:36:09",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 45152.7"
-    }
-  ]
+  "logs": []
 }
