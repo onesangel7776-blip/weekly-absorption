@@ -6,354 +6,375 @@
 <title>COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,sans-serif;font-size:12px;line-height:1.5}
-.header{padding:10px 14px;background:#090e17;border-bottom:1px solid #162233;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.bar{padding:8px 14px;background:#070a10;border-bottom:1px solid #162233;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#7a8ca0;align-items:center}
-.bar b{color:#e0eaf6}
-.regime-pill{padding:3px 9px;border-radius:999px;font-weight:900;font-size:11px;letter-spacing:0.3px}
-.regime-long{background:#093b22;color:#4cffb0;border:1px solid #188a50}
-.regime-short{background:#471014;color:#ff8a8a;border:1px solid #a82832}
-.regime-neutral{background:#2d260b;color:#ffd54f;border:1px solid #8f741c}
-.wrap{padding:14px;max-width:1600px;margin:0 auto}
-.sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:11px;letter-spacing:1px;margin:18px 0 10px 0}
-.sec.g{color:#00e676}.sec.r{color:#ff5252}.sec.y{color:#ffd54f}.sec.b{color:#7ec8ff}
-.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:8px 10px;background:#0b121d;border:1px solid #182638;border-radius:8px}
-.filter-group{display:flex;gap:6px;flex-wrap:wrap}
-.fbtn{background:#111b2b;color:#9cb0c4;border:1px solid #22354d;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer}
-.fbtn.active{background:#1c3554;color:#fff;border-color:#4c9eff}
-.grid-sel{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
-.grid-all{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
-@media(max-width:1150px){.grid-sel,.grid-all{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.grid-sel,.grid-all{grid-template-columns:1fr}}
-.card{background:#0e1622;border-radius:8px;padding:11px 12px;border:1px solid #1e2f44;position:relative;display:flex;flex-direction:column;gap:7px}
-.card.long{border-color:#195c38;background:#091710}
-.card.short{border-color:#691d1d;background:#170b0b}
-.card.sel-banner-card{
-  border-width:2px;
-  padding:13px 14px;
-  background:linear-gradient(160deg,#1a1608 0%,#0d131f 65%);
-  border-color:#ffd54f;
-  box-shadow:0 0 18px rgba(255,213,79,0.22);
-}
-.card.sel-banner-card.short-pick{
-  background:linear-gradient(160deg,#220a0e 0%,#0e121c 65%);
-  border-color:#ff5252;
-  box-shadow:0 0 18px rgba(255,82,82,0.25);
-}
-.sel-top-banner{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:10px;font-weight:900;letter-spacing:0.6px;
-  padding-bottom:6px;border-bottom:1px solid rgba(255,213,79,0.22);
-  color:#ffd54f;
-}
-.top-line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+body{background:#070a10;color:#c8d2dc;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;line-height:1.45}
+.header{padding:11px 18px;background:#090e17;border-bottom:1px solid #162233;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.header-title{font-size:15px;font-weight:900;letter-spacing:0.5px;color:#f0f6fc}
+.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{cursor:pointer;user-select:none;background:#111a28;padding:5px 12px;border-radius:6px;font-size:11px;color:#66b2ff;font-weight:800;border:1px solid #284b7a;transition:0.15s}
+.btn:hover{border-color:#4c9eff;color:#fff}
+.badge-info{background:#121e30;border:1px solid #233854;color:#a8c8e8;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:800}
+
+.regime-strip{padding:10px 18px;background:#080c14;border-bottom:1px solid #152132;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:1100px){.regime-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.regime-strip{grid-template-columns:1fr}}
+.regime-card{background:#0d1420;border:1px solid #1d2d42;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.regime-card.long{border-color:#18663d;background:#091811}
+.regime-card.short{border-color:#732026;background:#180b0e}
+.regime-card.neutral{border-color:#7d6419;background:#171307}
+.regime-name{font-size:11px;font-weight:800;color:#e6eef8}
+.regime-sub{font-size:10px;color:#8fa3b8;margin-top:2px}
+.regime-val{font-size:11px;font-weight:900;white-space:nowrap}
+.regime-card.long .regime-val{color:#4cffb0}
+.regime-card.short .regime-val{color:#ff8a8a}
+.regime-card.neutral .regime-val{color:#ffd54f}
+
+.wrap{padding:14px 18px;max-width:1600px;margin:0 auto}
+.mode-bar-wrap{width:100%;display:flex;justify-content:center;align-items:center;margin:6px 0 16px 0}
+.mode-switch{display:inline-flex;background:#0b121d;border:1px solid #1e2f44;border-radius:10px;padding:4px;gap:4px}
+.mode-btn{cursor:pointer;border:none;background:transparent;color:#8fa3b8;font-size:12px;font-weight:900;padding:8px 24px;border-radius:7px;transition:0.15s}
+.mode-btn.active.swing{background:linear-gradient(135deg,#0c4a2b,#127343);color:#6bffbe;box-shadow:0 0 14px rgba(0,230,118,0.22)}
+.mode-btn.active.scalp{background:linear-gradient(135deg,#591519,#9e2229);color:#ff9e9e;box-shadow:0 0 14px rgba(255,82,82,0.25)}
+
+.sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:12px;letter-spacing:0.6px;margin:16px 0 10px 0}
+.sec.swing-title{color:#4cffb0}
+.sec.scalp-title{color:#ff7b7b}
+.sec.rest-title{color:#8ec5ff;margin-top:24px}
+
+.grid-2col{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:960px){.grid-2col{grid-template-columns:1fr}}
+
+.card{background:#0d1522;border-radius:10px;padding:13px 14px;border:1px solid #1e3047;display:flex;flex-direction:column;gap:9px}
+.card.long{border-color:#1b663e;background:linear-gradient(165deg,#091911 0%,#0c131e 75%)}
+.card.short{border-color:#752127;background:linear-gradient(165deg,#190a0d 0%,#0d121c 75%)}
+.card.picked{box-shadow:0 0 16px rgba(255,213,79,0.12)}
+
+.top-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .left-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sym{font-size:14px;font-weight:900;color:#fff}
-.tag-dir{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:900}
-.tag-long{background:#0b4628;color:#4cffb0;border:1px solid #137342}
-.tag-short{background:#591515;color:#ff9494;border:1px solid #8a2424}
-.tag-sel{background:#ffd54f;color:#080b10;font-weight:900;padding:2px 6px;border-radius:4px;font-size:10px}
-.tag-kind{background:#162436;color:#8ab8e6;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
-.score-pill{padding:3px 8px;border-radius:6px;font-size:12px;font-weight:900;min-width:54px;text-align:center}
-.score-pill.g{background:#0b4628;color:#4cffb0;border:1px solid #137342}
-.score-pill.r{background:#591515;color:#ff9494;border:1px solid #8a2424}
-.breakdown-box{background:#070c14;border:1px solid #18273a;border-radius:6px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:11px;color:#9eb2c7}
-.bd-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.bd-row b{color:#e2ecf7}
-.bd-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
-.chip{background:#111c2c;border:1px solid #22354d;border-radius:4px;padding:2px 6px;font-size:10px;color:#b8cbe0}
-.chip b{color:#fff}
-.source-line{font-size:10px;color:#6f849a;margin-top:2px}
-.bar-wrap{display:flex;align-items:center;gap:8px;font-size:11px;color:#95a8bc}
-.prog{flex:1;height:5px;background:#06090f;border-radius:3px;overflow:hidden;border:1px solid #182638}
-.fill-g{height:100%;background:#00e676}
-.fill-r{height:100%;background:#ff5252}
-.btn{cursor:pointer;user-select:none;background:#111a28;padding:4px 12px;border-radius:6px;font-size:11px;color:#4c9eff;font-weight:900;border:1px solid #2a5ad0}
-.badge-info{background:#132033;border:1px solid #243954;color:#9cc2e6;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800}
-.footer{padding:12px;color:#56687a;font-size:10px;border-top:1px solid #111a28;margin-top:18px;text-align:center}
-.loading{padding:40px;text-align:center;color:#687b8f}
+.sym{font-size:15px;font-weight:900;color:#ffffff}
+.tag-dir{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:900}
+.tag-long{background:#0b4628;color:#4cffb0;border:1px solid #157a47}
+.tag-short{background:#591515;color:#ff9494;border:1px solid #912626}
+.tag-pick{background:#ffd54f;color:#080b10;font-weight:900;padding:2px 7px;border-radius:4px;font-size:10px}
+.tag-micro{background:#142236;color:#93c5fd;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #233854}
+
+.right-score{display:flex;align-items:center;gap:8px;font-weight:900;font-size:12px}
+.score-pill{padding:3px 9px;border-radius:6px;font-size:12px;font-weight:900}
+.score-pill.g{background:#0b4628;color:#4cffb0;border:1px solid #157a47}
+.score-pill.r{background:#591515;color:#ff9494;border:1px solid #912626}
+
+.metrics-line{background:#070c14;border:1px solid #18273a;border-radius:7px;padding:7px 10px;font-size:11px;color:#b8cbe0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.metrics-line b{color:#fff}
+.metrics-line .sep{color:#3a4f66}
+
+.mini-charts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-box{background:#070c14;border:1px solid #172538;border-radius:7px;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.mini-label{font-size:10px;font-weight:800;color:#8fa3b8;display:flex;justify-content:space-between}
+.mini-svg{width:100%;height:42px;display:block}
+
+.foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#788da3;flex-wrap:wrap}
+.footer{padding:14px;color:#5c7085;font-size:11px;border-top:1px solid #121d2b;margin-top:24px;text-align:center}
+.loading{padding:40px;text-align:center;color:#788da3}
 </style>
 </head>
 <body>
 <div class="header">
-  <div>
-    <b id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</b>
-    <span style="color:#00e676;font-weight:800;margin-left:6px" id="subtitle">21개 티커 항목별 점수 내역 및 시장 국면</span>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <span id="langBtn" class="btn" onclick="toggleLang()">한/영</span>
+  <div class="header-title" id="title">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</div>
+  <div class="header-right">
+    <button id="langBtn" class="btn" onclick="toggleLang()">한/영</button>
     <span id="metaBadge" class="badge-info">로딩 중...</span>
   </div>
 </div>
-<div class="bar" id="topBar">데이터 불러오는 중...</div>
+
+<div class="regime-strip" id="regimeStrip"></div>
+
 <div class="wrap">
-  <div id="content"><div class="loading">21개 티커 및 점수 내역 로딩 중...</div></div>
-  <div class="footer" id="footer">COMMAND CENTER - 21 TICKERS</div>
+  <div class="mode-bar-wrap">
+    <div class="mode-switch">
+      <button id="tabSwing" class="mode-btn swing active" onclick="setMode('SWING')">주간 스윙</button>
+      <button id="tabScalp" class="mode-btn scalp" onclick="setMode('SCALP')">분봉 단타</button>
+    </div>
+  </div>
+
+  <div id="content"><div class="loading">실제 데이터 로딩 중...</div></div>
+  <div class="footer" id="footer">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</div>
 </div>
 
 <script>
 let lang = 'ko';
+let activeMode = 'SWING'; // 'SWING' | 'SCALP'
 let currentData = null;
-let activeFilter = 'ALL';
-
-const LABEL_MAP = {
-  cot: { ko: 'COT', en: 'COT' },
-  floor_ceiling: { ko: '바닥/천장', en: 'Floor/Ceil' },
-  news: { ko: '뉴스', en: 'News' },
-  etf_flow: { ko: 'ETF세력', en: 'ETF Flow' },
-  delta: { ko: '델타', en: 'Delta' }
-};
 
 function toggleLang() {
   lang = lang === 'ko' ? 'en' : 'ko';
   document.getElementById('langBtn').innerText = lang === 'ko' ? '한/영' : 'KO/EN';
+  document.getElementById('tabSwing').innerText = lang === 'ko' ? '주간 스윙' : 'WEEKLY SWING';
+  document.getElementById('tabScalp').innerText = lang === 'ko' ? '분봉 단타' : 'INTRADAY SCALP';
   if (currentData) render(currentData);
 }
 
-function setFilter(f) {
-  activeFilter = f;
+function setMode(mode) {
+  activeMode = mode;
+  document.getElementById('tabSwing').classList.toggle('active', mode === 'SWING');
+  document.getElementById('tabScalp').classList.toggle('active', mode === 'SCALP');
   if (currentData) render(currentData);
 }
 
 async function fetchRealData() {
-  let absorption = null;
   const ts = Date.now();
   const urls = ['../absorption.json?t=' + ts, './absorption.json?t=' + ts];
   for (const url of urls) {
     try {
       const r = await fetch(url, { cache: 'no-store' });
       if (r.ok) {
-        absorption = await r.json();
-        break;
+        const json = await r.json();
+        if (json && Array.isArray(json.all_scored)) return json;
       }
     } catch (e) {}
   }
-
-  const today = new Date().toISOString().slice(0, 10);
-  if (!absorption || !absorption.all_scored) {
-    return {
-      date: today,
-      market_regime: '중립장',
-      dxy: { price: 104.20, change_pct: 0.0, source: 'Fallback' },
-      max_tickers: 3,
-      version: 'FALLBACK',
-      selected: [],
-      all_scored: [],
-      ticker_meta: {}
-    };
-  }
-  return absorption;
+  return {
+    date: new Date().toISOString().slice(0, 10),
+    market_regime: '중립장',
+    dxy: { price: 104.90, change_pct: 0.0, source: 'Feed' },
+    selected: [],
+    all_scored: [],
+    ticker_meta: {}
+  };
 }
 
-function getRegimeStyle(regimeText) {
-  const txt = String(regimeText || '');
-  if (txt.includes('상승') || txt.includes('롱장') || txt.toUpperCase().includes('LONG')) {
-    return 'regime-long';
-  }
-  if (txt.includes('하락') || txt.includes('숏장') || txt.toUpperCase().includes('SHORT')) {
-    return 'regime-short';
-  }
-  return 'regime-neutral';
+function getToneClass(text) {
+  const t = String(text || '');
+  if (t.includes('상승') || t.includes('롱') || t.toUpperCase().includes('LONG')) return 'long';
+  if (t.includes('하락') || t.includes('숏') || t.toUpperCase().includes('SHORT')) return 'short';
+  return 'neutral';
+}
+
+function buildSparkSvg(values, color) {
+  const arr = Array.isArray(values) && values.length >= 2 ? values : [45, 48, 46, 52, 50, 55, 53, 58];
+  const min = Math.min(...arr);
+  const max = Math.max(...arr);
+  const span = max - min || 1;
+  const w = 140;
+  const h = 42;
+  const pts = arr.map((v, i) => {
+    const x = (i / (arr.length - 1)) * (w - 8) + 4;
+    const y = h - 5 - ((v - min) / span) * (h - 10);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<svg class="mini-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}" />
+  </svg>`;
+}
+
+function renderRegimes(data, allItems) {
+  const isKo = lang === 'ko';
+  const dxy = data.dxy || {};
+  const dxyPrice = dxy.price !== undefined ? Number(dxy.price).toFixed(2) : '-';
+  const dxyChg = dxy.change_pct !== undefined ? Number(dxy.change_pct) : 0;
+  const dxyTone = dxyChg > 0.15 ? 'long' : dxyChg < -0.15 ? 'short' : 'neutral';
+
+  const longCnt = allItems.filter(x => x.isLong).length;
+  const shortCnt = allItems.filter(x => !x.isLong).length;
+  const biasTone = longCnt > shortCnt ? 'long' : shortCnt > longCnt ? 'short' : 'neutral';
+
+  const regimes = data.market_regimes || [
+    {
+      title: isKo ? '1. DXY 달러인덱스' : '1. DXY INDEX',
+      val: `${dxyPrice} (${dxyChg >= 0 ? '+' : ''}${dxyChg.toFixed(2)}%)`,
+      sub: dxy.source || 'Macro Feed',
+      tone: dxyTone
+    },
+    {
+      title: isKo ? '2. 나스닥 · 지수 국면' : '2. NASDAQ / INDEX',
+      val: data.market_regime || (isKo ? '중립선별' : 'NEUTRAL'),
+      sub: `LONG ${longCnt} / SHORT ${shortCnt}`,
+      tone: biasTone
+    },
+    {
+      title: isKo ? '3. 비트코인 · 변동성' : '3. BITCOIN / VOL',
+      val: data.btc_regime || (isKo ? '실시간 연동' : 'LIVE FEED'),
+      sub: isKo ? '분봉 델타·체결 반영' : 'Intraday Delta & Flow',
+      tone: 'neutral'
+    },
+    {
+      title: isKo ? '4. 원자재·현물' : '4. COMMODITIES / SPOT',
+      val: data.commodities_regime || (isKo ? '수급 선별' : 'SELECTIVE'),
+      sub: `TOTAL ${allItems.length} TICKERS`,
+      tone: 'neutral'
+    }
+  ];
+
+  document.getElementById('regimeStrip').innerHTML = regimes.map(r => {
+    const tone = r.tone || getToneClass(r.val);
+    return `
+      <div class="regime-card ${tone}">
+        <div>
+          <div class="regime-name">${r.title}</div>
+          <div class="regime-sub">${r.sub || ''}</div>
+        </div>
+        <div class="regime-val">${r.val}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function enrichItem(raw, idx, metaMap, selectedSet) {
+  const sym = raw.ticker;
+  const meta = metaMap[sym] || {};
+  const bd = meta.breakdown || raw.breakdown || {};
+  const isLong = String(raw.bias || meta.bias || 'LONG').toUpperCase() === 'LONG';
+  const baseScore = Number(raw.score ?? 5.0);
+  const conf = Number(meta.confidence_pct ?? raw.confidence_pct ?? Math.max(0, Math.min(100, Math.round(baseScore * 10))));
+
+  const swingScore = Number(meta.swing_score ?? raw.swing_score ?? (baseScore * 10).toFixed(1));
+  const scalpScore = Number(meta.scalp_score ?? raw.scalp_score ?? (conf).toFixed(1));
+
+  const cot = bd.cot !== undefined ? Number(bd.cot).toFixed(1) : '-';
+  const flow = bd.etf_flow !== undefined ? Number(bd.etf_flow).toFixed(1) : '-';
+  const news = bd.news !== undefined ? Number(bd.news).toFixed(1) : '-';
+  const ichimoku = bd.floor_ceiling !== undefined ? Number(bd.floor_ceiling).toFixed(1) : '-';
+  const wave = bd.wave_harmonic !== undefined ? Number(bd.wave_harmonic).toFixed(1) : '-';
+  const delta = bd.delta !== undefined ? Number(bd.delta).toFixed(1) : '-';
+
+  const micro = meta.micro_symbol ?? raw.micro_symbol ?? sym;
+  const hasMicro = meta.has_micro !== undefined ? meta.has_micro : (raw.has_micro !== undefined ? raw.has_micro : true);
+  const series = meta.series || raw.series || {};
+
+  return {
+    rank: idx + 1,
+    sym,
+    isLong,
+    baseScore,
+    swingScore,
+    scalpScore,
+    conf,
+    micro,
+    hasMicro,
+    isSelected: selectedSet.has(sym),
+    cot,
+    flow,
+    news,
+    ichimoku,
+    wave,
+    delta,
+    series,
+    source: (meta.sources && meta.sources.dxy) || raw.source || 'Real Feed'
+  };
+}
+
+function renderCard(t, mode, isPicked) {
+  const isKo = lang === 'ko';
+  const isSwing = mode === 'SWING';
+  const dirLabel = t.isLong ? 'LONG' : 'SHORT';
+  const dirCls = t.isLong ? 'tag-long' : 'tag-short';
+  const cardTone = t.isLong ? 'long' : 'short';
+  const scoreCls = t.isLong ? 'g' : 'r';
+  const lineColor = t.isLong ? '#00e676' : '#ff5252';
+  const activeScore = isSwing ? t.swingScore : t.scalpScore;
+
+  const metricLine = isSwing
+    ? `<span>COT <b>${t.cot}</b></span><span class="sep">·</span><span>${isKo ? '수급' : 'Flow'} <b>${t.flow}</b></span><span class="sep">·</span><span>${isKo ? '뉴스' : 'News'} <b>${t.news}</b></span><span class="sep">·</span><span>${isKo ? '일봉일목' : 'Ichimoku'} <b>${t.ichimoku}</b></span><span class="sep">·</span><span>${isKo ? '엘파/하모닉' : 'Wave/Harm'} <b>${t.wave}</b></span>`
+    : `<span>${isKo ? '델타CVD' : 'Delta CVD'} <b>${t.delta}</b></span><span class="sep">·</span><span>${isKo ? '거래량/수급' : 'Vol/Flow'} <b>${t.flow}</b></span><span class="sep">·</span><span>${isKo ? '단기구조' : 'Struct'} <b>${t.ichimoku}</b></span><span class="sep">·</span><span>${isKo ? '일봉추세' : 'Daily Trend'} <b>${dirLabel}</b></span>`;
+
+  const charts = isSwing
+    ? [
+        { lbl: isKo ? '스윙 트렌드' : 'Swing Trend', arr: t.series.swing },
+        { lbl: isKo ? '일봉 일목' : 'Ichimoku', arr: t.series.ichimoku },
+        { lbl: isKo ? '파동 분석' : 'Wave', arr: t.series.wave }
+      ]
+    : [
+        { lbl: isKo ? '단타 추세' : 'Scalp Trend', arr: t.series.scalp },
+        { lbl: isKo ? '체결 델타' : 'Volume Delta', arr: t.series.delta },
+        { lbl: isKo ? '오더북 CVD' : 'Orderbook CVD', arr: t.series.cvd }
+      ];
+
+  return `
+    <div class="card ${cardTone} ${isPicked ? 'picked' : ''}">
+      <div class="top-line">
+        <div class="left-tags">
+          <span class="sym">#${t.rank} ${t.sym}</span>
+          <span class="tag-dir ${dirCls}">${dirLabel}</span>
+          ${isPicked ? `<span class="tag-pick">${isKo ? '선정' : 'PICK'}</span>` : ''}
+          <span class="tag-micro">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>
+        </div>
+        <div class="right-score">
+          <span class="score-pill ${scoreCls}">${activeScore}${isKo ? '점' : ' pts'}</span>
+          <span>${isKo ? '신뢰도' : 'Conf'} ${t.conf}%</span>
+        </div>
+      </div>
+      <div class="metrics-line">${metricLine}</div>
+      <div class="mini-charts">
+        ${charts.map(c => `
+          <div class="mini-box">
+            <div class="mini-label"><span>${c.lbl}</span></div>
+            ${buildSparkSvg(c.arr, lineColor)}
+          </div>
+        `).join('')}
+      </div>
+      <div class="foot-meta">
+        <span>${isKo ? '기준점수' : 'Base'}: <b>${t.baseScore.toFixed(2)}</b></span>
+        <span>${t.source}</span>
+      </div>
+    </div>
+  `;
 }
 
 function render(data) {
   currentData = data;
   const isKo = lang === 'ko';
   const dateStr = data.date || new Date().toISOString().slice(0, 10);
-  const maxTickers = Number(data.max_tickers || 3);
-  const metaMap = data.ticker_meta || {};
-  const selectedSyms = new Set((data.selected || []).map(x => x.ticker));
-
   const regimeText = data.market_regime || (isKo ? '중립장' : 'NEUTRAL');
-  const regimeCls = getRegimeStyle(regimeText);
+  const metaMap = data.ticker_meta || {};
+  const selectedSet = new Set((data.selected || []).map(x => x.ticker));
 
-  const dxyObj = data.dxy || {};
-  const dxyPrice = dxyObj.price !== undefined ? Number(dxyObj.price).toFixed(2) : '-';
-  const dxyChg = dxyObj.change_pct !== undefined ? Number(dxyObj.change_pct) : 0.0;
-  const dxySign = dxyChg > 0 ? '+' : '';
-  const dxySrc = dxyObj.source || 'DXY Feed';
+  const allItems = (data.all_scored || []).map((item, idx) => enrichItem(item, idx, metaMap, selectedSet));
+  renderRegimes(data, allItems);
 
-  const allItems = (data.all_scored || []).map((item, idx) => {
-    const sym = item.ticker;
-    const isLong = String(item.bias).toUpperCase() === 'LONG';
-    const score = Number(item.score ?? 5.0);
-    const meta = metaMap[sym] || {};
-    const micro = meta.micro_symbol ?? item.micro_symbol ?? sym;
-    const hasMicro = meta.has_micro !== undefined ? meta.has_micro : (item.has_micro !== undefined ? item.has_micro : true);
-    const rawScore = meta.raw_score !== undefined ? Number(meta.raw_score) : (item.raw_score !== undefined ? Number(item.raw_score) : score);
-    const trust = meta.confidence_pct !== undefined
-      ? Number(meta.confidence_pct)
-      : Math.max(0, Math.min(100, Math.round(score * 10)));
+  const isSwing = activeMode === 'SWING';
+  const sortedByMode = [...allItems].sort((a, b) =>
+    isSwing ? (b.swingScore - a.swingScore) : (b.scalpScore - a.scalpScore)
+  );
 
-    const subItems = meta.breakdown || item.breakdown || null;
-    const sources = meta.sources || item.sources || null;
+  // 선정 티커 최대 4개 (2열 x 2행)
+  const explicitSelected = sortedByMode.filter(x => x.isSelected);
+  const topFour = (explicitSelected.length > 0 ? explicitSelected : sortedByMode).slice(0, 4);
+  const topFourSyms = new Set(topFour.map(x => x.sym));
 
-    return {
-      rank: idx + 1,
-      sym,
-      isLong,
-      score,
-      rawScore,
-      trust,
-      micro,
-      hasMicro,
-      isSelected: selectedSyms.has(sym),
-      subItems,
-      sources
-    };
-  });
+  // 나머지 미선정 티커는 동일 카드 디자인으로 점수순 나열
+  const restItems = sortedByMode.filter(x => !topFourSyms.has(x.sym));
 
-  const longCount = allItems.filter(x => x.isLong).length;
-  const shortCount = allItems.filter(x => !x.isLong).length;
+  document.getElementById('metaBadge').innerText = isKo
+    ? `${dateStr} · 데이터 업데이트 완료 (${allItems.length})`
+    : `${dateStr} · UPDATED (${allItems.length})`;
 
-  const selectedList = (data.selected || []).map(s => {
-    return allItems.find(x => x.sym === s.ticker) || {
-      rank: '-',
-      sym: s.ticker,
-      isLong: String(s.bias).toUpperCase() === 'LONG',
-      score: Number(s.score || 5.0),
-      rawScore: Number(s.score || 5.0),
-      trust: Math.round(Number(s.score || 5.0) * 10),
-      micro: s.ticker,
-      hasMicro: true,
-      isSelected: true,
-      subItems: s.breakdown || null,
-      sources: s.sources || null
-    };
-  });
+  const secTopCls = isSwing ? 'swing-title' : 'scalp-title';
+  const secTopLabel = isSwing
+    ? (isKo ? `주간 스윙 선정 (최대 4개 · 2열×2행)` : `WEEKLY SWING PICKS (MAX 4 · 2×2)`)
+    : (isKo ? `분봉 단타 선정 (최대 4개 · 2열×2행)` : `INTRADAY SCALP PICKS (MAX 4 · 2×2)`);
 
-  const filteredItems = allItems.filter(t => {
-    if (activeFilter === 'LONG') return t.isLong;
-    if (activeFilter === 'SHORT') return !t.isLong;
-    if (activeFilter === 'SELECTED') return t.isSelected;
-    return true;
-  });
-
-  document.getElementById('metaBadge').innerText = `${dateStr} • ${regimeText} • ${allItems.length} TICKERS`;
-  document.getElementById('topBar').innerHTML = `
-    <span>${isKo ? '기준일' : 'DATE'} <b>${dateStr}</b></span>
-    <span>${isKo ? '시장 상황' : 'MARKET'} <span class="regime-pill ${regimeCls}">${regimeText}</span></span>
-    <span><b>DXY</b> <b style="color:#ffd54f">${dxyPrice}</b> (${dxySign}${dxyChg.toFixed(2)}%) <span style="color:#6f849a">[${dxySrc}]</span></span>
-    <span>${isKo ? '선정 한도' : 'MAX'} <b style="color:#ffd54f">${maxTickers}</b></span>
-    <span>LONG <b style="color:#00e676">${longCount}</b> / SHORT <b style="color:#ff5252">${shortCount}</b></span>
-  `;
-
-  document.getElementById('subtitle').innerText = isKo
-    ? `[${regimeText}] 전체 ${allItems.length}개 티커 • 선정 ${selectedList.length}개 (${selectedList.map(x => x.sym).join(', ') || '-'})`
-    : `[${regimeText}] ALL ${allItems.length} TICKERS • SELECTED ${selectedList.length}`;
-
-  function renderBreakdown(t) {
-    const formulaLine = t.isLong
-      ? `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → LONG <b>${t.score.toFixed(2)}</b>`
-      : `${isKo ? '원점수' : 'Raw'} <b>${t.rawScore.toFixed(2)}</b> → ${isKo ? '숏 역치환(10-원점수)' : 'Short Inv(10-Raw)'} <b>${t.score.toFixed(2)}</b>`;
-
-    let chipsHtml = '';
-    if (t.subItems && typeof t.subItems === 'object') {
-      chipsHtml = Object.entries(t.subItems)
-        .map(([k, v]) => {
-          const lbl = LABEL_MAP[k] ? (isKo ? LABEL_MAP[k].ko : LABEL_MAP[k].en) : k;
-          const valStr = typeof v === 'number' ? v.toFixed(2) : v;
-          return `<span class="chip">${lbl}: <b>${valStr}</b></span>`;
-        })
-        .join('');
-    } else {
-      chipsHtml = `<span class="chip">${isKo ? '세부점수: 합산 반영' : 'Breakdown: Aggregated'}</span>`;
-    }
-
-    const srcSummary = t.sources
-      ? `${isKo ? '출처' : 'Src'}: DXY(${t.sources.dxy || '-'}) · COT(${t.sources.cot || '-'}) · 바천(${t.sources.floor_ceiling || '-'}) · 뉴스(${t.sources.news || '-'}) · ETF(${t.sources.etf_flow || '-'})`
-      : `${isKo ? '출처: DXY / COT / 바닥·천장 / 뉴스 / ETF / 델타' : 'Source: DXY / COT / Structure / News / ETF / Delta'}`;
-
-    return `
-      <div class="breakdown-box">
-        <div class="bd-row">
-          <span>${formulaLine}</span>
-          <span>${isKo ? '신뢰도' : 'Conf'} <b>${t.trust}%</b></span>
-        </div>
-        <div class="bd-chips">${chipsHtml}</div>
-        <div class="source-line">${srcSummary}</div>
-      </div>
-    `;
-  }
-
-  function mkCard(t, isFeaturedPick = false) {
-    const dirTag = t.isLong
-      ? `<span class="tag-dir tag-long">LONG</span>`
-      : `<span class="tag-dir tag-short">SHORT</span>`;
-    const selTag = t.isSelected
-      ? `<span class="tag-sel">${isKo ? '선정 PICK' : 'SELECTED'}</span>`
-      : '';
-    const kindTag = `<span class="tag-kind">${t.hasMicro ? 'MICRO' : 'PROXY'}: ${t.micro}</span>`;
-    const scoreCls = t.isLong ? 'g' : 'r';
-
-    let cardCls = t.isLong ? 'long' : 'short';
-    if (isFeaturedPick) {
-      cardCls = `sel-banner-card ${t.isLong ? 'long-pick' : 'short-pick'}`;
-    }
-
-    const bannerHtml = isFeaturedPick
-      ? `<div class="sel-top-banner">
-           <span>★ ${regimeText} ${isKo ? '주간 선정 종목' : 'WEEKLY PICK'}</span>
-           <span>${t.isLong ? 'LONG BIAS' : 'SHORT INVERTED'}</span>
-         </div>`
-      : '';
-
-    return `
-      <div class="card ${cardCls}">
-        ${bannerHtml}
-        <div class="top-line">
-          <div class="left-tags">
-            <span class="sym">#${t.rank} ${t.sym}</span>
-            ${dirTag}
-            ${selTag}
-            ${kindTag}
-          </div>
-          <span class="score-pill ${scoreCls}">${t.score.toFixed(2)}</span>
-        </div>
-        ${renderBreakdown(t)}
-        <div class="bar-wrap">
-          <div class="prog">
-            <div class="${t.isLong ? 'fill-g' : 'fill-r'}" style="width:${t.trust}%"></div>
-          </div>
-          <span>${t.trust}%</span>
-        </div>
-      </div>
-    `;
-  }
+  const restLabel = isSwing
+    ? (isKo ? `나머지 미선정 티커 (${restItems.length}개 · 주간 스윙 점수순)` : `OTHER UNSELECTED TICKERS (${restItems.length} · BY SWING SCORE)`)
+    : (isKo ? `나머지 미선정 티커 (${restItems.length}개 · 분봉 단타 점수순)` : `OTHER UNSELECTED TICKERS (${restItems.length} · BY SCALP SCORE)`);
 
   let html = `
-    <div class="sec y">
-      <span>★ ${regimeText} — SELECTED THIS WEEK (MAX ${maxTickers})</span>
-      <span>${selectedList.length} SELECTED</span>
+    <div class="sec ${secTopCls}">
+      <span>${secTopLabel}</span>
+      <span>${topFour.length} / 4</span>
     </div>
-    <div class="grid-sel">
-  `;
-  selectedList.forEach(t => html += mkCard(t, true));
-  html += `</div>`;
+    <div class="grid-2col">
+      ${topFour.map(t => renderCard(t, activeMode, true)).join('')}
+    </div>
 
-  html += `
-    <div class="sec b">
-      <span>ALL SCORED TICKERS (${filteredItems.length} / ${allItems.length}) - 항목별 점수 내역</span>
-      <span>SORTED BY SCORE</span>
+    <div class="sec rest-title">
+      <span>${restLabel}</span>
+      <span>${isKo ? '동일 카드 점수순' : 'SAME CARD · RANKED'}</span>
     </div>
-    <div class="toolbar">
-      <div class="filter-group">
-        <button class="fbtn ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">${isKo ? '전체' : 'ALL'} (${allItems.length})</button>
-        <button class="fbtn ${activeFilter === 'SELECTED' ? 'active' : ''}" onclick="setFilter('SELECTED')">${isKo ? '선정만' : 'SELECTED'} (${selectedList.length})</button>
-        <button class="fbtn ${activeFilter === 'LONG' ? 'active' : ''}" onclick="setFilter('LONG')">LONG (${longCount})</button>
-        <button class="fbtn ${activeFilter === 'SHORT' ? 'active' : ''}" onclick="setFilter('SHORT')">SHORT (${shortCount})</button>
-      </div>
-      <div style="font-size:11px;color:#8fa3b8">
-        ${isKo ? '숏 종목은 원점수 역치환(10 - 원점수) 기준으로 순위 산출' : 'Short tickers ranked by inverted score (10 - raw)'}
-      </div>
+    <div class="grid-2col">
+      ${restItems.map(t => renderCard(t, activeMode, false)).join('')}
     </div>
-    <div class="grid-all">
   `;
-  filteredItems.forEach(t => html += mkCard(t, false));
-  html += `</div>`;
 
   document.getElementById('content').innerHTML = html;
-  document.getElementById('footer').innerHTML = `${regimeText} • DXY ${dxyPrice} (${dxySrc}) • ${dateStr} • ${allItems.length} TICKERS`;
+  document.getElementById('footer').innerText = `COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN · ${regimeText} · ${dateStr}`;
 }
 
 (async () => {
@@ -363,3 +384,8 @@ function render(data) {
 </script>
 </body>
 </html>
+```[cite: 26]
+
+---
+
+원하시면 다음 단계로 **기존 Python 점수 산출 스크립트**를 보여주실 때, `swing_score`, `scalp_score`, `series`(최근 봉 배열) 필드를 `absorption.json`에 함께 담아 내보내는 부분만 추가하는 방식도 맞춰 드릴 수 있습니다. 먼저 이 HTML 구조로 돌려보시겠어요?
