@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-05T17:51:06Z",
-  "updated_at_kst": "2026-12-05 18:51:06",
-  "btcPrice": 44558.7,
-  "btcChange": "-11.41%",
+  "updated_at": "2026-12-05T18:02:03Z",
+  "updated_at_kst": "2026-12-05 19:02:03",
+  "btcPrice": 44323.0,
+  "btcChange": "-11.14%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1333.35,
       "avail": 1333.35,
       "compounding": 133.34,
-      "realizedPnl": -40.16,
-      "realizedPct": "-2.92%",
-      "winText": "오늘 33승 44패 · 승률 43%",
+      "realizedPnl": -45.78,
+      "realizedPct": "-3.32%",
+      "winText": "오늘 31승 44패 · 승률 41%",
       "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
         {
@@ -115,17 +115,17 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.83x 미달",
+        "val": "0.75x 미달",
         "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매수 우위 (+)",
+        "val": "매도 우위 (-)",
         "ok": true
       }
     ]
