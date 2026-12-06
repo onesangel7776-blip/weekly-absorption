@@ -46,6 +46,7 @@ jobs:
 
           YF_SYMBOL_MAP = {
               "BTC": "BTC-USD",
+              "ETH": "ETH-USD",
               "IBIT": "IBIT",
               "TLT": "TLT",
               "UNG": "UNG",
@@ -188,7 +189,7 @@ jobs:
 
           def calc_tech_scores_1d(sym, bias="LONG", yf_sym=None):
               target = yf_sym or YF_SYMBOL_MAP.get(sym, sym)
-              empty = {"ichimoku": None, "elliott": None, "harmonic": None, "yf_symbol": target}
+              empty = {"ichimoku": None, "elliott": None, "harmonic": None, "daily_trend": None, "yf_symbol": target}
               try:
                   import yfinance as yf
                   df = yf.Ticker(target).history(period="6mo", interval="1d")
@@ -222,7 +223,7 @@ jobs:
                       ichi_raw -= 1.2
                   ichi_raw = round(max(0.0, min(10.0, ichi_raw)), 2)
 
-                  # 엘파 / 하모닉 (최근 일봉 스윙 구조 및 피보나치 비율 근접도)
+                  # 엘파 / 하모닉
                   recent_hi = max(highs[-20:])
                   recent_lo = min(lows[-20:])
                   swing_rng = max(recent_hi - recent_lo, 1e-9)
@@ -241,69 +242,137 @@ jobs:
                       elli_raw -= 2.0
                   elli_raw = round(max(0.0, min(10.0, elli_raw)), 2)
 
+                  # 일봉추세 (20일선 대비 현재가 위치 및 기울기)
+                  ma20_now = sum(closes[-20:]) / 20.0
+                  ma20_prev = sum(closes[-25:-5]) / 20.0
+                  trend_raw = 5.0
+                  if close_now > ma20_now:
+                      trend_raw += 1.5
+                  elif close_now < ma20_now:
+                      trend_raw -= 1.5
+                  if ma20_now > ma20_prev:
+                      trend_raw += 1.5
+                  elif ma20_now < ma20_prev:
+                      trend_raw -= 1.5
+                  trend_raw = round(max(0.0, min(10.0, trend_raw)), 2)
+
                   if bias == "SHORT":
                       return {
                           "ichimoku": round(10.0 - ichi_raw, 2),
                           "elliott": round(10.0 - elli_raw, 2),
                           "harmonic": round(10.0 - harm_raw, 2),
+                          "daily_trend": round(10.0 - trend_raw, 2),
                           "yf_symbol": target,
                       }
                   return {
                       "ichimoku": ichi_raw,
                       "elliott": elli_raw,
                       "harmonic": harm_raw,
+                      "daily_trend": trend_raw,
                       "yf_symbol": target,
                   }
               except Exception:
                   return empty
 
-          def collect_selected_123m(selected_items):
+          def build_scalp_metrics(closed_df, bias="LONG", daily_trend=None):
+              empty_bd = {
+                  "delta_cvd": None,
+                  "volume_flow": None,
+                  "short_structure": None,
+                  "daily_trend": daily_trend,
+              }
+              if closed_df is None or closed_df.empty or len(closed_df) < 3:
+                  return empty_bd, {"tf_1m": None, "tf_2m": None, "tf_3m": None}
+
+              def _tf_summary(rule):
+                  agg = closed_df.resample(rule).agg({
+                      "Open": "first",
+                      "High": "max",
+                      "Low": "min",
+                      "Close": "last",
+                      "Volume": "sum",
+                  }).dropna(subset=["Close"])
+                  if len(agg) < 2:
+                      return None
+                  last_bar = agg.iloc[-1]
+                  prev_bar = agg.iloc[-2]
+                  return {
+                      "bar_time": str(agg.index[-1]),
+                      "open": round(float(last_bar["Open"]), 4),
+                      "high": round(float(last_bar["High"]), 4),
+                      "low": round(float(last_bar["Low"]), 4),
+                      "close": round(float(last_bar["Close"]), 4),
+                      "prev_close": round(float(prev_bar["Close"]), 4),
+                      "volume": float(last_bar["Volume"]),
+                      "bars_count": int(len(agg)),
+                  }
+
+              tfs = {
+                  "tf_1m": _tf_summary("1min"),
+                  "tf_2m": _tf_summary("2min"),
+                  "tf_3m": _tf_summary("3min"),
+              }
+
+              # 거래량/수급: 최근 완성 1m 봉 평균 거래량 대비 직전 봉 거래량 비율
+              vols = [float(x) for x in closed_df["Volume"].fillna(0.0).tolist()]
+              avg_vol = sum(vols[-15:]) / max(len(vols[-15:]), 1)
+              last_vol = vols[-1] if vols else 0.0
+              if avg_vol > 0:
+                  vol_ratio = last_vol / avg_vol
+                  vol_score = round(max(1.0, min(9.5, 5.0 + (vol_ratio - 1.0) * 3.0)), 2)
+              else:
+                  vol_score = None
+
+              # 단기구조: 최근 15개 완성 1m 봉 레인지 내 현재 종가 위치
+              recent_h = max(float(x) for x in closed_df["High"].tail(15).tolist())
+              recent_l = min(float(x) for x in closed_df["Low"].tail(15).tolist())
+              last_c = float(closed_df["Close"].iloc[-1])
+              rng = max(recent_h - recent_l, 1e-9)
+              pos = (last_c - recent_l) / rng
+              struct_raw = round(max(0.0, min(10.0, pos * 10.0)), 2)
+              if bias == "SHORT":
+                  struct_score = round(10.0 - struct_raw, 2)
+              else:
+                  struct_score = struct_raw
+
+              # 델타 CVD는 틱 체결 데이터 미연결이므로 None(--) 유지
+              bd = {
+                  "delta_cvd": None,
+                  "volume_flow": vol_score,
+                  "short_structure": struct_score,
+                  "daily_trend": daily_trend,
+              }
+              return bd, tfs
+
+          def collect_selected_scalp(selected_items, tech_by_sym):
               import yfinance as yf
-              out = {}
+              out_sim = {}
+              out_by_sym = {}
               for item in selected_items[:4]:
                   sym = str(item.get("ticker", "")).upper()
+                  bias = str(item.get("bias", "LONG")).upper()
                   if not sym:
                       continue
                   yf_sym = YF_SYMBOL_MAP.get(sym, sym)
+                  d_trend = (tech_by_sym.get(sym) or {}).get("daily_trend")
                   try:
                       df = yf.Ticker(yf_sym).history(period="1d", interval="1m")
-                      if df is None or df.empty or len(df) < 2:
-                          out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
+                      if df is None or df.empty or len(df) < 3:
+                          bd = {"delta_cvd": None, "volume_flow": None, "short_structure": None, "daily_trend": d_trend}
+                          tfs = {"tf_1m": None, "tf_2m": None, "tf_3m": None}
+                          out_sim[sym] = {"yf_symbol": yf_sym, **tfs, "scalp_breakdown": bd}
+                          out_by_sym[sym] = {"yf_symbol": yf_sym, "scalp_breakdown": bd, "tfs": tfs}
                           continue
                       closed_df = df.iloc[:-1].copy()
-                      if len(closed_df) < 1:
-                          out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
-                          continue
-
-                      def _tf_summary(rule):
-                          agg = closed_df.resample(rule).agg({
-                              "Open": "first",
-                              "High": "max",
-                              "Low": "min",
-                              "Close": "last",
-                              "Volume": "sum",
-                          }).dropna(subset=["Close"])
-                          if len(agg) < 2:
-                              return None
-                          last_bar = agg.iloc[-1]
-                          prev_bar = agg.iloc[-2]
-                          return {
-                              "bar_time": str(agg.index[-1]),
-                              "close": round(float(last_bar["Close"]), 4),
-                              "prev_close": round(float(prev_bar["Close"]), 4),
-                              "volume": float(last_bar["Volume"]),
-                              "bars_count": int(len(agg)),
-                          }
-
-                      out[sym] = {
-                          "yf_symbol": yf_sym,
-                          "tf_1m": _tf_summary("1min"),
-                          "tf_2m": _tf_summary("2min"),
-                          "tf_3m": _tf_summary("3min"),
-                      }
+                      bd, tfs = build_scalp_metrics(closed_df, bias=bias, daily_trend=d_trend)
+                      out_sim[sym] = {"yf_symbol": yf_sym, **tfs, "scalp_breakdown": bd}
+                      out_by_sym[sym] = {"yf_symbol": yf_sym, "scalp_breakdown": bd, "tfs": tfs}
                   except Exception:
-                      out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
-              return out
+                      bd = {"delta_cvd": None, "volume_flow": None, "short_structure": None, "daily_trend": d_trend}
+                      tfs = {"tf_1m": None, "tf_2m": None, "tf_3m": None}
+                      out_sim[sym] = {"yf_symbol": yf_sym, **tfs, "scalp_breakdown": bd}
+                      out_by_sym[sym] = {"yf_symbol": yf_sym, "scalp_breakdown": bd, "tfs": tfs}
+              return out_sim, out_by_sym
 
           def classify_regime(dxy_price, dxy_chg_pct):
               if dxy_chg_pct <= -0.50 or dxy_price <= 101.50:
@@ -379,6 +448,7 @@ jobs:
 
           updated_scored = []
           ticker_meta = {}
+          tech_by_sym = {}
 
           for item in prev_scored:
               sym = str(item.get("ticker", "")).upper()
@@ -401,6 +471,7 @@ jobs:
               delta_score = round(max(0.0, min(10.0, 5.0 + d_adj * 5.0)), 2)
 
               tech_1d = calc_tech_scores_1d(sym, bias=bias, yf_sym=m_old.get("yf_symbol"))
+              tech_by_sym[sym] = tech_1d
               tech_src = f"yfinance ({tech_1d['yf_symbol']}) 1d"
 
               composite_raw = round(
@@ -428,6 +499,7 @@ jobs:
                   "ichimoku": tech_src if tech_1d["ichimoku"] is not None else None,
                   "elliott": tech_src if tech_1d["elliott"] is not None else None,
                   "harmonic": tech_src if tech_1d["harmonic"] is not None else None,
+                  "daily_trend": tech_src if tech_1d["daily_trend"] is not None else None,
               }
 
               breakdown_map = {
@@ -441,6 +513,13 @@ jobs:
                   "harmonic": tech_1d["harmonic"],
               }
 
+              default_scalp_bd = {
+                  "delta_cvd": None,
+                  "volume_flow": None,
+                  "short_structure": None,
+                  "daily_trend": tech_1d["daily_trend"],
+              }
+
               ticker_meta[sym] = {
                   "micro_symbol": micro_sym,
                   "yf_symbol": tech_1d["yf_symbol"],
@@ -448,6 +527,7 @@ jobs:
                   "confidence_pct": int(round(final_score * 10)),
                   "raw_score": composite_raw,
                   "breakdown": breakdown_map,
+                  "scalp_breakdown": default_scalp_bd,
                   "news_buzz": news_buzz,
                   "delta_raw": d_raw,
                   "delta_adj": d_adj,
@@ -459,21 +539,33 @@ jobs:
                   "score": final_score,
                   "bias": bias,
                   "breakdown": breakdown_map,
+                  "scalp_breakdown": default_scalp_bd,
                   "sources": sources_map,
               })
 
           updated_scored.sort(key=lambda x: x["score"], reverse=True)
           selected = select_by_regime(regime_code, updated_scored, max_tickers)
+
+          scalp_sim, scalp_by_sym = collect_selected_scalp(selected, tech_by_sym)
+          for row in updated_scored:
+              s_key = row["ticker"]
+              if s_key in scalp_by_sym:
+                  row["scalp_breakdown"] = scalp_by_sym[s_key]["scalp_breakdown"]
+                  row["scalp_123m"] = scalp_by_sym[s_key]["tfs"]
+                  if s_key in ticker_meta:
+                      ticker_meta[s_key]["scalp_breakdown"] = scalp_by_sym[s_key]["scalp_breakdown"]
+                      ticker_meta[s_key]["scalp_123m"] = scalp_by_sym[s_key]["tfs"]
+
+          selected = select_by_regime(regime_code, updated_scored, max_tickers)
           bottom = [x for x in updated_scored if x["bias"] == "LONG"]
           top = [x for x in updated_scored if x["bias"] == "SHORT"]
 
-          scalp_123m = collect_selected_123m(selected)
           Path("data").mkdir(exist_ok=True)
           scalp_payload = {
               "date": today_str,
               "updated_at_kst": now_kst.isoformat(),
               "selected_tickers": [x.get("ticker") for x in selected[:4]],
-              "data": scalp_123m,
+              "data": scalp_sim,
           }
           Path("data/scalp_123m_sim.json").write_text(
               json.dumps(scalp_payload, ensure_ascii=False, indent=2),
@@ -498,7 +590,8 @@ jobs:
               "bottom": bottom,
               "top": top,
               "ticker_meta": ticker_meta,
-              "version": "V4.7 NEWS-HYBRID + REGIME + TECH1D",
+              "scalp_123m": scalp_sim,
+              "version": "V4.7 NEWS-HYBRID + REGIME + TECH1D + SCALP",
           }
 
           Path("absorption.json").write_text(
