@@ -26,7 +26,7 @@ jobs:
 
       - name: Build regime, breakdown scores, absorption.json & notify Telegram
         env:
-          TG_BOT_TOKEN: "9041822286:AAHWnBBDPsr8LNKD4NzWNJC-fWAIv7ALy0Q"
+          TG_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT_ID: "-1005958497193"
           TG_THREAD_ID: "10"
           FRED_API_KEY: "${{ secrets.FRED_API_KEY }}"
