@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-05",
-  "updated_at_kst": "2026-12-05T11:59:37.464979+09:00",
+  "date": "2026-12-06",
+  "updated_at_kst": "2026-12-06T16:52:15.447387+09:00",
   "delta_week_date": "2026-12-04",
   "market_regime": "중립장",
   "market_regime_code": "NEUTRAL_MARKET",
@@ -9,192 +9,233 @@
     "change_pct": -0.13,
     "source": "yfinance (DX-Y.NYB)"
   },
-  "max_tickers": 3,
+  "nasdaq": {
+    "price": 24186.78,
+    "change_pct": -2.37,
+    "source": "yfinance (^IXIC)"
+  },
+  "max_tickers": 4,
   "selected": [
     {
       "ticker": "TLT",
-      "score": 5.55,
+      "score": 5.46,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.93,
-        "floor_ceiling": 5.58,
+        "cot": 5.8,
+        "floor_ceiling": 5.45,
         "news": 5.5,
-        "etf_flow": 5.63,
-        "delta": 5.0
+        "etf_flow": 5.5,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 7.2
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (TLT) 1d",
+        "elliott": "yfinance (TLT) 1d",
+        "harmonic": "yfinance (TLT) 1d"
       }
     },
     {
-      "ticker": "GLD",
-      "score": 4.81,
+      "ticker": "XLF",
+      "score": 5.28,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 5.5,
-        "etf_flow": 5.23,
-        "delta": 5.0
+        "cot": 4.3,
+        "floor_ceiling": 4.35,
+        "news": 6.0,
+        "etf_flow": 4.4,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d"
       }
     },
     {
       "ticker": "UNG",
-      "score": 5.36,
+      "score": 5.26,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.75,
-        "floor_ceiling": 5.4,
+        "cot": 5.61,
+        "floor_ceiling": 5.26,
         "news": 5.0,
-        "etf_flow": 5.45,
-        "delta": 5.0
+        "etf_flow": 5.31,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 6.65
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (UNG) 1d",
+        "elliott": "yfinance (UNG) 1d",
+        "harmonic": "yfinance (UNG) 1d"
+      }
+    },
+    {
+      "ticker": "ETH",
+      "score": 5.25,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 5.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 7.94
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d"
       }
     }
   ],
   "all_scored": [
     {
       "ticker": "TLT",
-      "score": 5.55,
+      "score": 5.46,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.93,
-        "floor_ceiling": 5.58,
+        "cot": 5.8,
+        "floor_ceiling": 5.45,
         "news": 5.5,
-        "etf_flow": 5.63,
-        "delta": 5.0
+        "etf_flow": 5.5,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 7.2
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (TLT) 1d",
+        "elliott": "yfinance (TLT) 1d",
+        "harmonic": "yfinance (TLT) 1d"
+      }
+    },
+    {
+      "ticker": "XLF",
+      "score": 5.28,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.3,
+        "floor_ceiling": 4.35,
+        "news": 6.0,
+        "etf_flow": 4.4,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d"
       }
     },
     {
       "ticker": "UNG",
-      "score": 5.36,
+      "score": 5.26,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.75,
-        "floor_ceiling": 5.4,
+        "cot": 5.61,
+        "floor_ceiling": 5.26,
         "news": 5.0,
-        "etf_flow": 5.45,
-        "delta": 5.0
+        "etf_flow": 5.31,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 6.65
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (UNG) 1d",
+        "elliott": "yfinance (UNG) 1d",
+        "harmonic": "yfinance (UNG) 1d"
       }
     },
     {
       "ticker": "MES",
-      "score": 5.35,
+      "score": 5.26,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.74,
-        "floor_ceiling": 5.39,
+        "cot": 5.6,
+        "floor_ceiling": 5.25,
         "news": 5.0,
-        "etf_flow": 5.44,
-        "delta": 5.0
+        "etf_flow": 5.3,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.89
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ES=F) 1d",
+        "elliott": "yfinance (ES=F) 1d",
+        "harmonic": "yfinance (ES=F) 1d"
       }
     },
     {
       "ticker": "MGC",
-      "score": 5.34,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.73,
-        "floor_ceiling": 5.38,
-        "news": 5.0,
-        "etf_flow": 5.43,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "MNQ",
-      "score": 5.31,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.68,
-        "floor_ceiling": 5.33,
-        "news": 5.0,
-        "etf_flow": 5.38,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "M6E",
-      "score": 5.28,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.64,
-        "floor_ceiling": 5.29,
-        "news": 5.0,
-        "etf_flow": 5.34,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "M2K",
       "score": 5.25,
       "bias": "LONG",
       "breakdown": {
@@ -202,39 +243,134 @@
         "floor_ceiling": 5.24,
         "news": 5.0,
         "etf_flow": 5.29,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 7.08
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GC=F) 1d",
+        "elliott": "yfinance (GC=F) 1d",
+        "harmonic": "yfinance (GC=F) 1d"
       }
     },
     {
-      "ticker": "MCL",
-      "score": 5.22,
+      "ticker": "ETH",
+      "score": 5.25,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 5.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 7.94
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "score": 5.25,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.22,
+        "floor_ceiling": 4.27,
+        "news": 6.5,
+        "etf_flow": 4.32,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d"
+      }
+    },
+    {
+      "ticker": "BTC",
+      "score": 5.24,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.36,
+        "floor_ceiling": 4.41,
+        "news": 6.0,
+        "etf_flow": 4.46,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.62
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d"
+      }
+    },
+    {
+      "ticker": "MNQ",
+      "score": 5.23,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.54,
-        "floor_ceiling": 5.19,
+        "cot": 5.56,
+        "floor_ceiling": 5.21,
         "news": 5.0,
-        "etf_flow": 5.24,
-        "delta": 5.0
+        "etf_flow": 5.26,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.84
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NQ=F) 1d",
+        "elliott": "yfinance (NQ=F) 1d",
+        "harmonic": "yfinance (NQ=F) 1d"
       }
     },
     {
-      "ticker": "MYM",
+      "ticker": "M6E",
       "score": 5.21,
       "bias": "LONG",
       "breakdown": {
@@ -242,381 +378,406 @@
         "floor_ceiling": 5.18,
         "news": 5.0,
         "etf_flow": 5.23,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 2.86
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "SIL",
-      "score": 5.17,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.47,
-        "floor_ceiling": 5.12,
-        "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "M6B",
-      "score": 5.17,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.47,
-        "floor_ceiling": 5.12,
-        "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "GLD",
-      "score": 4.81,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 5.5,
-        "etf_flow": 5.23,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "USO",
-      "score": 4.65,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.27,
-        "floor_ceiling": 5.32,
-        "news": 6.0,
-        "etf_flow": 5.37,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "IWM",
-      "score": 4.63,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.29,
-        "floor_ceiling": 5.34,
-        "news": 6.0,
-        "etf_flow": 5.39,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "ETH",
-      "score": 4.6,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.51,
-        "news": 5.5,
-        "etf_flow": 5.56,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "AAPL",
-      "score": 4.6,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.23,
-        "floor_ceiling": 5.28,
-        "news": 6.5,
-        "etf_flow": 5.33,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "SPY",
-      "score": 4.52,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.35,
-        "floor_ceiling": 5.4,
-        "news": 6.5,
-        "etf_flow": 5.45,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "BTC",
-      "score": 4.51,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.53,
-        "news": 6.0,
-        "etf_flow": 5.58,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6E=F) 1d",
+        "elliott": "yfinance (6E=F) 1d",
+        "harmonic": "yfinance (6E=F) 1d"
       }
     },
     {
       "ticker": "QQQ",
-      "score": 4.46,
+      "score": 5.2,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.49,
+        "cot": 4.31,
+        "floor_ceiling": 4.36,
         "news": 6.5,
-        "etf_flow": 5.54,
-        "delta": 5.0
+        "etf_flow": 4.41,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.34
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (QQQ) 1d",
+        "elliott": "yfinance (QQQ) 1d",
+        "harmonic": "yfinance (QQQ) 1d"
       }
     },
     {
-      "ticker": "XLF",
-      "score": 4.45,
+      "ticker": "M2K",
+      "score": 5.19,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.5,
+        "floor_ceiling": 5.15,
+        "news": 5.0,
+        "etf_flow": 5.2,
+        "delta": 5.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 6.22
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (RTY=F) 1d",
+        "elliott": "yfinance (RTY=F) 1d",
+        "harmonic": "yfinance (RTY=F) 1d"
+      }
+    },
+    {
+      "ticker": "MCL",
+      "score": 5.17,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.47,
+        "floor_ceiling": 5.12,
+        "news": 5.0,
+        "etf_flow": 5.17,
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 6.07
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (CL=F) 1d",
+        "elliott": "yfinance (CL=F) 1d",
+        "harmonic": "yfinance (CL=F) 1d"
+      }
+    },
+    {
+      "ticker": "MYM",
+      "score": 5.17,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.46,
+        "floor_ceiling": 5.11,
+        "news": 5.0,
+        "etf_flow": 5.16,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.6
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (YM=F) 1d",
+        "elliott": "yfinance (YM=F) 1d",
+        "harmonic": "yfinance (YM=F) 1d"
+      }
+    },
+    {
+      "ticker": "IWM",
+      "score": 5.16,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
+        "cot": 4.48,
+        "floor_ceiling": 4.53,
         "news": 6.0,
-        "etf_flow": 5.68,
-        "delta": 5.0
+        "etf_flow": 4.58,
+        "delta": 5.0,
+        "ichimoku": 4.4,
+        "elliott": 7.0,
+        "harmonic": 3.9
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (IWM) 1d",
+        "elliott": "yfinance (IWM) 1d",
+        "harmonic": "yfinance (IWM) 1d"
       }
     },
     {
-      "ticker": "NVDA",
-      "score": 4.37,
+      "ticker": "SPY",
+      "score": 5.16,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
+        "cot": 4.37,
+        "floor_ceiling": 4.42,
         "news": 6.5,
-        "etf_flow": 5.68,
-        "delta": 5.0
+        "etf_flow": 4.47,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.38
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d"
+      }
+    },
+    {
+      "ticker": "USO",
+      "score": 5.15,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.5,
+        "floor_ceiling": 4.55,
+        "news": 6.0,
+        "etf_flow": 4.6,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 2.96
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (USO) 1d",
+        "elliott": "yfinance (USO) 1d",
+        "harmonic": "yfinance (USO) 1d"
+      }
+    },
+    {
+      "ticker": "SIL",
+      "score": 5.14,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
+        "news": 5.0,
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.67
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SI=F) 1d",
+        "elliott": "yfinance (SI=F) 1d",
+        "harmonic": "yfinance (SI=F) 1d"
+      }
+    },
+    {
+      "ticker": "M6B",
+      "score": 5.14,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
+        "news": 5.0,
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 3.61
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6B=F) 1d",
+        "elliott": "yfinance (6B=F) 1d",
+        "harmonic": "yfinance (6B=F) 1d"
+      }
+    },
+    {
+      "ticker": "GLD",
+      "score": 5.12,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.66,
+        "floor_ceiling": 4.71,
+        "news": 5.5,
+        "etf_flow": 4.76,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 2.79
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GLD) 1d",
+        "elliott": "yfinance (GLD) 1d",
+        "harmonic": "yfinance (GLD) 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "score": 5.11,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 6.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 3.33
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (AAPL) 1d",
+        "elliott": "yfinance (AAPL) 1d",
+        "harmonic": "yfinance (AAPL) 1d"
       }
     }
   ],
   "bottom": [
     {
       "ticker": "TLT",
-      "score": 5.55,
+      "score": 5.46,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.93,
-        "floor_ceiling": 5.58,
+        "cot": 5.8,
+        "floor_ceiling": 5.45,
         "news": 5.5,
-        "etf_flow": 5.63,
-        "delta": 5.0
+        "etf_flow": 5.5,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 7.2
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (TLT) 1d",
+        "elliott": "yfinance (TLT) 1d",
+        "harmonic": "yfinance (TLT) 1d"
       }
     },
     {
       "ticker": "UNG",
-      "score": 5.36,
+      "score": 5.26,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.75,
-        "floor_ceiling": 5.4,
+        "cot": 5.61,
+        "floor_ceiling": 5.26,
         "news": 5.0,
-        "etf_flow": 5.45,
-        "delta": 5.0
+        "etf_flow": 5.31,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 6.65
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (UNG) 1d",
+        "elliott": "yfinance (UNG) 1d",
+        "harmonic": "yfinance (UNG) 1d"
       }
     },
     {
       "ticker": "MES",
-      "score": 5.35,
+      "score": 5.26,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.74,
-        "floor_ceiling": 5.39,
+        "cot": 5.6,
+        "floor_ceiling": 5.25,
         "news": 5.0,
-        "etf_flow": 5.44,
-        "delta": 5.0
+        "etf_flow": 5.3,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.89
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ES=F) 1d",
+        "elliott": "yfinance (ES=F) 1d",
+        "harmonic": "yfinance (ES=F) 1d"
       }
     },
     {
       "ticker": "MGC",
-      "score": 5.34,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.73,
-        "floor_ceiling": 5.38,
-        "news": 5.0,
-        "etf_flow": 5.43,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "MNQ",
-      "score": 5.31,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.68,
-        "floor_ceiling": 5.33,
-        "news": 5.0,
-        "etf_flow": 5.38,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "M6E",
-      "score": 5.28,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.64,
-        "floor_ceiling": 5.29,
-        "news": 5.0,
-        "etf_flow": 5.34,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "M2K",
       "score": 5.25,
       "bias": "LONG",
       "breakdown": {
@@ -624,39 +785,53 @@
         "floor_ceiling": 5.24,
         "news": 5.0,
         "etf_flow": 5.29,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 7.08
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GC=F) 1d",
+        "elliott": "yfinance (GC=F) 1d",
+        "harmonic": "yfinance (GC=F) 1d"
       }
     },
     {
-      "ticker": "MCL",
-      "score": 5.22,
+      "ticker": "MNQ",
+      "score": 5.23,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.54,
-        "floor_ceiling": 5.19,
+        "cot": 5.56,
+        "floor_ceiling": 5.21,
         "news": 5.0,
-        "etf_flow": 5.24,
-        "delta": 5.0
+        "etf_flow": 5.26,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.84
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NQ=F) 1d",
+        "elliott": "yfinance (NQ=F) 1d",
+        "harmonic": "yfinance (NQ=F) 1d"
       }
     },
     {
-      "ticker": "MYM",
+      "ticker": "M6E",
       "score": 5.21,
       "bias": "LONG",
       "breakdown": {
@@ -664,623 +839,532 @@
         "floor_ceiling": 5.18,
         "news": 5.0,
         "etf_flow": 5.23,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 2.86
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6E=F) 1d",
+        "elliott": "yfinance (6E=F) 1d",
+        "harmonic": "yfinance (6E=F) 1d"
+      }
+    },
+    {
+      "ticker": "M2K",
+      "score": 5.19,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.5,
+        "floor_ceiling": 5.15,
+        "news": 5.0,
+        "etf_flow": 5.2,
+        "delta": 5.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 6.22
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (RTY=F) 1d",
+        "elliott": "yfinance (RTY=F) 1d",
+        "harmonic": "yfinance (RTY=F) 1d"
+      }
+    },
+    {
+      "ticker": "MCL",
+      "score": 5.17,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.47,
+        "floor_ceiling": 5.12,
+        "news": 5.0,
+        "etf_flow": 5.17,
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 6.07
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (CL=F) 1d",
+        "elliott": "yfinance (CL=F) 1d",
+        "harmonic": "yfinance (CL=F) 1d"
+      }
+    },
+    {
+      "ticker": "MYM",
+      "score": 5.17,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.46,
+        "floor_ceiling": 5.11,
+        "news": 5.0,
+        "etf_flow": 5.16,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.6
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (YM=F) 1d",
+        "elliott": "yfinance (YM=F) 1d",
+        "harmonic": "yfinance (YM=F) 1d"
       }
     },
     {
       "ticker": "SIL",
-      "score": 5.17,
+      "score": 5.14,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.47,
-        "floor_ceiling": 5.12,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 5.0
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.67
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SI=F) 1d",
+        "elliott": "yfinance (SI=F) 1d",
+        "harmonic": "yfinance (SI=F) 1d"
       }
     },
     {
       "ticker": "M6B",
-      "score": 5.17,
+      "score": 5.14,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.47,
-        "floor_ceiling": 5.12,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 5.0
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 3.61
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6B=F) 1d",
+        "elliott": "yfinance (6B=F) 1d",
+        "harmonic": "yfinance (6B=F) 1d"
       }
     }
   ],
   "top": [
     {
-      "ticker": "GLD",
-      "score": 4.81,
+      "ticker": "XLF",
+      "score": 5.28,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 5.5,
-        "etf_flow": 5.23,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "USO",
-      "score": 4.65,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.27,
-        "floor_ceiling": 5.32,
+        "cot": 4.3,
+        "floor_ceiling": 4.35,
         "news": 6.0,
-        "etf_flow": 5.37,
-        "delta": 5.0
+        "etf_flow": 4.4,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "IWM",
-      "score": 4.63,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.29,
-        "floor_ceiling": 5.34,
-        "news": 6.0,
-        "etf_flow": 5.39,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d"
       }
     },
     {
       "ticker": "ETH",
-      "score": 4.6,
+      "score": 5.25,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.51,
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
         "news": 5.5,
-        "etf_flow": 5.56,
-        "delta": 5.0
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 7.94
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "AAPL",
-      "score": 4.6,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.23,
-        "floor_ceiling": 5.28,
-        "news": 6.5,
-        "etf_flow": 5.33,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "SPY",
-      "score": 4.52,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.35,
-        "floor_ceiling": 5.4,
-        "news": 6.5,
-        "etf_flow": 5.45,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "BTC",
-      "score": 4.51,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.53,
-        "news": 6.0,
-        "etf_flow": 5.58,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "QQQ",
-      "score": 4.46,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.49,
-        "news": 6.5,
-        "etf_flow": 5.54,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    {
-      "ticker": "XLF",
-      "score": 4.45,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
-        "news": 6.0,
-        "etf_flow": 5.68,
-        "delta": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d"
       }
     },
     {
       "ticker": "NVDA",
-      "score": 4.37,
+      "score": 5.25,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
+        "cot": 4.22,
+        "floor_ceiling": 4.27,
         "news": 6.5,
-        "etf_flow": 5.68,
-        "delta": 5.0
+        "etf_flow": 4.32,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d"
+      }
+    },
+    {
+      "ticker": "BTC",
+      "score": 5.24,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.36,
+        "floor_ceiling": 4.41,
+        "news": 6.0,
+        "etf_flow": 4.46,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.62
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d"
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "score": 5.2,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.31,
+        "floor_ceiling": 4.36,
+        "news": 6.5,
+        "etf_flow": 4.41,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.34
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (QQQ) 1d",
+        "elliott": "yfinance (QQQ) 1d",
+        "harmonic": "yfinance (QQQ) 1d"
+      }
+    },
+    {
+      "ticker": "IWM",
+      "score": 5.16,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.48,
+        "floor_ceiling": 4.53,
+        "news": 6.0,
+        "etf_flow": 4.58,
+        "delta": 5.0,
+        "ichimoku": 4.4,
+        "elliott": 7.0,
+        "harmonic": 3.9
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (IWM) 1d",
+        "elliott": "yfinance (IWM) 1d",
+        "harmonic": "yfinance (IWM) 1d"
+      }
+    },
+    {
+      "ticker": "SPY",
+      "score": 5.16,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.37,
+        "floor_ceiling": 4.42,
+        "news": 6.5,
+        "etf_flow": 4.47,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.38
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d"
+      }
+    },
+    {
+      "ticker": "USO",
+      "score": 5.15,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.5,
+        "floor_ceiling": 4.55,
+        "news": 6.0,
+        "etf_flow": 4.6,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 2.96
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (USO) 1d",
+        "elliott": "yfinance (USO) 1d",
+        "harmonic": "yfinance (USO) 1d"
+      }
+    },
+    {
+      "ticker": "GLD",
+      "score": 5.12,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.66,
+        "floor_ceiling": 4.71,
+        "news": 5.5,
+        "etf_flow": 4.76,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 2.79
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GLD) 1d",
+        "elliott": "yfinance (GLD) 1d",
+        "harmonic": "yfinance (GLD) 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "score": 5.11,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 6.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 3.33
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (AAPL) 1d",
+        "elliott": "yfinance (AAPL) 1d",
+        "harmonic": "yfinance (AAPL) 1d"
       }
     }
   ],
   "ticker_meta": {
-    "XLF": {
-      "micro_symbol": "XLF",
-      "has_micro": false,
-      "confidence_pct": 44,
-      "raw_score": 5.55,
-      "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
-        "news": 6.0,
-        "etf_flow": 5.68,
-        "delta": 5.0
-      },
-      "news_buzz": 24,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "NVDA": {
-      "micro_symbol": "NO_MICRO",
-      "has_micro": false,
-      "confidence_pct": 44,
-      "raw_score": 5.63,
-      "breakdown": {
-        "cot": 5.58,
-        "floor_ceiling": 5.63,
-        "news": 6.5,
-        "etf_flow": 5.68,
-        "delta": 5.0
-      },
-      "news_buzz": 244,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
     "TLT": {
       "micro_symbol": "10Y/TLT",
+      "yf_symbol": "TLT",
       "has_micro": false,
-      "confidence_pct": 56,
-      "raw_score": 5.55,
+      "confidence_pct": 55,
+      "raw_score": 5.46,
       "breakdown": {
-        "cot": 5.93,
-        "floor_ceiling": 5.58,
+        "cot": 5.8,
+        "floor_ceiling": 5.45,
         "news": 5.5,
-        "etf_flow": 5.63,
-        "delta": 5.0
-      },
-      "news_buzz": 17,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "BTC": {
-      "micro_symbol": "NO_MICRO",
-      "has_micro": false,
-      "confidence_pct": 45,
-      "raw_score": 5.49,
-      "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.53,
-        "news": 6.0,
-        "etf_flow": 5.58,
-        "delta": 5.0
-      },
-      "news_buzz": 38,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "ETH": {
-      "micro_symbol": "NO_MICRO",
-      "has_micro": false,
-      "confidence_pct": 46,
-      "raw_score": 5.4,
-      "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.51,
-        "news": 5.5,
-        "etf_flow": 5.56,
-        "delta": 5.0
+        "etf_flow": 5.5,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 7.2
       },
       "news_buzz": 15,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "QQQ": {
-      "micro_symbol": "MNQ",
-      "has_micro": false,
-      "confidence_pct": 45,
-      "raw_score": 5.54,
-      "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.49,
-        "news": 6.5,
-        "etf_flow": 5.54,
-        "delta": 5.0
-      },
-      "news_buzz": 159,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (TLT) 1d",
+        "elliott": "yfinance (TLT) 1d",
+        "harmonic": "yfinance (TLT) 1d"
       }
     },
     "UNG": {
       "micro_symbol": "MNG/UNG",
+      "yf_symbol": "UNG",
       "has_micro": false,
-      "confidence_pct": 54,
-      "raw_score": 5.36,
+      "confidence_pct": 53,
+      "raw_score": 5.26,
       "breakdown": {
-        "cot": 5.75,
-        "floor_ceiling": 5.4,
+        "cot": 5.61,
+        "floor_ceiling": 5.26,
         "news": 5.0,
-        "etf_flow": 5.45,
-        "delta": 5.0
+        "etf_flow": 5.31,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 6.65
       },
       "news_buzz": 8,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "SPY": {
-      "micro_symbol": "MES",
-      "has_micro": false,
-      "confidence_pct": 45,
-      "raw_score": 5.48,
-      "breakdown": {
-        "cot": 5.35,
-        "floor_ceiling": 5.4,
-        "news": 6.5,
-        "etf_flow": 5.45,
-        "delta": 5.0
-      },
-      "news_buzz": 194,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (UNG) 1d",
+        "elliott": "yfinance (UNG) 1d",
+        "harmonic": "yfinance (UNG) 1d"
       }
     },
     "MES": {
       "micro_symbol": "MES",
+      "yf_symbol": "ES=F",
       "has_micro": true,
-      "confidence_pct": 54,
-      "raw_score": 5.35,
+      "confidence_pct": 53,
+      "raw_score": 5.26,
       "breakdown": {
-        "cot": 5.74,
-        "floor_ceiling": 5.39,
+        "cot": 5.6,
+        "floor_ceiling": 5.25,
         "news": 5.0,
-        "etf_flow": 5.44,
-        "delta": 5.0
+        "etf_flow": 5.3,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.89
       },
       "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ES=F) 1d",
+        "elliott": "yfinance (ES=F) 1d",
+        "harmonic": "yfinance (ES=F) 1d"
       }
     },
     "MGC": {
       "micro_symbol": "MGC",
-      "has_micro": true,
-      "confidence_pct": 53,
-      "raw_score": 5.34,
-      "breakdown": {
-        "cot": 5.73,
-        "floor_ceiling": 5.38,
-        "news": 5.0,
-        "etf_flow": 5.43,
-        "delta": 5.0
-      },
-      "news_buzz": 0,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "IWM": {
-      "micro_symbol": "M2K",
-      "has_micro": false,
-      "confidence_pct": 46,
-      "raw_score": 5.37,
-      "breakdown": {
-        "cot": 5.29,
-        "floor_ceiling": 5.34,
-        "news": 6.0,
-        "etf_flow": 5.39,
-        "delta": 5.0
-      },
-      "news_buzz": 50,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "MNQ": {
-      "micro_symbol": "MNQ",
-      "has_micro": true,
-      "confidence_pct": 53,
-      "raw_score": 5.31,
-      "breakdown": {
-        "cot": 5.68,
-        "floor_ceiling": 5.33,
-        "news": 5.0,
-        "etf_flow": 5.38,
-        "delta": 5.0
-      },
-      "news_buzz": 0,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "USO": {
-      "micro_symbol": "MCL",
-      "has_micro": false,
-      "confidence_pct": 46,
-      "raw_score": 5.35,
-      "breakdown": {
-        "cot": 5.27,
-        "floor_ceiling": 5.32,
-        "news": 6.0,
-        "etf_flow": 5.37,
-        "delta": 5.0
-      },
-      "news_buzz": 34,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "M6E": {
-      "micro_symbol": "M6E",
-      "has_micro": true,
-      "confidence_pct": 53,
-      "raw_score": 5.28,
-      "breakdown": {
-        "cot": 5.64,
-        "floor_ceiling": 5.29,
-        "news": 5.0,
-        "etf_flow": 5.34,
-        "delta": 5.0
-      },
-      "news_buzz": 0,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "AAPL": {
-      "micro_symbol": "NO_MICRO",
-      "has_micro": false,
-      "confidence_pct": 46,
-      "raw_score": 5.4,
-      "breakdown": {
-        "cot": 5.23,
-        "floor_ceiling": 5.28,
-        "news": 6.5,
-        "etf_flow": 5.33,
-        "delta": 5.0
-      },
-      "news_buzz": 244,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
-      }
-    },
-    "M2K": {
-      "micro_symbol": "M2K",
+      "yf_symbol": "GC=F",
       "has_micro": true,
       "confidence_pct": 52,
       "raw_score": 5.25,
@@ -1289,46 +1373,62 @@
         "floor_ceiling": 5.24,
         "news": 5.0,
         "etf_flow": 5.29,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 7.08
       },
       "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GC=F) 1d",
+        "elliott": "yfinance (GC=F) 1d",
+        "harmonic": "yfinance (GC=F) 1d"
       }
     },
-    "MCL": {
-      "micro_symbol": "MCL",
+    "MNQ": {
+      "micro_symbol": "MNQ",
+      "yf_symbol": "NQ=F",
       "has_micro": true,
       "confidence_pct": 52,
-      "raw_score": 5.22,
+      "raw_score": 5.23,
       "breakdown": {
-        "cot": 5.54,
-        "floor_ceiling": 5.19,
+        "cot": 5.56,
+        "floor_ceiling": 5.21,
         "news": 5.0,
-        "etf_flow": 5.24,
-        "delta": 5.0
+        "etf_flow": 5.26,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.84
       },
       "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NQ=F) 1d",
+        "elliott": "yfinance (NQ=F) 1d",
+        "harmonic": "yfinance (NQ=F) 1d"
       }
     },
-    "MYM": {
-      "micro_symbol": "MYM",
+    "M6E": {
+      "micro_symbol": "M6E",
+      "yf_symbol": "6E=F",
       "has_micro": true,
       "confidence_pct": 52,
       "raw_score": 5.21,
@@ -1337,46 +1437,62 @@
         "floor_ceiling": 5.18,
         "news": 5.0,
         "etf_flow": 5.23,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 2.86
       },
       "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6E=F) 1d",
+        "elliott": "yfinance (6E=F) 1d",
+        "harmonic": "yfinance (6E=F) 1d"
       }
     },
-    "GLD": {
-      "micro_symbol": "MGC",
-      "has_micro": false,
-      "confidence_pct": 48,
+    "M2K": {
+      "micro_symbol": "M2K",
+      "yf_symbol": "RTY=F",
+      "has_micro": true,
+      "confidence_pct": 52,
       "raw_score": 5.19,
       "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 5.5,
-        "etf_flow": 5.23,
-        "delta": 5.0
+        "cot": 5.5,
+        "floor_ceiling": 5.15,
+        "news": 5.0,
+        "etf_flow": 5.2,
+        "delta": 5.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 6.22
       },
-      "news_buzz": 17,
+      "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (RTY=F) 1d",
+        "elliott": "yfinance (RTY=F) 1d",
+        "harmonic": "yfinance (RTY=F) 1d"
       }
     },
-    "SIL": {
-      "micro_symbol": "SIL",
+    "MCL": {
+      "micro_symbol": "MCL",
+      "yf_symbol": "CL=F",
       "has_micro": true,
       "confidence_pct": 52,
       "raw_score": 5.17,
@@ -1385,44 +1501,443 @@
         "floor_ceiling": 5.12,
         "news": 5.0,
         "etf_flow": 5.17,
-        "delta": 5.0
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 6.07
+      },
+      "news_buzz": 0,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (CL=F) 1d",
+        "elliott": "yfinance (CL=F) 1d",
+        "harmonic": "yfinance (CL=F) 1d"
+      }
+    },
+    "MYM": {
+      "micro_symbol": "MYM",
+      "yf_symbol": "YM=F",
+      "has_micro": true,
+      "confidence_pct": 52,
+      "raw_score": 5.17,
+      "breakdown": {
+        "cot": 5.46,
+        "floor_ceiling": 5.11,
+        "news": 5.0,
+        "etf_flow": 5.16,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.6
+      },
+      "news_buzz": 0,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (YM=F) 1d",
+        "elliott": "yfinance (YM=F) 1d",
+        "harmonic": "yfinance (YM=F) 1d"
+      }
+    },
+    "SIL": {
+      "micro_symbol": "SIL",
+      "yf_symbol": "SI=F",
+      "has_micro": true,
+      "confidence_pct": 51,
+      "raw_score": 5.14,
+      "breakdown": {
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
+        "news": 5.0,
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 6.67
       },
       "news_buzz": 1,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SI=F) 1d",
+        "elliott": "yfinance (SI=F) 1d",
+        "harmonic": "yfinance (SI=F) 1d"
       }
     },
     "M6B": {
       "micro_symbol": "M6B",
+      "yf_symbol": "6B=F",
       "has_micro": true,
-      "confidence_pct": 52,
-      "raw_score": 5.17,
+      "confidence_pct": 51,
+      "raw_score": 5.14,
       "breakdown": {
-        "cot": 5.47,
-        "floor_ceiling": 5.12,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 5.0
+        "etf_flow": 5.12,
+        "delta": 5.0,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 3.61
       },
       "news_buzz": 0,
       "delta_raw": 0.0,
       "delta_adj": 0.0,
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
         "cot": "CFTC COT",
         "floor_ceiling": "Price Structure / Range",
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)"
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (6B=F) 1d",
+        "elliott": "yfinance (6B=F) 1d",
+        "harmonic": "yfinance (6B=F) 1d"
+      }
+    },
+    "GLD": {
+      "micro_symbol": "MGC",
+      "yf_symbol": "GLD",
+      "has_micro": false,
+      "confidence_pct": 51,
+      "raw_score": 4.88,
+      "breakdown": {
+        "cot": 4.66,
+        "floor_ceiling": 4.71,
+        "news": 5.5,
+        "etf_flow": 4.76,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 2.79
+      },
+      "news_buzz": 17,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GLD) 1d",
+        "elliott": "yfinance (GLD) 1d",
+        "harmonic": "yfinance (GLD) 1d"
+      }
+    },
+    "USO": {
+      "micro_symbol": "MCL",
+      "yf_symbol": "USO",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.85,
+      "breakdown": {
+        "cot": 4.5,
+        "floor_ceiling": 4.55,
+        "news": 6.0,
+        "etf_flow": 4.6,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 2.96
+      },
+      "news_buzz": 38,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (USO) 1d",
+        "elliott": "yfinance (USO) 1d",
+        "harmonic": "yfinance (USO) 1d"
+      }
+    },
+    "IWM": {
+      "micro_symbol": "M2K",
+      "yf_symbol": "IWM",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.84,
+      "breakdown": {
+        "cot": 4.48,
+        "floor_ceiling": 4.53,
+        "news": 6.0,
+        "etf_flow": 4.58,
+        "delta": 5.0,
+        "ichimoku": 4.4,
+        "elliott": 7.0,
+        "harmonic": 3.9
+      },
+      "news_buzz": 49,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (IWM) 1d",
+        "elliott": "yfinance (IWM) 1d",
+        "harmonic": "yfinance (IWM) 1d"
+      }
+    },
+    "ETH": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "ETH",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.75,
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 5.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 7.94
+      },
+      "news_buzz": 17,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d"
+      }
+    },
+    "AAPL": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "AAPL",
+      "has_micro": false,
+      "confidence_pct": 51,
+      "raw_score": 4.89,
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 4.5,
+        "news": 6.5,
+        "etf_flow": 4.55,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 3.33
+      },
+      "news_buzz": 246,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (AAPL) 1d",
+        "elliott": "yfinance (AAPL) 1d",
+        "harmonic": "yfinance (AAPL) 1d"
+      }
+    },
+    "SPY": {
+      "micro_symbol": "MES",
+      "yf_symbol": "SPY",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.84,
+      "breakdown": {
+        "cot": 4.37,
+        "floor_ceiling": 4.42,
+        "news": 6.5,
+        "etf_flow": 4.47,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.38
+      },
+      "news_buzz": 198,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d"
+      }
+    },
+    "BTC": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "BTC-USD",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.76,
+      "breakdown": {
+        "cot": 4.36,
+        "floor_ceiling": 4.41,
+        "news": 6.0,
+        "etf_flow": 4.46,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.62
+      },
+      "news_buzz": 39,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d"
+      }
+    },
+    "QQQ": {
+      "micro_symbol": "MNQ",
+      "yf_symbol": "QQQ",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.8,
+      "breakdown": {
+        "cot": 4.31,
+        "floor_ceiling": 4.36,
+        "news": 6.5,
+        "etf_flow": 4.41,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.34
+      },
+      "news_buzz": 158,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (QQQ) 1d",
+        "elliott": "yfinance (QQQ) 1d",
+        "harmonic": "yfinance (QQQ) 1d"
+      }
+    },
+    "XLF": {
+      "micro_symbol": "XLF",
+      "yf_symbol": "XLF",
+      "has_micro": false,
+      "confidence_pct": 53,
+      "raw_score": 4.72,
+      "breakdown": {
+        "cot": 4.3,
+        "floor_ceiling": 4.35,
+        "news": 6.0,
+        "etf_flow": 4.4,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
+      },
+      "news_buzz": 25,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d"
+      }
+    },
+    "NVDA": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "NVDA",
+      "has_micro": false,
+      "confidence_pct": 52,
+      "raw_score": 4.75,
+      "breakdown": {
+        "cot": 4.22,
+        "floor_ceiling": 4.27,
+        "news": 6.5,
+        "etf_flow": 4.32,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
+      },
+      "news_buzz": 249,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d"
       }
     }
   },
-  "version": "V4.7 NEWS-HYBRID + REGIME"
+  "version": "V4.7 NEWS-HYBRID + REGIME + TECH1D"
 }
