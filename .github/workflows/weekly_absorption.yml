@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests yfinance
+        run: pip install requests yfinance pandas
 
       - name: Build regime, breakdown scores, absorption.json & notify Telegram
         env:
@@ -43,6 +43,27 @@ jobs:
           KST = timezone(timedelta(hours=9))
           now_kst = datetime.now(KST)
           today_str = now_kst.strftime("%Y-%m-%d")
+
+          YF_SYMBOL_MAP = {
+              "BTC": "BTC-USD",
+              "IBIT": "IBIT",
+              "TLT": "TLT",
+              "UNG": "UNG",
+              "GLD": "GLD",
+              "SLV": "SLV",
+              "SPY": "SPY",
+              "QQQ": "QQQ",
+              "XLF": "XLF",
+              "MNQ": "NQ=F",
+              "MES": "ES=F",
+              "MYM": "YM=F",
+              "M2K": "RTY=F",
+              "MGC": "GC=F",
+              "SIL": "SI=F",
+              "MCL": "CL=F",
+              "M6E": "6E=F",
+              "M6B": "6B=F",
+          }
 
           def load_json(p, default):
               path = Path(p)
@@ -149,6 +170,141 @@ jobs:
 
               return 104.20, -0.35, "Fallback Baseline"
 
+          def fetch_nasdaq():
+              try:
+                  import yfinance as yf
+                  for sym, label in [("^IXIC", "yfinance (^IXIC)"), ("NQ=F", "yfinance (NQ=F)")]:
+                      hist = yf.Ticker(sym).history(period="10d")
+                      if hist is not None and len(hist) >= 2:
+                          closes = [float(x) for x in hist["Close"].dropna().tolist()]
+                          if len(closes) >= 2:
+                              last_px = round(closes[-1], 2)
+                              prev_px = closes[-2]
+                              chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
+                              return {"price": last_px, "change_pct": chg_pct, "source": label}
+              except Exception:
+                  pass
+              return {"price": None, "change_pct": None, "source": None}
+
+          def calc_tech_scores_1d(sym, bias="LONG", yf_sym=None):
+              target = yf_sym or YF_SYMBOL_MAP.get(sym, sym)
+              empty = {"ichimoku": None, "elliott": None, "harmonic": None, "yf_symbol": target}
+              try:
+                  import yfinance as yf
+                  df = yf.Ticker(target).history(period="6mo", interval="1d")
+                  if df is None or len(df) < 60:
+                      return empty
+
+                  highs = [float(x) for x in df["High"].dropna().tolist()]
+                  lows = [float(x) for x in df["Low"].dropna().tolist()]
+                  closes = [float(x) for x in df["Close"].dropna().tolist()]
+                  if len(highs) < 60 or len(lows) < 60 or len(closes) < 60:
+                      return empty
+
+                  close_now = closes[-1]
+
+                  # 일봉일목 (전환선 9, 기준선 26, 선행스팬2 52)
+                  tenkan = (max(highs[-9:]) + min(lows[-9:])) / 2.0
+                  kijun = (max(highs[-26:]) + min(lows[-26:])) / 2.0
+                  senkou_b = (max(highs[-52:]) + min(lows[-52:])) / 2.0
+                  senkou_a = (tenkan + kijun) / 2.0
+                  cloud_top = max(senkou_a, senkou_b)
+                  cloud_bot = min(senkou_a, senkou_b)
+
+                  ichi_raw = 5.0
+                  if close_now > cloud_top:
+                      ichi_raw += 1.8
+                  elif close_now < cloud_bot:
+                      ichi_raw -= 1.8
+                  if tenkan > kijun:
+                      ichi_raw += 1.2
+                  elif tenkan < kijun:
+                      ichi_raw -= 1.2
+                  ichi_raw = round(max(0.0, min(10.0, ichi_raw)), 2)
+
+                  # 엘파 / 하모닉 (최근 일봉 스윙 구조 및 피보나치 비율 근접도)
+                  recent_hi = max(highs[-20:])
+                  recent_lo = min(lows[-20:])
+                  swing_rng = max(recent_hi - recent_lo, 1e-9)
+                  pos_ratio = (close_now - recent_lo) / swing_rng
+
+                  fib_targets = [0.382, 0.5, 0.618, 0.786]
+                  min_dist = min(abs(pos_ratio - f) for f in fib_targets)
+                  harm_raw = round(max(1.0, min(9.0, 5.0 + (0.15 - min_dist) * 15.0)), 2)
+
+                  prev_hi = max(highs[-40:-20])
+                  prev_lo = min(lows[-40:-20])
+                  elli_raw = 5.0
+                  if recent_hi > prev_hi and recent_lo > prev_lo:
+                      elli_raw += 2.0
+                  elif recent_hi < prev_hi and recent_lo < prev_lo:
+                      elli_raw -= 2.0
+                  elli_raw = round(max(0.0, min(10.0, elli_raw)), 2)
+
+                  if bias == "SHORT":
+                      return {
+                          "ichimoku": round(10.0 - ichi_raw, 2),
+                          "elliott": round(10.0 - elli_raw, 2),
+                          "harmonic": round(10.0 - harm_raw, 2),
+                          "yf_symbol": target,
+                      }
+                  return {
+                      "ichimoku": ichi_raw,
+                      "elliott": elli_raw,
+                      "harmonic": harm_raw,
+                      "yf_symbol": target,
+                  }
+              except Exception:
+                  return empty
+
+          def collect_selected_123m(selected_items):
+              import yfinance as yf
+              out = {}
+              for item in selected_items[:4]:
+                  sym = str(item.get("ticker", "")).upper()
+                  if not sym:
+                      continue
+                  yf_sym = YF_SYMBOL_MAP.get(sym, sym)
+                  try:
+                      df = yf.Ticker(yf_sym).history(period="1d", interval="1m")
+                      if df is None or df.empty or len(df) < 2:
+                          out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
+                          continue
+                      closed_df = df.iloc[:-1].copy()
+                      if len(closed_df) < 1:
+                          out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
+                          continue
+
+                      def _tf_summary(rule):
+                          agg = closed_df.resample(rule).agg({
+                              "Open": "first",
+                              "High": "max",
+                              "Low": "min",
+                              "Close": "last",
+                              "Volume": "sum",
+                          }).dropna(subset=["Close"])
+                          if len(agg) < 2:
+                              return None
+                          last_bar = agg.iloc[-1]
+                          prev_bar = agg.iloc[-2]
+                          return {
+                              "bar_time": str(agg.index[-1]),
+                              "close": round(float(last_bar["Close"]), 4),
+                              "prev_close": round(float(prev_bar["Close"]), 4),
+                              "volume": float(last_bar["Volume"]),
+                              "bars_count": int(len(agg)),
+                          }
+
+                      out[sym] = {
+                          "yf_symbol": yf_sym,
+                          "tf_1m": _tf_summary("1min"),
+                          "tf_2m": _tf_summary("2min"),
+                          "tf_3m": _tf_summary("3min"),
+                      }
+                  except Exception:
+                      out[sym] = {"yf_symbol": yf_sym, "tf_1m": None, "tf_2m": None, "tf_3m": None}
+              return out
+
           def classify_regime(dxy_price, dxy_chg_pct):
               if dxy_chg_pct <= -0.50 or dxy_price <= 101.50:
                   return "상승장", "LONG_MARKET"
@@ -211,11 +367,12 @@ jobs:
           delta_data = load_json("data/weekly_delta.json", {})
           deltas = delta_data.get("deltas", {}) if isinstance(delta_data, dict) else {}
 
-          max_tickers = int(abs_data.get("max_tickers", 3))
+          max_tickers = int(abs_data.get("max_tickers", 4))
           prev_scored = abs_data.get("all_scored", [])
           prev_meta = abs_data.get("ticker_meta", {})
 
           dxy_price, dxy_chg_pct, dxy_source = fetch_dxy()
+          nasdaq_obj = fetch_nasdaq()
           regime_ko, regime_code = classify_regime(dxy_price, dxy_chg_pct)
 
           finnhub_key = (os.getenv("FINNHUB_KEY") or os.getenv("FINNHUB_API_KEY") or "").strip()
@@ -243,6 +400,9 @@ jobs:
               d_adj = round(norm_delta(d_raw), 2)
               delta_score = round(max(0.0, min(10.0, 5.0 + d_adj * 5.0)), 2)
 
+              tech_1d = calc_tech_scores_1d(sym, bias=bias, yf_sym=m_old.get("yf_symbol"))
+              tech_src = f"yfinance ({tech_1d['yf_symbol']}) 1d"
+
               composite_raw = round(
                   cot_score * 0.25
                   + floor_ceil_score * 0.25
@@ -259,25 +419,35 @@ jobs:
 
               sources_map = {
                   "dxy": dxy_source,
+                  "nasdaq": nasdaq_obj.get("source"),
                   "cot": "CFTC COT",
                   "floor_ceiling": "Price Structure / Range",
                   "news": news_src,
                   "etf_flow": "ETF Flows / Volume",
                   "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+                  "ichimoku": tech_src if tech_1d["ichimoku"] is not None else None,
+                  "elliott": tech_src if tech_1d["elliott"] is not None else None,
+                  "harmonic": tech_src if tech_1d["harmonic"] is not None else None,
+              }
+
+              breakdown_map = {
+                  "cot": cot_score,
+                  "floor_ceiling": floor_ceil_score,
+                  "news": news_score,
+                  "etf_flow": etf_flow_score,
+                  "delta": delta_score,
+                  "ichimoku": tech_1d["ichimoku"],
+                  "elliott": tech_1d["elliott"],
+                  "harmonic": tech_1d["harmonic"],
               }
 
               ticker_meta[sym] = {
                   "micro_symbol": micro_sym,
+                  "yf_symbol": tech_1d["yf_symbol"],
                   "has_micro": bool(m_old.get("has_micro", False)),
                   "confidence_pct": int(round(final_score * 10)),
                   "raw_score": composite_raw,
-                  "breakdown": {
-                      "cot": cot_score,
-                      "floor_ceiling": floor_ceil_score,
-                      "news": news_score,
-                      "etf_flow": etf_flow_score,
-                      "delta": delta_score,
-                  },
+                  "breakdown": breakdown_map,
                   "news_buzz": news_buzz,
                   "delta_raw": d_raw,
                   "delta_adj": d_adj,
@@ -288,7 +458,7 @@ jobs:
                   "ticker": sym,
                   "score": final_score,
                   "bias": bias,
-                  "breakdown": ticker_meta[sym]["breakdown"],
+                  "breakdown": breakdown_map,
                   "sources": sources_map,
               })
 
@@ -296,6 +466,19 @@ jobs:
           selected = select_by_regime(regime_code, updated_scored, max_tickers)
           bottom = [x for x in updated_scored if x["bias"] == "LONG"]
           top = [x for x in updated_scored if x["bias"] == "SHORT"]
+
+          scalp_123m = collect_selected_123m(selected)
+          Path("data").mkdir(exist_ok=True)
+          scalp_payload = {
+              "date": today_str,
+              "updated_at_kst": now_kst.isoformat(),
+              "selected_tickers": [x.get("ticker") for x in selected[:4]],
+              "data": scalp_123m,
+          }
+          Path("data/scalp_123m_sim.json").write_text(
+              json.dumps(scalp_payload, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
 
           new_abs = {
               "date": today_str,
@@ -308,13 +491,14 @@ jobs:
                   "change_pct": dxy_chg_pct,
                   "source": dxy_source,
               },
+              "nasdaq": nasdaq_obj,
               "max_tickers": max_tickers,
               "selected": selected,
               "all_scored": updated_scored,
               "bottom": bottom,
               "top": top,
               "ticker_meta": ticker_meta,
-              "version": "V4.7 NEWS-HYBRID + REGIME",
+              "version": "V4.7 NEWS-HYBRID + REGIME + TECH1D",
           }
 
           Path("absorption.json").write_text(
@@ -370,7 +554,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add absorption.json docs/absorption.json
+          git add absorption.json docs/absorption.json data/scalp_123m_sim.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(weekly): apply news hybrid score & update absorption.json"
             git push
