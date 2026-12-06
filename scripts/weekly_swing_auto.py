@@ -17,7 +17,7 @@ TARGET_SHEET_NAME = "6_Weekly_Swing_Sim"
 
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "9041822286:AAHWnBBDPsr8LNKD4NzWNJC-fWAIv7ALy0Q").strip()
 TG_CHAT_ID = os.getenv("TG_CHAT_ID", "-1005958497193").strip()
-TG_THREAD_ID = int(os.getenv("TG_TOPIC_ID") or os.getenv("TG_THREAD_ID") or "14")
+TG_THREAD_ID = 14
 
 SL_PCT = 0.008        # -0.8%
 TP_PCT = 0.016        # +1.6%
