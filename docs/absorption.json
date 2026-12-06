@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "updated_at_kst": "2026-12-06T17:02:49.377458+09:00",
+  "updated_at_kst": "2026-12-06T17:23:36.544458+09:00",
   "delta_week_date": "2026-12-04",
   "market_regime": "중립장",
   "market_regime_code": "NEUTRAL_MARKET",
@@ -18,13 +18,13 @@
   "selected": [
     {
       "ticker": "TLT",
-      "score": 5.4,
+      "score": 5.37,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.71,
-        "floor_ceiling": 5.36,
+        "cot": 5.65,
+        "floor_ceiling": 5.3,
         "news": 5.5,
-        "etf_flow": 5.41,
+        "etf_flow": 5.35,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -83,24 +83,24 @@
       }
     },
     {
-      "ticker": "GLD",
-      "score": 4.92,
+      "ticker": "ETH",
+      "score": 5.11,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 4.97,
-        "floor_ceiling": 5.02,
+        "cot": 4.68,
+        "floor_ceiling": 4.73,
         "news": 5.5,
-        "etf_flow": 5.07,
+        "etf_flow": 4.78,
         "delta": 5.0,
-        "ichimoku": 6.2,
+        "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 2.79
+        "harmonic": 7.94
       },
       "scalp_breakdown": {
         "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 2.29,
-        "daily_trend": 5.0
+        "volume_flow": 2.0,
+        "short_structure": 8.11,
+        "daily_trend": 8.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -110,53 +110,53 @@
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
         "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (GLD) 1d",
-        "elliott": "yfinance (GLD) 1d",
-        "harmonic": "yfinance (GLD) 1d",
-        "daily_trend": "yfinance (GLD) 1d"
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d",
+        "daily_trend": "yfinance (ETH) 1d"
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 389
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
+          "volume": 0.0,
+          "bars_count": 503
         },
         "tf_2m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 195
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
+          "volume": 0.0,
+          "bars_count": 252
         },
         "tf_3m": {
-          "bar_time": "2026-12-04 15:57:00-05:00",
-          "open": 346.87,
-          "high": 347.2,
-          "low": 346.84,
-          "close": 347.0352,
-          "prev_close": 346.87,
-          "volume": 207564.0,
-          "bars_count": 130
+          "bar_time": "2026-12-06 08:21:00+00:00",
+          "open": 1396.35,
+          "high": 1397.1801,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.01,
+          "volume": 0.0,
+          "bars_count": 168
         }
       }
     },
     {
       "ticker": "UNG",
-      "score": 5.2,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 5.0,
@@ -215,23 +215,23 @@
       }
     },
     {
-      "ticker": "ETH",
-      "score": 4.83,
+      "ticker": "XLF",
+      "score": 5.09,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
-        "news": 5.5,
-        "etf_flow": 5.2,
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
+        "news": 6.0,
+        "etf_flow": 4.69,
         "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.94
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
       },
       "scalp_breakdown": {
         "delta_cvd": null,
-        "volume_flow": 2.0,
-        "short_structure": 0.0,
+        "volume_flow": 9.5,
+        "short_structure": 1.67,
         "daily_trend": 8.0
       },
       "sources": {
@@ -242,41 +242,41 @@
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
         "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (ETH) 1d",
-        "elliott": "yfinance (ETH) 1d",
-        "harmonic": "yfinance (ETH) 1d",
-        "daily_trend": "yfinance (ETH) 1d"
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d",
+        "daily_trend": "yfinance (XLF) 1d"
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-06 08:01:00+00:00",
-          "open": 1400.3,
-          "high": 1401.88,
-          "low": 1399.51,
-          "close": 1401.88,
-          "prev_close": 1399.48,
-          "volume": 0.0,
-          "bars_count": 482
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 389
         },
         "tf_2m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
-          "volume": 0.0,
-          "bars_count": 241
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 195
         },
         "tf_3m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
-          "volume": 0.0,
-          "bars_count": 161
+          "bar_time": "2026-12-04 15:57:00-05:00",
+          "open": 56.415,
+          "high": 56.48,
+          "low": 56.415,
+          "close": 56.465,
+          "prev_close": 56.41,
+          "volume": 762628.0,
+          "bars_count": 130
         }
       }
     }
@@ -284,13 +284,13 @@
   "all_scored": [
     {
       "ticker": "TLT",
-      "score": 5.4,
+      "score": 5.37,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.71,
-        "floor_ceiling": 5.36,
+        "cot": 5.65,
+        "floor_ceiling": 5.3,
         "news": 5.5,
-        "etf_flow": 5.41,
+        "etf_flow": 5.35,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -350,13 +350,13 @@
     },
     {
       "ticker": "UNG",
-      "score": 5.2,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 5.0,
@@ -416,13 +416,13 @@
     },
     {
       "ticker": "MES",
-      "score": 5.2,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -450,13 +450,13 @@
     },
     {
       "ticker": "MGC",
-      "score": 5.19,
+      "score": 5.15,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.5,
-        "floor_ceiling": 5.15,
+        "cot": 5.44,
+        "floor_ceiling": 5.09,
         "news": 5.0,
-        "etf_flow": 5.2,
+        "etf_flow": 5.14,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -484,13 +484,13 @@
     },
     {
       "ticker": "MNQ",
-      "score": 5.18,
+      "score": 5.15,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.13,
+        "cot": 5.43,
+        "floor_ceiling": 5.08,
         "news": 5.0,
-        "etf_flow": 5.18,
+        "etf_flow": 5.13,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -518,13 +518,13 @@
     },
     {
       "ticker": "M6E",
-      "score": 5.17,
+      "score": 5.14,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.11,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.16,
+        "etf_flow": 5.12,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -552,13 +552,13 @@
     },
     {
       "ticker": "M2K",
-      "score": 5.15,
+      "score": 5.13,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.09,
+        "cot": 5.4,
+        "floor_ceiling": 5.05,
         "news": 5.0,
-        "etf_flow": 5.14,
+        "etf_flow": 5.1,
         "delta": 5.0,
         "ichimoku": 5.6,
         "elliott": 3.0,
@@ -586,13 +586,13 @@
     },
     {
       "ticker": "MCL",
-      "score": 5.14,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -620,13 +620,13 @@
     },
     {
       "ticker": "MYM",
-      "score": 5.14,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -654,13 +654,13 @@
     },
     {
       "ticker": "SIL",
-      "score": 5.12,
+      "score": 5.11,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -688,13 +688,13 @@
     },
     {
       "ticker": "M6B",
-      "score": 5.12,
+      "score": 5.11,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -721,80 +721,14 @@
       }
     },
     {
-      "ticker": "GLD",
-      "score": 4.92,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 4.97,
-        "floor_ceiling": 5.02,
-        "news": 5.5,
-        "etf_flow": 5.07,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 2.79
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 2.29,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (GLD) 1d",
-        "elliott": "yfinance (GLD) 1d",
-        "harmonic": "yfinance (GLD) 1d",
-        "daily_trend": "yfinance (GLD) 1d"
-      },
-      "scalp_123m": {
-        "tf_1m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 389
-        },
-        "tf_2m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 195
-        },
-        "tf_3m": {
-          "bar_time": "2026-12-04 15:57:00-05:00",
-          "open": 346.87,
-          "high": 347.2,
-          "low": 346.84,
-          "close": 347.0352,
-          "prev_close": 346.87,
-          "volume": 207564.0,
-          "bars_count": 130
-        }
-      }
-    },
-    {
       "ticker": "ETH",
-      "score": 4.83,
+      "score": 5.11,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
+        "cot": 4.68,
+        "floor_ceiling": 4.73,
         "news": 5.5,
-        "etf_flow": 5.2,
+        "etf_flow": 4.78,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
@@ -803,7 +737,7 @@
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": 2.0,
-        "short_structure": 0.0,
+        "short_structure": 8.11,
         "daily_trend": 8.0
       },
       "sources": {
@@ -821,46 +755,214 @@
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-06 08:01:00+00:00",
-          "open": 1400.3,
-          "high": 1401.88,
-          "low": 1399.51,
-          "close": 1401.88,
-          "prev_close": 1399.48,
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
           "volume": 0.0,
-          "bars_count": 482
+          "bars_count": 503
         },
         "tf_2m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
           "volume": 0.0,
-          "bars_count": 241
+          "bars_count": 252
         },
         "tf_3m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
+          "bar_time": "2026-12-06 08:21:00+00:00",
+          "open": 1396.35,
+          "high": 1397.1801,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.01,
           "volume": 0.0,
-          "bars_count": 161
+          "bars_count": 168
         }
       }
     },
     {
-      "ticker": "IWM",
-      "score": 4.82,
+      "ticker": "XLF",
+      "score": 5.09,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
         "news": 6.0,
-        "etf_flow": 5.11,
+        "etf_flow": 4.69,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 9.5,
+        "short_structure": 1.67,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d",
+        "daily_trend": "yfinance (XLF) 1d"
+      },
+      "scalp_123m": {
+        "tf_1m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 389
+        },
+        "tf_2m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 195
+        },
+        "tf_3m": {
+          "bar_time": "2026-12-04 15:57:00-05:00",
+          "open": 56.415,
+          "high": 56.48,
+          "low": 56.415,
+          "close": 56.465,
+          "prev_close": 56.41,
+          "volume": 762628.0,
+          "bars_count": 130
+        }
+      }
+    },
+    {
+      "ticker": "BTC",
+      "score": 5.08,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.61,
+        "floor_ceiling": 4.66,
+        "news": 6.0,
+        "etf_flow": 4.71,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.66
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d",
+        "daily_trend": "yfinance (BTC-USD) 1d"
+      }
+    },
+    {
+      "ticker": "GLD",
+      "score": 5.05,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.77,
+        "floor_ceiling": 4.82,
+        "news": 5.5,
+        "etf_flow": 4.87,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 2.79
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GLD) 1d",
+        "elliott": "yfinance (GLD) 1d",
+        "harmonic": "yfinance (GLD) 1d",
+        "daily_trend": "yfinance (GLD) 1d"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "score": 5.05,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.53,
+        "floor_ceiling": 4.58,
+        "news": 6.5,
+        "etf_flow": 4.63,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d",
+        "daily_trend": "yfinance (NVDA) 1d"
+      }
+    },
+    {
+      "ticker": "IWM",
+      "score": 5.04,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
+        "news": 6.0,
+        "etf_flow": 4.77,
         "delta": 5.0,
         "ichimoku": 4.4,
         "elliott": 7.0,
@@ -888,13 +990,13 @@
     },
     {
       "ticker": "USO",
-      "score": 4.82,
+      "score": 5.04,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 5.05,
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
         "news": 6.0,
-        "etf_flow": 5.1,
+        "etf_flow": 4.77,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
@@ -921,150 +1023,14 @@
       }
     },
     {
-      "ticker": "AAPL",
-      "score": 4.77,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 4.96,
-        "floor_ceiling": 5.01,
-        "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.0,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 3.33
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (AAPL) 1d",
-        "elliott": "yfinance (AAPL) 1d",
-        "harmonic": "yfinance (AAPL) 1d",
-        "daily_trend": "yfinance (AAPL) 1d"
-      }
-    },
-    {
-      "ticker": "BTC",
-      "score": 4.76,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.09,
-        "floor_ceiling": 5.14,
-        "news": 6.0,
-        "etf_flow": 5.19,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 6.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (BTC-USD) 1d",
-        "elliott": "yfinance (BTC-USD) 1d",
-        "harmonic": "yfinance (BTC-USD) 1d",
-        "daily_trend": "yfinance (BTC-USD) 1d"
-      }
-    },
-    {
-      "ticker": "XLF",
-      "score": 4.74,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 6.0,
-        "etf_flow": 5.23,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 5.0,
-        "harmonic": 3.54
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (XLF) 1d",
-        "elliott": "yfinance (XLF) 1d",
-        "harmonic": "yfinance (XLF) 1d",
-        "daily_trend": "yfinance (XLF) 1d"
-      }
-    },
-    {
-      "ticker": "SPY",
-      "score": 4.74,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
-        "news": 6.5,
-        "etf_flow": 5.11,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 3.38
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (SPY) 1d",
-        "elliott": "yfinance (SPY) 1d",
-        "harmonic": "yfinance (SPY) 1d",
-        "daily_trend": "yfinance (SPY) 1d"
-      }
-    },
-    {
       "ticker": "QQQ",
-      "score": 4.71,
+      "score": 5.03,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.05,
-        "floor_ceiling": 5.1,
+        "cot": 4.56,
+        "floor_ceiling": 4.61,
         "news": 6.5,
-        "etf_flow": 5.15,
+        "etf_flow": 4.66,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -1091,18 +1057,18 @@
       }
     },
     {
-      "ticker": "NVDA",
-      "score": 4.68,
+      "ticker": "SPY",
+      "score": 5.01,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
         "news": 6.5,
-        "etf_flow": 5.2,
+        "etf_flow": 4.69,
         "delta": 5.0,
-        "ichimoku": 8.0,
+        "ichimoku": 6.2,
         "elliott": 7.0,
-        "harmonic": 5.38
+        "harmonic": 3.38
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1118,23 +1084,57 @@
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
         "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (NVDA) 1d",
-        "elliott": "yfinance (NVDA) 1d",
-        "harmonic": "yfinance (NVDA) 1d",
-        "daily_trend": "yfinance (NVDA) 1d"
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d",
+        "daily_trend": "yfinance (SPY) 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "score": 4.99,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.62,
+        "floor_ceiling": 4.67,
+        "news": 6.5,
+        "etf_flow": 4.72,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 3.33
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (AAPL) 1d",
+        "elliott": "yfinance (AAPL) 1d",
+        "harmonic": "yfinance (AAPL) 1d",
+        "daily_trend": "yfinance (AAPL) 1d"
       }
     }
   ],
   "bottom": [
     {
       "ticker": "TLT",
-      "score": 5.4,
+      "score": 5.37,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.71,
-        "floor_ceiling": 5.36,
+        "cot": 5.65,
+        "floor_ceiling": 5.3,
         "news": 5.5,
-        "etf_flow": 5.41,
+        "etf_flow": 5.35,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -1194,13 +1194,13 @@
     },
     {
       "ticker": "UNG",
-      "score": 5.2,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 5.0,
@@ -1260,13 +1260,13 @@
     },
     {
       "ticker": "MES",
-      "score": 5.2,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -1294,13 +1294,13 @@
     },
     {
       "ticker": "MGC",
-      "score": 5.19,
+      "score": 5.15,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.5,
-        "floor_ceiling": 5.15,
+        "cot": 5.44,
+        "floor_ceiling": 5.09,
         "news": 5.0,
-        "etf_flow": 5.2,
+        "etf_flow": 5.14,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -1328,13 +1328,13 @@
     },
     {
       "ticker": "MNQ",
-      "score": 5.18,
+      "score": 5.15,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.13,
+        "cot": 5.43,
+        "floor_ceiling": 5.08,
         "news": 5.0,
-        "etf_flow": 5.18,
+        "etf_flow": 5.13,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -1362,13 +1362,13 @@
     },
     {
       "ticker": "M6E",
-      "score": 5.17,
+      "score": 5.14,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.11,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.16,
+        "etf_flow": 5.12,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -1396,13 +1396,13 @@
     },
     {
       "ticker": "M2K",
-      "score": 5.15,
+      "score": 5.13,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.09,
+        "cot": 5.4,
+        "floor_ceiling": 5.05,
         "news": 5.0,
-        "etf_flow": 5.14,
+        "etf_flow": 5.1,
         "delta": 5.0,
         "ichimoku": 5.6,
         "elliott": 3.0,
@@ -1430,13 +1430,13 @@
     },
     {
       "ticker": "MCL",
-      "score": 5.14,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -1464,13 +1464,13 @@
     },
     {
       "ticker": "MYM",
-      "score": 5.14,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -1498,13 +1498,13 @@
     },
     {
       "ticker": "SIL",
-      "score": 5.12,
+      "score": 5.11,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -1532,13 +1532,13 @@
     },
     {
       "ticker": "M6B",
-      "score": 5.12,
+      "score": 5.11,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -1567,80 +1567,14 @@
   ],
   "top": [
     {
-      "ticker": "GLD",
-      "score": 4.92,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 4.97,
-        "floor_ceiling": 5.02,
-        "news": 5.5,
-        "etf_flow": 5.07,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 2.79
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 2.29,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (GLD) 1d",
-        "elliott": "yfinance (GLD) 1d",
-        "harmonic": "yfinance (GLD) 1d",
-        "daily_trend": "yfinance (GLD) 1d"
-      },
-      "scalp_123m": {
-        "tf_1m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 389
-        },
-        "tf_2m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 195
-        },
-        "tf_3m": {
-          "bar_time": "2026-12-04 15:57:00-05:00",
-          "open": 346.87,
-          "high": 347.2,
-          "low": 346.84,
-          "close": 347.0352,
-          "prev_close": 346.87,
-          "volume": 207564.0,
-          "bars_count": 130
-        }
-      }
-    },
-    {
       "ticker": "ETH",
-      "score": 4.83,
+      "score": 5.11,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
+        "cot": 4.68,
+        "floor_ceiling": 4.73,
         "news": 5.5,
-        "etf_flow": 5.2,
+        "etf_flow": 4.78,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
@@ -1649,7 +1583,7 @@
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": 2.0,
-        "short_structure": 0.0,
+        "short_structure": 8.11,
         "daily_trend": 8.0
       },
       "sources": {
@@ -1667,46 +1601,214 @@
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-06 08:01:00+00:00",
-          "open": 1400.3,
-          "high": 1401.88,
-          "low": 1399.51,
-          "close": 1401.88,
-          "prev_close": 1399.48,
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
           "volume": 0.0,
-          "bars_count": 482
+          "bars_count": 503
         },
         "tf_2m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
           "volume": 0.0,
-          "bars_count": 241
+          "bars_count": 252
         },
         "tf_3m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
+          "bar_time": "2026-12-06 08:21:00+00:00",
+          "open": 1396.35,
+          "high": 1397.1801,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.01,
           "volume": 0.0,
-          "bars_count": 161
+          "bars_count": 168
         }
       }
     },
     {
-      "ticker": "IWM",
-      "score": 4.82,
+      "ticker": "XLF",
+      "score": 5.09,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
         "news": 6.0,
-        "etf_flow": 5.11,
+        "etf_flow": 4.69,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 9.5,
+        "short_structure": 1.67,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d",
+        "daily_trend": "yfinance (XLF) 1d"
+      },
+      "scalp_123m": {
+        "tf_1m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 389
+        },
+        "tf_2m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 195
+        },
+        "tf_3m": {
+          "bar_time": "2026-12-04 15:57:00-05:00",
+          "open": 56.415,
+          "high": 56.48,
+          "low": 56.415,
+          "close": 56.465,
+          "prev_close": 56.41,
+          "volume": 762628.0,
+          "bars_count": 130
+        }
+      }
+    },
+    {
+      "ticker": "BTC",
+      "score": 5.08,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.61,
+        "floor_ceiling": 4.66,
+        "news": 6.0,
+        "etf_flow": 4.71,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.66
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d",
+        "daily_trend": "yfinance (BTC-USD) 1d"
+      }
+    },
+    {
+      "ticker": "GLD",
+      "score": 5.05,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.77,
+        "floor_ceiling": 4.82,
+        "news": 5.5,
+        "etf_flow": 4.87,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 2.79
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (GLD) 1d",
+        "elliott": "yfinance (GLD) 1d",
+        "harmonic": "yfinance (GLD) 1d",
+        "daily_trend": "yfinance (GLD) 1d"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "score": 5.05,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.53,
+        "floor_ceiling": 4.58,
+        "news": 6.5,
+        "etf_flow": 4.63,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d",
+        "daily_trend": "yfinance (NVDA) 1d"
+      }
+    },
+    {
+      "ticker": "IWM",
+      "score": 5.04,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
+        "news": 6.0,
+        "etf_flow": 4.77,
         "delta": 5.0,
         "ichimoku": 4.4,
         "elliott": 7.0,
@@ -1734,13 +1836,13 @@
     },
     {
       "ticker": "USO",
-      "score": 4.82,
+      "score": 5.04,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 5.05,
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
         "news": 6.0,
-        "etf_flow": 5.1,
+        "etf_flow": 4.77,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
@@ -1767,150 +1869,14 @@
       }
     },
     {
-      "ticker": "AAPL",
-      "score": 4.77,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 4.96,
-        "floor_ceiling": 5.01,
-        "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.0,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 3.33
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (AAPL) 1d",
-        "elliott": "yfinance (AAPL) 1d",
-        "harmonic": "yfinance (AAPL) 1d",
-        "daily_trend": "yfinance (AAPL) 1d"
-      }
-    },
-    {
-      "ticker": "BTC",
-      "score": 4.76,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.09,
-        "floor_ceiling": 5.14,
-        "news": 6.0,
-        "etf_flow": 5.19,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 6.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (BTC-USD) 1d",
-        "elliott": "yfinance (BTC-USD) 1d",
-        "harmonic": "yfinance (BTC-USD) 1d",
-        "daily_trend": "yfinance (BTC-USD) 1d"
-      }
-    },
-    {
-      "ticker": "XLF",
-      "score": 4.74,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 6.0,
-        "etf_flow": 5.23,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 5.0,
-        "harmonic": 3.54
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (XLF) 1d",
-        "elliott": "yfinance (XLF) 1d",
-        "harmonic": "yfinance (XLF) 1d",
-        "daily_trend": "yfinance (XLF) 1d"
-      }
-    },
-    {
-      "ticker": "SPY",
-      "score": 4.74,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
-        "news": 6.5,
-        "etf_flow": 5.11,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 3.38
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (SPY) 1d",
-        "elliott": "yfinance (SPY) 1d",
-        "harmonic": "yfinance (SPY) 1d",
-        "daily_trend": "yfinance (SPY) 1d"
-      }
-    },
-    {
       "ticker": "QQQ",
-      "score": 4.71,
+      "score": 5.03,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.05,
-        "floor_ceiling": 5.1,
+        "cot": 4.56,
+        "floor_ceiling": 4.61,
         "news": 6.5,
-        "etf_flow": 5.15,
+        "etf_flow": 4.66,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -1937,18 +1903,18 @@
       }
     },
     {
-      "ticker": "NVDA",
-      "score": 4.68,
+      "ticker": "SPY",
+      "score": 5.01,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
         "news": 6.5,
-        "etf_flow": 5.2,
+        "etf_flow": 4.69,
         "delta": 5.0,
-        "ichimoku": 8.0,
+        "ichimoku": 6.2,
         "elliott": 7.0,
-        "harmonic": 5.38
+        "harmonic": 3.38
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1964,10 +1930,44 @@
         "news": "finnhub",
         "etf_flow": "ETF Flows / Volume",
         "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (NVDA) 1d",
-        "elliott": "yfinance (NVDA) 1d",
-        "harmonic": "yfinance (NVDA) 1d",
-        "daily_trend": "yfinance (NVDA) 1d"
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d",
+        "daily_trend": "yfinance (SPY) 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "score": 4.99,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 4.62,
+        "floor_ceiling": 4.67,
+        "news": 6.5,
+        "etf_flow": 4.72,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 3.33
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (AAPL) 1d",
+        "elliott": "yfinance (AAPL) 1d",
+        "harmonic": "yfinance (AAPL) 1d",
+        "daily_trend": "yfinance (AAPL) 1d"
       }
     }
   ],
@@ -1977,12 +1977,12 @@
       "yf_symbol": "TLT",
       "has_micro": false,
       "confidence_pct": 54,
-      "raw_score": 5.4,
+      "raw_score": 5.37,
       "breakdown": {
-        "cot": 5.71,
-        "floor_ceiling": 5.36,
+        "cot": 5.65,
+        "floor_ceiling": 5.3,
         "news": 5.5,
-        "etf_flow": 5.41,
+        "etf_flow": 5.35,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -2043,56 +2043,17 @@
         }
       }
     },
-    "XLF": {
-      "micro_symbol": "XLF",
-      "yf_symbol": "XLF",
-      "has_micro": false,
-      "confidence_pct": 47,
-      "raw_score": 5.26,
-      "breakdown": {
-        "cot": 5.13,
-        "floor_ceiling": 5.18,
-        "news": 6.0,
-        "etf_flow": 5.23,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 5.0,
-        "harmonic": 3.54
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 25,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (XLF) 1d",
-        "elliott": "yfinance (XLF) 1d",
-        "harmonic": "yfinance (XLF) 1d",
-        "daily_trend": "yfinance (XLF) 1d"
-      }
-    },
     "UNG": {
       "micro_symbol": "MNG/UNG",
       "yf_symbol": "UNG",
       "has_micro": false,
       "confidence_pct": 52,
-      "raw_score": 5.2,
+      "raw_score": 5.16,
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 5.0,
@@ -2158,12 +2119,12 @@
       "yf_symbol": "ES=F",
       "has_micro": true,
       "confidence_pct": 52,
-      "raw_score": 5.2,
+      "raw_score": 5.16,
       "breakdown": {
-        "cot": 5.51,
-        "floor_ceiling": 5.16,
+        "cot": 5.45,
+        "floor_ceiling": 5.1,
         "news": 5.0,
-        "etf_flow": 5.21,
+        "etf_flow": 5.15,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2197,12 +2158,12 @@
       "yf_symbol": "GC=F",
       "has_micro": true,
       "confidence_pct": 52,
-      "raw_score": 5.19,
+      "raw_score": 5.15,
       "breakdown": {
-        "cot": 5.5,
-        "floor_ceiling": 5.15,
+        "cot": 5.44,
+        "floor_ceiling": 5.09,
         "news": 5.0,
-        "etf_flow": 5.2,
+        "etf_flow": 5.14,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2231,166 +2192,17 @@
         "daily_trend": "yfinance (GC=F) 1d"
       }
     },
-    "ETH": {
-      "micro_symbol": "NO_MICRO",
-      "yf_symbol": "ETH",
-      "has_micro": false,
-      "confidence_pct": 48,
-      "raw_score": 5.17,
-      "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
-        "news": 5.5,
-        "etf_flow": 5.2,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.94
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 2.0,
-        "short_structure": 0.0,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 17,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (ETH) 1d",
-        "elliott": "yfinance (ETH) 1d",
-        "harmonic": "yfinance (ETH) 1d",
-        "daily_trend": "yfinance (ETH) 1d"
-      },
-      "scalp_123m": {
-        "tf_1m": {
-          "bar_time": "2026-12-06 08:01:00+00:00",
-          "open": 1400.3,
-          "high": 1401.88,
-          "low": 1399.51,
-          "close": 1401.88,
-          "prev_close": 1399.48,
-          "volume": 0.0,
-          "bars_count": 482
-        },
-        "tf_2m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
-          "volume": 0.0,
-          "bars_count": 241
-        },
-        "tf_3m": {
-          "bar_time": "2026-12-06 08:00:00+00:00",
-          "open": 1400.73,
-          "high": 1401.88,
-          "low": 1399.48,
-          "close": 1401.88,
-          "prev_close": 1400.26,
-          "volume": 0.0,
-          "bars_count": 161
-        }
-      }
-    },
-    "NVDA": {
-      "micro_symbol": "NO_MICRO",
-      "yf_symbol": "NVDA",
-      "has_micro": false,
-      "confidence_pct": 47,
-      "raw_score": 5.32,
-      "breakdown": {
-        "cot": 5.1,
-        "floor_ceiling": 5.15,
-        "news": 6.5,
-        "etf_flow": 5.2,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.38
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 249,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (NVDA) 1d",
-        "elliott": "yfinance (NVDA) 1d",
-        "harmonic": "yfinance (NVDA) 1d",
-        "daily_trend": "yfinance (NVDA) 1d"
-      }
-    },
-    "BTC": {
-      "micro_symbol": "NO_MICRO",
-      "yf_symbol": "BTC-USD",
-      "has_micro": false,
-      "confidence_pct": 48,
-      "raw_score": 5.24,
-      "breakdown": {
-        "cot": 5.09,
-        "floor_ceiling": 5.14,
-        "news": 6.0,
-        "etf_flow": 5.19,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 6.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 39,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (BTC-USD) 1d",
-        "elliott": "yfinance (BTC-USD) 1d",
-        "harmonic": "yfinance (BTC-USD) 1d",
-        "daily_trend": "yfinance (BTC-USD) 1d"
-      }
-    },
     "MNQ": {
       "micro_symbol": "MNQ",
       "yf_symbol": "NQ=F",
       "has_micro": true,
       "confidence_pct": 52,
-      "raw_score": 5.18,
+      "raw_score": 5.15,
       "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 5.13,
+        "cot": 5.43,
+        "floor_ceiling": 5.08,
         "news": 5.0,
-        "etf_flow": 5.18,
+        "etf_flow": 5.13,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2423,13 +2235,13 @@
       "micro_symbol": "M6E",
       "yf_symbol": "6E=F",
       "has_micro": true,
-      "confidence_pct": 52,
-      "raw_score": 5.17,
+      "confidence_pct": 51,
+      "raw_score": 5.14,
       "breakdown": {
-        "cot": 5.46,
-        "floor_ceiling": 5.11,
+        "cot": 5.42,
+        "floor_ceiling": 5.07,
         "news": 5.0,
-        "etf_flow": 5.16,
+        "etf_flow": 5.12,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -2458,56 +2270,17 @@
         "daily_trend": "yfinance (6E=F) 1d"
       }
     },
-    "QQQ": {
-      "micro_symbol": "MNQ",
-      "yf_symbol": "QQQ",
-      "has_micro": false,
-      "confidence_pct": 47,
-      "raw_score": 5.29,
-      "breakdown": {
-        "cot": 5.05,
-        "floor_ceiling": 5.1,
-        "news": 6.5,
-        "etf_flow": 5.15,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 3.34
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 158,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (QQQ) 1d",
-        "elliott": "yfinance (QQQ) 1d",
-        "harmonic": "yfinance (QQQ) 1d",
-        "daily_trend": "yfinance (QQQ) 1d"
-      }
-    },
     "M2K": {
       "micro_symbol": "M2K",
       "yf_symbol": "RTY=F",
       "has_micro": true,
-      "confidence_pct": 52,
-      "raw_score": 5.15,
+      "confidence_pct": 51,
+      "raw_score": 5.13,
       "breakdown": {
-        "cot": 5.44,
-        "floor_ceiling": 5.09,
+        "cot": 5.4,
+        "floor_ceiling": 5.05,
         "news": 5.0,
-        "etf_flow": 5.14,
+        "etf_flow": 5.1,
         "delta": 5.0,
         "ichimoku": 5.6,
         "elliott": 3.0,
@@ -2541,12 +2314,12 @@
       "yf_symbol": "CL=F",
       "has_micro": true,
       "confidence_pct": 51,
-      "raw_score": 5.14,
+      "raw_score": 5.12,
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -2580,12 +2353,12 @@
       "yf_symbol": "YM=F",
       "has_micro": true,
       "confidence_pct": 51,
-      "raw_score": 5.14,
+      "raw_score": 5.12,
       "breakdown": {
-        "cot": 5.42,
-        "floor_ceiling": 5.07,
+        "cot": 5.39,
+        "floor_ceiling": 5.04,
         "news": 5.0,
-        "etf_flow": 5.12,
+        "etf_flow": 5.09,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2614,134 +2387,17 @@
         "daily_trend": "yfinance (YM=F) 1d"
       }
     },
-    "IWM": {
-      "micro_symbol": "M2K",
-      "yf_symbol": "IWM",
-      "has_micro": false,
-      "confidence_pct": 48,
-      "raw_score": 5.18,
-      "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
-        "news": 6.0,
-        "etf_flow": 5.11,
-        "delta": 5.0,
-        "ichimoku": 4.4,
-        "elliott": 7.0,
-        "harmonic": 3.9
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "news_buzz": 49,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (IWM) 1d",
-        "elliott": "yfinance (IWM) 1d",
-        "harmonic": "yfinance (IWM) 1d",
-        "daily_trend": "yfinance (IWM) 1d"
-      }
-    },
-    "SPY": {
-      "micro_symbol": "MES",
-      "yf_symbol": "SPY",
-      "has_micro": false,
-      "confidence_pct": 47,
-      "raw_score": 5.26,
-      "breakdown": {
-        "cot": 5.01,
-        "floor_ceiling": 5.06,
-        "news": 6.5,
-        "etf_flow": 5.11,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 3.38
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 198,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (SPY) 1d",
-        "elliott": "yfinance (SPY) 1d",
-        "harmonic": "yfinance (SPY) 1d",
-        "daily_trend": "yfinance (SPY) 1d"
-      }
-    },
-    "USO": {
-      "micro_symbol": "MCL",
-      "yf_symbol": "USO",
-      "has_micro": false,
-      "confidence_pct": 48,
-      "raw_score": 5.18,
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 5.05,
-        "news": 6.0,
-        "etf_flow": 5.1,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 2.96
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "news_buzz": 38,
-      "delta_raw": 0.0,
-      "delta_adj": 0.0,
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC COT",
-        "floor_ceiling": "Price Structure / Range",
-        "news": "finnhub",
-        "etf_flow": "ETF Flows / Volume",
-        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
-        "ichimoku": "yfinance (USO) 1d",
-        "elliott": "yfinance (USO) 1d",
-        "harmonic": "yfinance (USO) 1d",
-        "daily_trend": "yfinance (USO) 1d"
-      }
-    },
     "SIL": {
       "micro_symbol": "SIL",
       "yf_symbol": "SI=F",
       "has_micro": true,
       "confidence_pct": 51,
-      "raw_score": 5.12,
+      "raw_score": 5.11,
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2775,12 +2431,12 @@
       "yf_symbol": "6B=F",
       "has_micro": true,
       "confidence_pct": 51,
-      "raw_score": 5.12,
+      "raw_score": 5.11,
       "breakdown": {
-        "cot": 5.39,
-        "floor_ceiling": 5.04,
+        "cot": 5.37,
+        "floor_ceiling": 5.02,
         "news": 5.0,
-        "etf_flow": 5.09,
+        "etf_flow": 5.07,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
@@ -2813,13 +2469,13 @@
       "micro_symbol": "MGC",
       "yf_symbol": "GLD",
       "has_micro": false,
-      "confidence_pct": 49,
-      "raw_score": 5.08,
+      "confidence_pct": 50,
+      "raw_score": 4.95,
       "breakdown": {
-        "cot": 4.97,
-        "floor_ceiling": 5.02,
+        "cot": 4.77,
+        "floor_ceiling": 4.82,
         "news": 5.5,
-        "etf_flow": 5.07,
+        "etf_flow": 4.87,
         "delta": 5.0,
         "ichimoku": 6.2,
         "elliott": 7.0,
@@ -2827,8 +2483,8 @@
       },
       "scalp_breakdown": {
         "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 2.29,
+        "volume_flow": null,
+        "short_structure": null,
         "daily_trend": 5.0
       },
       "news_buzz": 17,
@@ -2846,51 +2502,168 @@
         "elliott": "yfinance (GLD) 1d",
         "harmonic": "yfinance (GLD) 1d",
         "daily_trend": "yfinance (GLD) 1d"
+      }
+    },
+    "ETH": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "ETH",
+      "has_micro": false,
+      "confidence_pct": 51,
+      "raw_score": 4.89,
+      "breakdown": {
+        "cot": 4.68,
+        "floor_ceiling": 4.73,
+        "news": 5.5,
+        "etf_flow": 4.78,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 7.94
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 2.0,
+        "short_structure": 8.11,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 17,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (ETH) 1d",
+        "elliott": "yfinance (ETH) 1d",
+        "harmonic": "yfinance (ETH) 1d",
+        "daily_trend": "yfinance (ETH) 1d"
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 389
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
+          "volume": 0.0,
+          "bars_count": 503
         },
         "tf_2m": {
-          "bar_time": "2026-12-04 15:58:00-05:00",
-          "open": 346.985,
-          "high": 347.2,
-          "low": 346.975,
-          "close": 347.0352,
-          "prev_close": 346.985,
-          "volume": 166034.0,
-          "bars_count": 195
+          "bar_time": "2026-12-06 08:22:00+00:00",
+          "open": 1395.51,
+          "high": 1395.9301,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.22,
+          "volume": 0.0,
+          "bars_count": 252
         },
         "tf_3m": {
-          "bar_time": "2026-12-04 15:57:00-05:00",
-          "open": 346.87,
-          "high": 347.2,
-          "low": 346.84,
-          "close": 347.0352,
-          "prev_close": 346.87,
-          "volume": 207564.0,
-          "bars_count": 130
+          "bar_time": "2026-12-06 08:21:00+00:00",
+          "open": 1396.35,
+          "high": 1397.1801,
+          "low": 1394.66,
+          "close": 1395.24,
+          "prev_close": 1396.01,
+          "volume": 0.0,
+          "bars_count": 168
         }
+      }
+    },
+    "IWM": {
+      "micro_symbol": "M2K",
+      "yf_symbol": "IWM",
+      "has_micro": false,
+      "confidence_pct": 50,
+      "raw_score": 4.96,
+      "breakdown": {
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
+        "news": 6.0,
+        "etf_flow": 4.77,
+        "delta": 5.0,
+        "ichimoku": 4.4,
+        "elliott": 7.0,
+        "harmonic": 3.9
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "news_buzz": 49,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (IWM) 1d",
+        "elliott": "yfinance (IWM) 1d",
+        "harmonic": "yfinance (IWM) 1d",
+        "daily_trend": "yfinance (IWM) 1d"
+      }
+    },
+    "USO": {
+      "micro_symbol": "MCL",
+      "yf_symbol": "USO",
+      "has_micro": false,
+      "confidence_pct": 50,
+      "raw_score": 4.96,
+      "breakdown": {
+        "cot": 4.67,
+        "floor_ceiling": 4.72,
+        "news": 6.0,
+        "etf_flow": 4.77,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 2.96
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 38,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (USO) 1d",
+        "elliott": "yfinance (USO) 1d",
+        "harmonic": "yfinance (USO) 1d",
+        "daily_trend": "yfinance (USO) 1d"
       }
     },
     "AAPL": {
       "micro_symbol": "NO_MICRO",
       "yf_symbol": "AAPL",
       "has_micro": false,
-      "confidence_pct": 48,
-      "raw_score": 5.23,
+      "confidence_pct": 50,
+      "raw_score": 5.01,
       "breakdown": {
-        "cot": 4.96,
-        "floor_ceiling": 5.01,
+        "cot": 4.62,
+        "floor_ceiling": 4.67,
         "news": 6.5,
-        "etf_flow": 5.06,
+        "etf_flow": 4.72,
         "delta": 5.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
@@ -2917,6 +2690,233 @@
         "elliott": "yfinance (AAPL) 1d",
         "harmonic": "yfinance (AAPL) 1d",
         "daily_trend": "yfinance (AAPL) 1d"
+      }
+    },
+    "BTC": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "BTC-USD",
+      "has_micro": false,
+      "confidence_pct": 51,
+      "raw_score": 4.92,
+      "breakdown": {
+        "cot": 4.61,
+        "floor_ceiling": 4.66,
+        "news": 6.0,
+        "etf_flow": 4.71,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.66
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 39,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (BTC-USD) 1d",
+        "elliott": "yfinance (BTC-USD) 1d",
+        "harmonic": "yfinance (BTC-USD) 1d",
+        "daily_trend": "yfinance (BTC-USD) 1d"
+      }
+    },
+    "XLF": {
+      "micro_symbol": "XLF",
+      "yf_symbol": "XLF",
+      "has_micro": false,
+      "confidence_pct": 51,
+      "raw_score": 4.91,
+      "breakdown": {
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
+        "news": 6.0,
+        "etf_flow": 4.69,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 5.0,
+        "harmonic": 3.54
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 9.5,
+        "short_structure": 1.67,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 25,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (XLF) 1d",
+        "elliott": "yfinance (XLF) 1d",
+        "harmonic": "yfinance (XLF) 1d",
+        "daily_trend": "yfinance (XLF) 1d"
+      },
+      "scalp_123m": {
+        "tf_1m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 389
+        },
+        "tf_2m": {
+          "bar_time": "2026-12-04 15:58:00-05:00",
+          "open": 56.455,
+          "high": 56.48,
+          "low": 56.45,
+          "close": 56.465,
+          "prev_close": 56.455,
+          "volume": 546853.0,
+          "bars_count": 195
+        },
+        "tf_3m": {
+          "bar_time": "2026-12-04 15:57:00-05:00",
+          "open": 56.415,
+          "high": 56.48,
+          "low": 56.415,
+          "close": 56.465,
+          "prev_close": 56.41,
+          "volume": 762628.0,
+          "bars_count": 130
+        }
+      }
+    },
+    "SPY": {
+      "micro_symbol": "MES",
+      "yf_symbol": "SPY",
+      "has_micro": false,
+      "confidence_pct": 50,
+      "raw_score": 4.99,
+      "breakdown": {
+        "cot": 4.59,
+        "floor_ceiling": 4.64,
+        "news": 6.5,
+        "etf_flow": 4.69,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.38
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 198,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (SPY) 1d",
+        "elliott": "yfinance (SPY) 1d",
+        "harmonic": "yfinance (SPY) 1d",
+        "daily_trend": "yfinance (SPY) 1d"
+      }
+    },
+    "QQQ": {
+      "micro_symbol": "MNQ",
+      "yf_symbol": "QQQ",
+      "has_micro": false,
+      "confidence_pct": 50,
+      "raw_score": 4.97,
+      "breakdown": {
+        "cot": 4.56,
+        "floor_ceiling": 4.61,
+        "news": 6.5,
+        "etf_flow": 4.66,
+        "delta": 5.0,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 3.34
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 158,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (QQQ) 1d",
+        "elliott": "yfinance (QQQ) 1d",
+        "harmonic": "yfinance (QQQ) 1d",
+        "daily_trend": "yfinance (QQQ) 1d"
+      }
+    },
+    "NVDA": {
+      "micro_symbol": "NO_MICRO",
+      "yf_symbol": "NVDA",
+      "has_micro": false,
+      "confidence_pct": 50,
+      "raw_score": 4.95,
+      "breakdown": {
+        "cot": 4.53,
+        "floor_ceiling": 4.58,
+        "news": 6.5,
+        "etf_flow": 4.63,
+        "delta": 5.0,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 5.38
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "news_buzz": 249,
+      "delta_raw": 0.0,
+      "delta_adj": 0.0,
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC COT",
+        "floor_ceiling": "Price Structure / Range",
+        "news": "finnhub",
+        "etf_flow": "ETF Flows / Volume",
+        "delta": "Quantower Weekly Delta (data/weekly_delta.json)",
+        "ichimoku": "yfinance (NVDA) 1d",
+        "elliott": "yfinance (NVDA) 1d",
+        "harmonic": "yfinance (NVDA) 1d",
+        "daily_trend": "yfinance (NVDA) 1d"
       }
     }
   },
@@ -2960,43 +2960,43 @@
         "daily_trend": 2.0
       }
     },
-    "GLD": {
-      "yf_symbol": "GLD",
+    "ETH": {
+      "yf_symbol": "ETH-USD",
       "tf_1m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 346.985,
-        "high": 347.2,
-        "low": 346.975,
-        "close": 347.0352,
-        "prev_close": 346.985,
-        "volume": 166034.0,
-        "bars_count": 389
+        "bar_time": "2026-12-06 08:22:00+00:00",
+        "open": 1395.51,
+        "high": 1395.9301,
+        "low": 1394.66,
+        "close": 1395.24,
+        "prev_close": 1396.22,
+        "volume": 0.0,
+        "bars_count": 503
       },
       "tf_2m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 346.985,
-        "high": 347.2,
-        "low": 346.975,
-        "close": 347.0352,
-        "prev_close": 346.985,
-        "volume": 166034.0,
-        "bars_count": 195
+        "bar_time": "2026-12-06 08:22:00+00:00",
+        "open": 1395.51,
+        "high": 1395.9301,
+        "low": 1394.66,
+        "close": 1395.24,
+        "prev_close": 1396.22,
+        "volume": 0.0,
+        "bars_count": 252
       },
       "tf_3m": {
-        "bar_time": "2026-12-04 15:57:00-05:00",
-        "open": 346.87,
-        "high": 347.2,
-        "low": 346.84,
-        "close": 347.0352,
-        "prev_close": 346.87,
-        "volume": 207564.0,
-        "bars_count": 130
+        "bar_time": "2026-12-06 08:21:00+00:00",
+        "open": 1396.35,
+        "high": 1397.1801,
+        "low": 1394.66,
+        "close": 1395.24,
+        "prev_close": 1396.01,
+        "volume": 0.0,
+        "bars_count": 168
       },
       "scalp_breakdown": {
         "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 2.29,
-        "daily_trend": 5.0
+        "volume_flow": 2.0,
+        "short_structure": 8.11,
+        "daily_trend": 8.0
       }
     },
     "UNG": {
@@ -3038,42 +3038,42 @@
         "daily_trend": 5.0
       }
     },
-    "ETH": {
-      "yf_symbol": "ETH-USD",
+    "XLF": {
+      "yf_symbol": "XLF",
       "tf_1m": {
-        "bar_time": "2026-12-06 08:01:00+00:00",
-        "open": 1400.3,
-        "high": 1401.88,
-        "low": 1399.51,
-        "close": 1401.88,
-        "prev_close": 1399.48,
-        "volume": 0.0,
-        "bars_count": 482
+        "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 56.455,
+        "high": 56.48,
+        "low": 56.45,
+        "close": 56.465,
+        "prev_close": 56.455,
+        "volume": 546853.0,
+        "bars_count": 389
       },
       "tf_2m": {
-        "bar_time": "2026-12-06 08:00:00+00:00",
-        "open": 1400.73,
-        "high": 1401.88,
-        "low": 1399.48,
-        "close": 1401.88,
-        "prev_close": 1400.26,
-        "volume": 0.0,
-        "bars_count": 241
+        "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 56.455,
+        "high": 56.48,
+        "low": 56.45,
+        "close": 56.465,
+        "prev_close": 56.455,
+        "volume": 546853.0,
+        "bars_count": 195
       },
       "tf_3m": {
-        "bar_time": "2026-12-06 08:00:00+00:00",
-        "open": 1400.73,
-        "high": 1401.88,
-        "low": 1399.48,
-        "close": 1401.88,
-        "prev_close": 1400.26,
-        "volume": 0.0,
-        "bars_count": 161
+        "bar_time": "2026-12-04 15:57:00-05:00",
+        "open": 56.415,
+        "high": 56.48,
+        "low": 56.415,
+        "close": 56.465,
+        "prev_close": 56.41,
+        "volume": 762628.0,
+        "bars_count": 130
       },
       "scalp_breakdown": {
         "delta_cvd": null,
-        "volume_flow": 2.0,
-        "short_structure": 0.0,
+        "volume_flow": 9.5,
+        "short_structure": 1.67,
         "daily_trend": 8.0
       }
     }
