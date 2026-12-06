@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-06T20:17:06Z",
-  "updated_at_kst": "2026-12-06 21:17:06",
-  "btcPrice": 46678.5,
-  "btcChange": "+7.96%",
+  "updated_at": "2026-12-06T20:27:07Z",
+  "updated_at_kst": "2026-12-06 21:27:07",
+  "btcPrice": 46695.0,
+  "btcChange": "+7.58%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -120,12 +120,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.74x 미달",
+        "val": "0.46x 미달",
         "ok": false
       },
       {
