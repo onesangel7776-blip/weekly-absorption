@@ -1,0 +1,167 @@
+name: Daily DXY & Nasdaq Header Refresh
+
+on:
+  schedule:
+    # 매일 07:00 KST (= 전일 22:00 UTC, 미국장 마감 이후 기준)
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-dxy-nasdaq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests yfinance
+
+      - name: Refresh DXY and Nasdaq in absorption.json
+        env:
+          FRED_API_KEY: "${{ secrets.FRED_API_KEY }}"
+        run: |
+          python - << 'EOF'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          import requests
+
+          KST = timezone(timedelta(hours=9))
+          now_kst = datetime.now(KST)
+
+          def load_json(p, default):
+              path = Path(p)
+              if not path.exists():
+                  return default
+              try:
+                  return json.loads(path.read_text(encoding="utf-8"))
+              except Exception:
+                  return default
+
+          def fetch_dxy():
+              try:
+                  import yfinance as yf
+                  hist = yf.Ticker("DX-Y.NYB").history(period="10d")
+                  if hist is not None and len(hist) >= 2:
+                      closes = [float(x) for x in hist["Close"].dropna().tolist()]
+                      if len(closes) >= 2:
+                          last_px = round(closes[-1], 2)
+                          prev_px = closes[-2]
+                          chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
+                          return last_px, chg_pct, "yfinance (DX-Y.NYB)"
+              except Exception:
+                  pass
+
+              fred_key = os.getenv("FRED_API_KEY", "").strip()
+              if fred_key:
+                  try:
+                      url = (
+                          f"https://api.stlouisfed.org/fred/series/observations"
+                          f"?series_id=DTWEXBGS&api_key={fred_key}&file_type=json&sort_order=desc&limit=2"
+                      )
+                      r = requests.get(url, timeout=10).json()
+                      obs = [x for x in r.get("observations", []) if x.get("value") not in (None, ".", "")]
+                      if len(obs) >= 2:
+                          last_px = round(float(obs[0]["value"]), 2)
+                          prev_px = float(obs[1]["value"])
+                          chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
+                          return last_px, chg_pct, "FRED (DTWEXBGS)"
+                  except Exception:
+                      pass
+
+              return None, None, None
+
+          def fetch_nasdaq():
+              try:
+                  import yfinance as yf
+                  for sym, label in [("^IXIC", "yfinance (^IXIC)"), ("NQ=F", "yfinance (NQ=F)")]:
+                      hist = yf.Ticker(sym).history(period="10d")
+                      if hist is not None and len(hist) >= 2:
+                          closes = [float(x) for x in hist["Close"].dropna().tolist()]
+                          if len(closes) >= 2:
+                              last_px = round(closes[-1], 2)
+                              prev_px = closes[-2]
+                              chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
+                              return {"price": last_px, "change_pct": chg_pct, "source": label}
+              except Exception:
+                  pass
+              return {"price": None, "change_pct": None, "source": None}
+
+          def classify_regime(dxy_price, dxy_chg_pct, fallback_ko, fallback_code):
+              if dxy_price is None or dxy_chg_pct is None:
+                  return fallback_ko, fallback_code
+              if dxy_chg_pct <= -0.50 or dxy_price <= 101.50:
+                  return "상승장", "LONG_MARKET"
+              elif dxy_chg_pct >= 0.50 or dxy_price >= 106.00:
+                  return "하락장", "SHORT_MARKET"
+              else:
+                  return "중립장", "NEUTRAL_MARKET"
+
+          abs_data = load_json("absorption.json", {})
+          if not isinstance(abs_data, dict) or not abs_data:
+              raise SystemExit("absorption.json not found or empty")
+
+          old_dxy = abs_data.get("dxy") or {}
+          dxy_price, dxy_chg_pct, dxy_source = fetch_dxy()
+          if dxy_price is not None:
+              abs_data["dxy"] = {
+                  "price": dxy_price,
+                  "change_pct": dxy_chg_pct,
+                  "source": dxy_source,
+              }
+          else:
+              dxy_price = old_dxy.get("price")
+              dxy_chg_pct = old_dxy.get("change_pct")
+
+          nasdaq_obj = fetch_nasdaq()
+          if nasdaq_obj.get("price") is not None:
+              abs_data["nasdaq"] = nasdaq_obj
+          elif "nasdaq" not in abs_data:
+              abs_data["nasdaq"] = {"price": None, "change_pct": None, "source": None}
+
+          regime_ko, regime_code = classify_regime(
+              dxy_price,
+              dxy_chg_pct,
+              abs_data.get("market_regime", "중립장"),
+              abs_data.get("market_regime_code", "NEUTRAL_MARKET"),
+          )
+          abs_data["market_regime"] = regime_ko
+          abs_data["market_regime_code"] = regime_code
+          abs_data["updated_at_kst"] = now_kst.isoformat()
+
+          Path("absorption.json").write_text(
+              json.dumps(abs_data, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+          Path("docs").mkdir(exist_ok=True)
+          Path("docs/absorption.json").write_text(
+              json.dumps(abs_data, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+          print("Refreshed DXY and Nasdaq successfully.")
+          EOF
+
+      - name: Commit refreshed DXY & Nasdaq
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add absorption.json docs/absorption.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(daily): refresh DXY and Nasdaq header metrics"
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "Rebase conflict encountered; aborting push."
+              exit 1
+            fi
+            git push
+          else
+            echo "No changes in DXY or Nasdaq"
+          fi
