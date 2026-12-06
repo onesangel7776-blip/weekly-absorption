@@ -72,8 +72,7 @@ function getMaxTickers(capital){
   capital=parseNum(capital,10000000);
   if(capital>=60000000) return 6;
   if(capital>=30000000) return 5;
-  if(capital>=20000000) return 4;
-  return 3;
+  return 4;
 }
 
 const fallbackData={
@@ -194,7 +193,7 @@ function render(data){
     document.getElementById('opTitle').innerText=isKo?'운영 모드':'Operation Mode';
     document.getElementById('curTitle').innerText=isKo?'현재 주 - 6주 누적':'Current - 6W';
     document.getElementById('ledgerTitle').innerText=isKo?('원장 - 전체 누적 '+totalWeeks+'주 '+totalEntries+'개'):'Ledger - '+totalWeeks+'W '+totalEntries+' entries';
-    document.getElementById('posTitle').innerText=isKo?('이번 주 포지션 - 완전 자동 '+data.date+' - 대시보드 SELECTED 3개 연동'):'Positions - Auto '+data.date;
+    document.getElementById('posTitle').innerText=isKo?('이번 주 포지션 - 완전 자동 '+data.date+' - 대시보드 SELECTED 4개 연동'):'Positions - Auto '+data.date;
 
     document.getElementById('capitalInfo').innerHTML='<div style="font-size:11px">자본 <b>'+balKrw.toLocaleString()+'원 / $'+balUsd.toFixed(2)+'</b></div><div style="font-size:11px">총 손익 KRW <b class="'+(pnlKrw>=0?'green':'red')+'">'+(pnlKrw>=0?'+':'')+pnlKrw.toLocaleString()+'원</b>, USD <b class="'+(pnlUsd>=0?'green':'red')+'">'+(pnlUsd>=0?'+':'')+'$'+pnlUsd.toFixed(2)+'</b></div><div style="font-size:11px">승률 <b class="green">'+winRate+'% ('+winCount+'/'+totalClosed+')</b> / 총 '+totalEntries+'개</div><div style="margin-top:6px;font-size:11px;line-height:1.9"><span style="color:#8ab4ff">SL : -0.8% (가격 : -10만원 / -$74), TP : +1.6% (가격 : +20만원 / +$148)<br>1% 리스크 / 자본금 '+capKrw.toLocaleString()+'원 = '+maxTickers+'개</span><br><span style="color:#ffffff">* journal_data.json 자동 커밋 (모든 주차 누적 - 6주)<br>-> journal.html은 읽기만 하면 실시간 P&L 표시!</span></div>';
 
@@ -203,7 +202,8 @@ function render(data){
     document.getElementById('currentWeekInfo').innerHTML='DATE '+data.date+'<br>DXY '+data.dxy+' ('+data.dxyDate+')<br>US10Y '+data.us10y+'% VIX '+data.vix+'<br>BIAS '+data.bias+'<br>GitHub Action: 매일 21UTC<br>전체 '+totalWeeks+'주 누적<br>전체 '+totalEntries+'개<br>journal: 있음<br>현재 자본금 '+capKrw.toLocaleString()+'원 = '+maxTickers+'개 진입';
 
     let openPositions=data.ledger.filter(function(x){return x.status==='OPEN';});
-    let displayPositions=openPositions.length>0?openPositions.slice(-3):data.ledger.slice(-3).reverse();
+    let displayPositions=openPositions.length>0?openPositions.slice(-4):data.ledger.slice(-4).reverse();
+```[cite: 3]
     let grid=document.getElementById('positions');
     grid.innerHTML='';
     displayPositions.forEach(function(p){
