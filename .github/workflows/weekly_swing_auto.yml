@@ -1,0 +1,53 @@
+name: Weekly Swing Auto-Trade (4 Tickers)
+
+on:
+  schedule:
+    # 월요일 미국장 시작 직후 진입 (월 23:35 KST = 월 14:35 UTC)
+    - cron: "35 14 * * 1"
+    # 화~토 아침 미국장 일봉 기준 SL/TP 및 금요일 주간종료 점검 (07:30 KST = 전일 22:30 UTC)
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  swing-auto-trade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests yfinance gspread google-auth
+
+      - name: Run Weekly Swing Auto-Trade & Sync Google Sheet
+        env:
+          TG_BOT_TOKEN: "${{ secrets.TG_BOT_TOKEN }}"
+          TG_CHAT_ID: "${{ secrets.TG_CHAT_ID }}"
+          TG_TOPIC_ID: "${{ secrets.TG_TOPIC_ID }}"
+          TG_THREAD_ID: "14"
+          GOOGLE_SERVICE_ACCOUNT_JSON: "${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}"
+        run: python scripts/weekly_swing_auto.py
+
+      - name: Commit updated journal_data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add journal_data.json docs/journal_data.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(swing): update weekly swing ledger and journal_data.json"
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "Rebase conflict encountered; aborting push."
+              exit 1
+            fi
+            git push
+          else
+            echo "No changes in journal_data.json"
+          fi
