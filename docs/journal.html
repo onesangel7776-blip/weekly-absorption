@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -32,6 +31,7 @@ th,td{border:1px solid var(--border);padding:7px 8px;text-align:left}
 th{background:var(--card2);font-weight:800;color:var(--muted);font-size:10px}
 .btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:11px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.notice{background:#1b1626;border:1px solid #4b3b78;color:#d6c9ff;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:11px;display:none}
 </style>
 </head>
 <body>
@@ -39,6 +39,8 @@ th{background:var(--card2);font-weight:800;color:var(--muted);font-size:10px}
 <h2 id="mainTitle">V4-AUTO 스윙매매</h2>
 <div style="display:flex;gap:6px"><button class="btn" onclick="toggleLang()" id="langBtn">한/영 KO</button><button class="btn" onclick="location.reload()" id="refreshBtn">새로고침</button></div>
 </div>
+
+<div class="notice" id="statusNotice"></div>
 
 <div class="header">
 <div><div style="font-weight:900;font-size:12px;margin-bottom:6px" id="capTitle">자본 / 손익 / 승률</div><div style="font-size:11px;line-height:1.9" id="capitalInfo">로딩중...</div></div>
@@ -54,20 +56,38 @@ th{background:var(--card2);font-weight:800;color:var(--muted);font-size:10px}
 
 <script>
 let lang='ko';
-function toggleLang(){ lang=lang==='ko'?'en':'ko'; document.getElementById('langBtn').innerText=lang==='ko'?'한/영 KO':'KO/EN'; if(currentData) render(currentData); }
 let currentData=null;
+
+function toggleLang(){
+  lang=lang==='ko'?'en':'ko';
+  document.getElementById('langBtn').innerText=lang==='ko'?'한/영 KO':'KO/EN';
+  if(currentData) render(currentData);
+}
+
+function showNotice(msg){
+  const el=document.getElementById('statusNotice');
+  if(!el) return;
+  if(!msg){
+    el.style.display='none';
+    el.textContent='';
+    return;
+  }
+  el.style.display='block';
+  el.textContent=msg;
+}
 
 function parseNum(v,def){
   if(def===undefined) def=0;
   if(v===undefined||v===null||v==='') return def;
-  if(typeof v==='number' && !isNaN(v)) return v;
+  if(typeof v==='number' && !isNaN(v) && isFinite(v)) return v;
   if(typeof v==='string'){
     let s=v.replace(/[,\s원$+]/g,'').replace(/KRW|USD/gi,'');
     let n=Number(s);
-    return isNaN(n)?def:n;
+    return (!isNaN(n) && isFinite(n))?n:def;
   }
   return def;
 }
+
 function getMaxTickers(capital){
   capital=parseNum(capital,10000000);
   if(capital>=60000000) return 6;
@@ -77,7 +97,7 @@ function getMaxTickers(capital){
 
 const fallbackData={
   "date":"2026-11-19","dxy":101.81,"dxyDate":"2026-11-19","us10y":4.96,"vix":19.03,"bias":"NEUTRAL",
-  "capital_krw":10000000,"capital_usd":7407.41,"balance_krw":10701403,"balance_usd":7921.19,"total_pnl_krw":701403,"total_pnl_usd":513.78,"win_rate":66.7,"win_count":10,"total_closed":15,"total_weeks":6,"total_entries":18,"max_tickers":3,
+  "capital_krw":10000000,"capital_usd":7407.41,"balance_krw":10701403,"balance_usd":7921.19,"total_pnl_krw":701403,"total_pnl_usd":513.78,"win_rate":66.7,"win_count":10,"total_closed":15,"total_weeks":6,"total_entries":18,"max_tickers":4,
   "ledger":[
     {"week":"2026-10-11","ticker":"UNG","name":"MNG (Micro NatGas)","side":"SHORT","score":3.1,"entry":10.5,"sl":10.58,"tp":10.33,"qty":1,"status":"CLOSED","pnl_krw":75000,"pnl_usd":55,"current":10.33},
     {"week":"2026-10-11","ticker":"TLT","name":"10Y Micro Treasury","side":"LONG","score":6.7,"entry":79.65,"sl":79.01,"tp":80.92,"qty":1,"status":"CLOSED","pnl_krw":120000,"pnl_usd":88,"current":80.92},
@@ -101,61 +121,90 @@ const fallbackData={
 };
 
 async function fetchData(){
-  const paths=["./journal_data.json","journal_data.json"];
+  const bust='?t='+Date.now();
+  const paths=["./journal_data.json"+bust,"journal_data.json"+bust];
   for(const p of paths){
     try{
       const res=await fetch(p,{cache:'no-store'});
       if(res.ok){
         const j=await res.json();
+        showNotice("");
         return normalizeData(j);
       }
-    }catch(e){}
+    }catch(e){
+      console.warn("fetchData failed for",p,e);
+    }
   }
+  showNotice("journal_data.json을 불러오지 못해 기본(fallback) 데이터로 표시 중입니다.");
   return normalizeData(fallbackData);
 }
 
 function normalizeData(j){
-  if(!j) return normalizeData(fallbackData);
-  let raw=j.ledger||j.entries||j.data||[];
+  if(!j || typeof j!=='object') return normalizeData(fallbackData);
+  let raw=Array.isArray(j.ledger)?j.ledger:(Array.isArray(j.entries)?j.entries:(Array.isArray(j.data)?j.data:[]));
   if(Array.isArray(j)) raw=j;
   if(!Array.isArray(raw)||raw.length===0) raw=fallbackData.ledger;
+
   let ledger=raw.map(function(x){
+    if(!x || typeof x!=='object') return null;
+    const tkr=(x.ticker||x.TICKER||x.symbol||"").toString().trim();
+    if(!tkr || tkr==="UNK") return null;
+    const sideRaw=(x.side||"LONG").toString().toUpperCase();
+    const side=(sideRaw==="SHORT"||sideRaw==="SELL")?"SHORT":"LONG";
+    const statusRaw=(x.status||"CLOSED").toString().toUpperCase();
+    const status=statusRaw.includes("OPEN")?"OPEN":"CLOSED";
     return {
-      week:x.week||x.WEEK||x.date||"2026-11-19",
-      ticker:x.ticker||x.TICKER||x.symbol||"UNK",
-      name:x.name||x.ticker||"",
-      side:(x.side||"LONG").toString().toUpperCase(),
+      week:(x.week||x.WEEK||x.date||"2026-11-19").toString(),
+      ticker:tkr.toUpperCase(),
+      name:(x.name||tkr).toString(),
+      side:side,
       score:parseNum(x.score,5),
       entry:parseNum(x.entry,0),
       sl:parseNum(x.sl,0),
       tp:parseNum(x.tp,0),
       qty:parseNum(x.qty,1),
-      status:(x.status||"CLOSED").toString().toUpperCase(),
-      pnl_krw:parseNum(x.pnl_krw??x.pnl??0,0),
-      pnl_usd:parseNum(x.pnl_usd??0,0),
-      current:parseNum(x.current??x.entry??0,0),
+      status:status,
+      pnl_krw:parseNum(x.pnl_krw!==undefined?x.pnl_krw:x.pnl,0),
+      pnl_usd:parseNum(x.pnl_usd,0),
+      current:parseNum(x.current!==undefined?x.current:x.entry,0),
       is_new:!!x.is_new
     };
-  }).filter(function(x){return x.ticker!=="UNK";});
+  }).filter(function(x){return x!==null;});
+
   if(ledger.length===0) ledger=fallbackData.ledger;
 
-  let total_pnl_krw=j.total_pnl_krw!==undefined?parseNum(j.total_pnl_krw):ledger.filter(function(x){return x.status==='CLOSED';}).reduce(function(s,x){return s+parseNum(x.pnl_krw,0);},0);
-  let total_pnl_usd=j.total_pnl_usd!==undefined?parseNum(j.total_pnl_usd):ledger.filter(function(x){return x.status==='CLOSED';}).reduce(function(s,x){return s+parseNum(x.pnl_usd,0);},0);
-  let win_count=j.win_count!==undefined?parseNum(j.win_count):ledger.filter(function(x){return x.status==='CLOSED'&&parseNum(x.pnl_krw,0)>0;}).length;
-  let total_closed=j.total_closed!==undefined?parseNum(j.total_closed):ledger.filter(function(x){return x.status==='CLOSED';}).length;
-  let win_rate=j.win_rate!==undefined?parseNum(j.win_rate):(total_closed>0?Number((win_count/total_closed*100).toFixed(1)):0);
+  let total_pnl_krw=(j.total_pnl_krw!==undefined && j.total_pnl_krw!==null)
+    ?parseNum(j.total_pnl_krw,0)
+    :ledger.filter(function(x){return x.status==='CLOSED';}).reduce(function(s,x){return s+parseNum(x.pnl_krw,0);},0);
+
+  let total_pnl_usd=(j.total_pnl_usd!==undefined && j.total_pnl_usd!==null)
+    ?parseNum(j.total_pnl_usd,0)
+    :ledger.filter(function(x){return x.status==='CLOSED';}).reduce(function(s,x){return s+parseNum(x.pnl_usd,0);},0);
+
+  let win_count=(j.win_count!==undefined && j.win_count!==null)
+    ?parseNum(j.win_count,0)
+    :ledger.filter(function(x){return x.status==='CLOSED'&&parseNum(x.pnl_krw,0)>0;}).length;
+
+  let total_closed=(j.total_closed!==undefined && j.total_closed!==null)
+    ?parseNum(j.total_closed,0)
+    :ledger.filter(function(x){return x.status==='CLOSED';}).length;
+
+  let win_rate=(j.win_rate!==undefined && j.win_rate!==null)
+    ?parseNum(j.win_rate,0)
+    :(total_closed>0?Number((win_count/total_closed*100).toFixed(1)):0);
+
   let capital_krw=parseNum(j.capital_krw,10000000);
   let capital_usd=parseNum(j.capital_usd,7407.41);
-  let balance_krw=j.balance_krw!==undefined?parseNum(j.balance_krw):(capital_krw+total_pnl_krw);
-  let balance_usd=j.balance_usd!==undefined?parseNum(j.balance_usd):(capital_usd+total_pnl_usd);
+  let balance_krw=(j.balance_krw!==undefined && j.balance_krw!==null)?parseNum(j.balance_krw,capital_krw+total_pnl_krw):(capital_krw+total_pnl_krw);
+  let balance_usd=(j.balance_usd!==undefined && j.balance_usd!==null)?parseNum(j.balance_usd,capital_usd+total_pnl_usd):(capital_usd+total_pnl_usd);
 
   return {
-    date:j.date||fallbackData.date,
-    dxy:j.dxy!==undefined?parseNum(j.dxy):fallbackData.dxy,
-    dxyDate:j.dxyDate||j.date||fallbackData.dxyDate,
-    us10y:j.us10y!==undefined?parseNum(j.us10y):fallbackData.us10y,
-    vix:j.vix!==undefined?parseNum(j.vix):fallbackData.vix,
-    bias:j.bias||fallbackData.bias,
+    date:(j.date||fallbackData.date).toString(),
+    dxy:parseNum(j.dxy,fallbackData.dxy),
+    dxyDate:(j.dxyDate||j.date||fallbackData.dxyDate).toString(),
+    us10y:parseNum(j.us10y,fallbackData.us10y),
+    vix:parseNum(j.vix,fallbackData.vix),
+    bias:(j.bias||fallbackData.bias).toString(),
     capital_krw:capital_krw,
     capital_usd:capital_usd,
     balance_krw:balance_krw,
@@ -165,7 +214,7 @@ function normalizeData(j){
     win_rate:win_rate,
     win_count:win_count,
     total_closed:total_closed,
-    total_weeks:parseNum(j.total_weeks,Math.ceil(ledger.length/3)),
+    total_weeks:parseNum(j.total_weeks,Math.max(1,Math.ceil(ledger.length/4))),
     total_entries:parseNum(j.total_entries,ledger.length),
     max_tickers:getMaxTickers(capital_krw),
     ledger:ledger
@@ -173,9 +222,10 @@ function normalizeData(j){
 }
 
 function render(data){
+  currentData=data;
   try{
-    currentData=data;
     let isKo=lang==='ko';
+    let ledger=Array.isArray(data.ledger)?data.ledger:[];
     let capKrw=parseNum(data.capital_krw,10000000);
     let balKrw=parseNum(data.balance_krw,capKrw);
     let balUsd=parseNum(data.balance_usd,7407.41);
@@ -184,7 +234,7 @@ function render(data){
     let winRate=parseNum(data.win_rate,0);
     let winCount=parseNum(data.win_count,0);
     let totalClosed=parseNum(data.total_closed,0);
-    let totalEntries=parseNum(data.total_entries,data.ledger.length);
+    let totalEntries=parseNum(data.total_entries,ledger.length);
     let totalWeeks=parseNum(data.total_weeks,6);
     let maxTickers=getMaxTickers(capKrw);
 
@@ -201,9 +251,9 @@ function render(data){
 
     document.getElementById('currentWeekInfo').innerHTML='DATE '+data.date+'<br>DXY '+data.dxy+' ('+data.dxyDate+')<br>US10Y '+data.us10y+'% VIX '+data.vix+'<br>BIAS '+data.bias+'<br>GitHub Action: 매일 21UTC<br>전체 '+totalWeeks+'주 누적<br>전체 '+totalEntries+'개<br>journal: 있음<br>현재 자본금 '+capKrw.toLocaleString()+'원 = '+maxTickers+'개 진입';
 
-    let openPositions=data.ledger.filter(function(x){return x.status==='OPEN';});
-    let displayPositions=openPositions.length>0?openPositions.slice(-4):data.ledger.slice(-4).reverse();
-```[cite: 3]
+    let openPositions=ledger.filter(function(x){return x.status==='OPEN';});
+    let displayPositions=openPositions.length>0?openPositions.slice(-4):ledger.slice(-4).reverse();
+
     let grid=document.getElementById('positions');
     grid.innerHTML='';
     displayPositions.forEach(function(p){
@@ -219,17 +269,25 @@ function render(data){
     document.getElementById('ledgerHead').innerHTML='<th>WEEK</th><th>TICKER</th><th>SIDE</th><th>진입</th><th>SL</th><th>TP</th><th>수량</th><th>현재가</th><th>상태</th><th>KRW</th><th>USD</th>';
     let tbody=document.querySelector('#ledgerTable tbody');
     tbody.innerHTML='';
-    data.ledger.forEach(function(r){
+    ledger.forEach(function(r){
       let tr=document.createElement('tr');
       tr.innerHTML='<td>'+r.week+'</td><td><b>'+r.ticker+'</b> ('+r.name+')</td><td><span class="badge '+(r.side==='LONG'?'LONG':'SHORT')+'">'+r.side+'</span></td><td>'+r.entry+'</td><td style="color:var(--red)">'+r.sl+'</td><td style="color:var(--green)">'+r.tp+'</td><td>'+r.qty+'</td><td>'+r.current+'</td><td>'+r.status+'</td><td class="'+(r.pnl_krw>0?'green':r.pnl_krw<0?'red':'')+'">'+r.pnl_krw.toLocaleString()+'</td><td class="'+(r.pnl_usd>0?'green':r.pnl_usd<0?'red':'')+'">$'+r.pnl_usd.toFixed(2)+'</td>';
       tbody.appendChild(tr);
     });
     document.getElementById('footer').innerHTML='V4-AUTO - DATE '+data.date+' - DXY '+data.dxy+' - 자동 연동 - 원장 '+totalEntries+'개 - 1%='+maxTickers+'개';
   }catch(err){
-    console.error(err);
+    console.error("render error:",err);
+    showNotice("화면 렌더링 중 오류가 발생했습니다: "+(err && err.message ? err.message : err));
+    document.getElementById('capitalInfo').innerText="표시 오류";
+    document.getElementById('opInfo').innerText="표시 오류";
+    document.getElementById('currentWeekInfo').innerText="표시 오류";
   }
 }
-(async function(){ let data=await fetchData(); render(data); })();
+
+(async function(){
+  let data=await fetchData();
+  render(data);
+})();
 </script>
 </body>
 </html>
