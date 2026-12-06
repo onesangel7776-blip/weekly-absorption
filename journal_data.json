@@ -1,22 +1,22 @@
 {
-  "date": "2026-11-19",
-  "dxy": 101.81,
-  "dxyDate": "2026-11-19",
+  "date": "2026-12-06",
+  "dxy": 104.9,
+  "dxyDate": "2026-12-06",
   "us10y": 4.96,
   "vix": 19.03,
-  "bias": "NEUTRAL",
+  "bias": "NEUTRAL_MARKET",
   "capital_krw": 10000000,
   "capital_usd": 7407.41,
-  "balance_krw": 11086403,
-  "balance_usd": 8208.19,
-  "total_pnl_krw": 1086403,
-  "total_pnl_usd": 800.78,
+  "balance_krw": 11381239,
+  "balance_usd": 8430.55,
+  "total_pnl_krw": 1381239,
+  "total_pnl_usd": 1023.14,
   "win_rate": 66.7,
-  "win_count": 10,
-  "total_closed": 15,
+  "win_count": 12,
+  "total_closed": 18,
   "total_weeks": 6,
   "total_entries": 18,
-  "max_tickers": 3,
+  "max_tickers": 4,
   "ledger": [
     {
       "week": "2026-10-11",
@@ -253,10 +253,12 @@
       "sl": 61.41,
       "tp": 59.95,
       "qty": 1,
-      "status": "OPEN",
-      "pnl_krw": 0,
-      "pnl_usd": 0,
-      "current": 60.92
+      "status": "CLOSED",
+      "pnl_krw": 198828,
+      "pnl_usd": 147.28,
+      "current": 59.95,
+      "exit_reason": "익절(TP)",
+      "closed_at": "2026-12-06 19:08"
     },
     {
       "week": "2026-11-19",
@@ -268,10 +270,12 @@
       "sl": 78.74,
       "tp": 80.65,
       "qty": 1,
-      "status": "OPEN",
-      "pnl_krw": 0,
-      "pnl_usd": 0,
-      "current": 79.38
+      "status": "CLOSED",
+      "pnl_krw": 199786,
+      "pnl_usd": 147.99,
+      "current": 80.65,
+      "exit_reason": "익절(TP)",
+      "closed_at": "2026-12-06 19:08"
     },
     {
       "week": "2026-11-19",
@@ -283,11 +287,12 @@
       "sl": 10.23,
       "tp": 9.99,
       "qty": 1,
-      "status": "OPEN",
-      "pnl_krw": 0,
-      "pnl_usd": 0,
-      "current": 10.15
+      "status": "CLOSED",
+      "pnl_krw": -98428,
+      "pnl_usd": -72.91,
+      "current": 10.23,
+      "exit_reason": "손절(SL)",
+      "closed_at": "2026-12-06 19:08"
     }
-  ],
-  "note": "V4 ORIGINAL RESTORED - 6주 누적 18개 - 대시보드 LONG6 SHORT6 연동 - 자본금 10M=3개 - SL 0.8% TP 1.6% 1% 리스크 - 2026-11-19 DXY 101.81 NEUTRAL"
+  ]
 }
