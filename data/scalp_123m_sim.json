@@ -1,9 +1,9 @@
 {
   "date": "2026-12-06",
-  "updated_at_kst": "2026-12-06T16:52:15.447387+09:00",
+  "updated_at_kst": "2026-12-06T17:02:49.377458+09:00",
   "selected_tickers": [
     "TLT",
-    "XLF",
+    "GLD",
     "UNG",
     "ETH"
   ],
@@ -12,6 +12,9 @@
       "yf_symbol": "TLT",
       "tf_1m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 80.475,
+        "high": 80.5,
+        "low": 80.47,
         "close": 80.495,
         "prev_close": 80.48,
         "volume": 194290.0,
@@ -19,6 +22,9 @@
       },
       "tf_2m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 80.475,
+        "high": 80.5,
+        "low": 80.47,
         "close": 80.495,
         "prev_close": 80.48,
         "volume": 194290.0,
@@ -26,40 +32,67 @@
       },
       "tf_3m": {
         "bar_time": "2026-12-04 15:57:00-05:00",
+        "open": 80.485,
+        "high": 80.5,
+        "low": 80.47,
         "close": 80.495,
         "prev_close": 80.485,
         "volume": 377210.0,
         "bars_count": 130
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 4.8,
+        "short_structure": 3.32,
+        "daily_trend": 2.0
       }
     },
-    "XLF": {
-      "yf_symbol": "XLF",
+    "GLD": {
+      "yf_symbol": "GLD",
       "tf_1m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
-        "close": 56.465,
-        "prev_close": 56.455,
-        "volume": 546853.0,
+        "open": 346.985,
+        "high": 347.2,
+        "low": 346.975,
+        "close": 347.0352,
+        "prev_close": 346.985,
+        "volume": 166034.0,
         "bars_count": 389
       },
       "tf_2m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
-        "close": 56.465,
-        "prev_close": 56.455,
-        "volume": 546853.0,
+        "open": 346.985,
+        "high": 347.2,
+        "low": 346.975,
+        "close": 347.0352,
+        "prev_close": 346.985,
+        "volume": 166034.0,
         "bars_count": 195
       },
       "tf_3m": {
         "bar_time": "2026-12-04 15:57:00-05:00",
-        "close": 56.465,
-        "prev_close": 56.41,
-        "volume": 762628.0,
+        "open": 346.87,
+        "high": 347.2,
+        "low": 346.84,
+        "close": 347.0352,
+        "prev_close": 346.87,
+        "volume": 207564.0,
         "bars_count": 130
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 9.5,
+        "short_structure": 2.29,
+        "daily_trend": 5.0
       }
     },
     "UNG": {
       "yf_symbol": "UNG",
       "tf_1m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 9.995,
+        "high": 10.01,
+        "low": 9.995,
         "close": 10.01,
         "prev_close": 9.995,
         "volume": 149546.0,
@@ -67,6 +100,9 @@
       },
       "tf_2m": {
         "bar_time": "2026-12-04 15:58:00-05:00",
+        "open": 9.995,
+        "high": 10.01,
+        "low": 9.995,
         "close": 10.01,
         "prev_close": 9.995,
         "volume": 149546.0,
@@ -74,34 +110,58 @@
       },
       "tf_3m": {
         "bar_time": "2026-12-04 15:57:00-05:00",
+        "open": 9.99,
+        "high": 10.01,
+        "low": 9.99,
         "close": 10.01,
         "prev_close": 9.995,
         "volume": 158447.0,
         "bars_count": 130
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 9.5,
+        "short_structure": 10.0,
+        "daily_trend": 5.0
       }
     },
     "ETH": {
-      "yf_symbol": "ETH",
+      "yf_symbol": "ETH-USD",
       "tf_1m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "close": 14.64,
-        "prev_close": 14.635,
-        "volume": 26781.0,
-        "bars_count": 388
+        "bar_time": "2026-12-06 08:01:00+00:00",
+        "open": 1400.3,
+        "high": 1401.88,
+        "low": 1399.51,
+        "close": 1401.88,
+        "prev_close": 1399.48,
+        "volume": 0.0,
+        "bars_count": 482
       },
       "tf_2m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "close": 14.64,
-        "prev_close": 14.635,
-        "volume": 26781.0,
-        "bars_count": 195
+        "bar_time": "2026-12-06 08:00:00+00:00",
+        "open": 1400.73,
+        "high": 1401.88,
+        "low": 1399.48,
+        "close": 1401.88,
+        "prev_close": 1400.26,
+        "volume": 0.0,
+        "bars_count": 241
       },
       "tf_3m": {
-        "bar_time": "2026-12-04 15:57:00-05:00",
-        "close": 14.64,
-        "prev_close": 14.6,
-        "volume": 68482.0,
-        "bars_count": 130
+        "bar_time": "2026-12-06 08:00:00+00:00",
+        "open": 1400.73,
+        "high": 1401.88,
+        "low": 1399.48,
+        "close": 1401.88,
+        "prev_close": 1400.26,
+        "volume": 0.0,
+        "bars_count": 161
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": 2.0,
+        "short_structure": 0.0,
+        "daily_trend": 8.0
       }
     }
   }
