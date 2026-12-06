@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-06T22:00:04Z",
-  "updated_at_kst": "2026-12-06 23:00:04",
-  "btcPrice": 46515.2,
-  "btcChange": "+6.55%",
+  "updated_at": "2026-12-06T22:01:59Z",
+  "updated_at_kst": "2026-12-06 23:01:59",
+  "btcPrice": 46130.8,
+  "btcChange": "+5.60%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1310.12,
-      "avail": 1180.22,
-      "compounding": 131.01,
-      "realizedPnl": -20.68,
-      "realizedPct": "-1.55%",
-      "winText": "오늘 7승 23패 · 승률 23%",
-      "chartCum": "-2.62% (-$35.27)",
+      "total": 1314.94,
+      "avail": 1250.0,
+      "compounding": 131.49,
+      "realizedPnl": -15.53,
+      "realizedPct": "-1.17%",
+      "winText": "오늘 8승 23패 · 승률 26%",
+      "chartCum": "-2.26% (-$30.45)",
       "chartSeries": [
         {
           "date": "12-05",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-06",
-          "bal": 1310.12,
-          "pct": -2.62
+          "bal": 1314.94,
+          "pct": -2.26
         }
       ]
     },
@@ -56,14 +56,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.028 BTC",
-    "unrealized": "-$0.03",
-    "unrealizedPositive": false,
-    "entryBeText": "진입 46,514.1 · SL 46,793.2",
+    "qty": "0.014 BTC",
+    "unrealized": "+$5.37",
+    "unrealizedPositive": true,
+    "entryBeText": "진입 46,514.1 · BE 46,490.8",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -105,8 +105,8 @@
     "kijun": "$58,104.1"
   },
   "m1Filters": {
-    "statusText": "시그널 대기중",
-    "statusColor": "slate",
+    "statusText": "SHORT 조건 충족",
+    "statusColor": "rose",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -115,8 +115,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "수렴/혼조",
-        "ok": false
+        "val": "역배열 유지",
+        "ok": true
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.47x 미달",
-        "ok": false
+        "val": "5.76x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
@@ -136,6 +136,21 @@
     ]
   },
   "logs": [
+    {
+      "time": "23:01:58",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 46490.8 (qty 0.014)"
+    },
+    {
+      "time": "23:01:52",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
+    },
+    {
+      "time": "23:01:50",
+      "type": "info",
+      "msg": "[TP1_FALLBACK] Closed 0.014 @ 46130.8"
+    },
     {
       "time": "22:07:11",
       "type": "entry",
@@ -195,21 +210,6 @@
       "time": "08:20:04",
       "type": "tp",
       "msg": "[TP2_EXIT] Closed 0.007 (rem 0.008)"
-    },
-    {
-      "time": "07:41:57",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 44069.2 (qty 0.015)"
-    },
-    {
-      "time": "07:41:51",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.015 -> BE move"
-    },
-    {
-      "time": "07:41:49",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.015 @ 43727.9"
     }
   ]
 }
