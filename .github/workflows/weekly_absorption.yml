@@ -204,7 +204,6 @@ jobs:
 
                   close_now = closes[-1]
 
-                  # 일봉일목 (전환선 9, 기준선 26, 선행스팬2 52)
                   tenkan = (max(highs[-9:]) + min(lows[-9:])) / 2.0
                   kijun = (max(highs[-26:]) + min(lows[-26:])) / 2.0
                   senkou_b = (max(highs[-52:]) + min(lows[-52:])) / 2.0
@@ -223,7 +222,6 @@ jobs:
                       ichi_raw -= 1.2
                   ichi_raw = round(max(0.0, min(10.0, ichi_raw)), 2)
 
-                  # 엘파 / 하모닉
                   recent_hi = max(highs[-20:])
                   recent_lo = min(lows[-20:])
                   swing_rng = max(recent_hi - recent_lo, 1e-9)
@@ -242,7 +240,6 @@ jobs:
                       elli_raw -= 2.0
                   elli_raw = round(max(0.0, min(10.0, elli_raw)), 2)
 
-                  # 일봉추세 (20일선 대비 현재가 위치 및 기울기)
                   ma20_now = sum(closes[-20:]) / 20.0
                   ma20_prev = sum(closes[-25:-5]) / 20.0
                   trend_raw = 5.0
@@ -313,7 +310,6 @@ jobs:
                   "tf_3m": _tf_summary("3min"),
               }
 
-              # 거래량/수급: 최근 완성 1m 봉 평균 거래량 대비 직전 봉 거래량 비율
               vols = [float(x) for x in closed_df["Volume"].fillna(0.0).tolist()]
               avg_vol = sum(vols[-15:]) / max(len(vols[-15:]), 1)
               last_vol = vols[-1] if vols else 0.0
@@ -323,7 +319,6 @@ jobs:
               else:
                   vol_score = None
 
-              # 단기구조: 최근 15개 완성 1m 봉 레인지 내 현재 종가 위치
               recent_h = max(float(x) for x in closed_df["High"].tail(15).tolist())
               recent_l = min(float(x) for x in closed_df["Low"].tail(15).tolist())
               last_c = float(closed_df["Close"].iloc[-1])
@@ -335,7 +330,6 @@ jobs:
               else:
                   struct_score = struct_raw
 
-              # 델타 CVD는 틱 체결 데이터 미연결이므로 None(--) 유지
               bd = {
                   "delta_cvd": None,
                   "volume_flow": vol_score,
@@ -650,6 +644,11 @@ jobs:
           git add absorption.json docs/absorption.json data/scalp_123m_sim.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(weekly): apply news hybrid score & update absorption.json"
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "Rebase conflict encountered; aborting push."
+              exit 1
+            fi
             git push
           else
             echo "No changes in absorption.json"
