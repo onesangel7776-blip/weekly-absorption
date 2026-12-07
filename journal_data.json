@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-06",
-  "dxy": 104.9,
+  "date": "2026-12-07",
+  "dxy": 104.6,
   "dxyDate": "2026-12-06",
   "us10y": 4.96,
   "vix": 19.03,
@@ -14,8 +14,8 @@
   "win_rate": 66.7,
   "win_count": 12,
   "total_closed": 18,
-  "total_weeks": 6,
-  "total_entries": 18,
+  "total_weeks": 7,
+  "total_entries": 21,
   "max_tickers": 4,
   "ledger": [
     {
@@ -293,6 +293,54 @@
       "current": 10.23,
       "exit_reason": "손절(SL)",
       "closed_at": "2026-12-06 19:08"
+    },
+    {
+      "week": "2026-12-07",
+      "ticker": "UNG",
+      "name": "UNG",
+      "side": "LONG",
+      "score": 6.5,
+      "entry": 10.14,
+      "sl": 10.0589,
+      "tp": 10.3022,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 10.14,
+      "is_new": true
+    },
+    {
+      "week": "2026-12-07",
+      "ticker": "XLF",
+      "name": "XLF",
+      "side": "SHORT",
+      "score": 6.35,
+      "entry": 57.12,
+      "sl": 57.577,
+      "tp": 56.2061,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 57.12,
+      "is_new": true
+    },
+    {
+      "week": "2026-12-07",
+      "ticker": "TLT",
+      "name": "TLT",
+      "side": "LONG",
+      "score": 6.2,
+      "entry": 80.29,
+      "sl": 79.6477,
+      "tp": 81.5746,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 80.29,
+      "is_new": true
     }
   ]
 }
