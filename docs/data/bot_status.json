@@ -2,17 +2,17 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T14:22:06Z",
-  "updated_at_kst": "2026-12-07 15:22:06",
-  "btcPrice": 46548.4,
-  "btcChange": "+1.14%",
+  "updated_at": "2026-12-07T14:28:15Z",
+  "updated_at_kst": "2026-12-07 15:28:15",
+  "btcPrice": 46425.0,
+  "btcChange": "+1.08%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1337.44,
-      "avail": 1337.44,
-      "compounding": 133.74,
+      "total": 1336.77,
+      "avail": 1202.56,
+      "compounding": 133.68,
       "realizedPnl": 8.03,
       "realizedPct": "+0.60%",
       "winText": "오늘 11승 8패 · 승률 58%",
@@ -20,7 +20,7 @@
       "chartSeries": [
         {
           "date": "12-07",
-          "bal": 1337.44,
+          "bal": 1336.77,
           "pct": 0.0
         }
       ]
@@ -49,12 +49,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.029 BTC",
+    "unrealized": "-$0.55",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 46,405.9 · SL 46,684.3",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.30x 통과",
+        "val": "4.08x 통과",
         "ok": true
       },
       {
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "15:28:15",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.029 BTC @ 46405.9 (SL 46684.3 / TP1 46034.7)"
+    },
     {
       "time": "15:22:05",
       "type": "warn",
@@ -200,11 +205,6 @@
       "time": "11:02:24",
       "type": "tp",
       "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
-    },
-    {
-      "time": "11:02:22",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.013 @ 47925.1"
     }
   ]
 }
