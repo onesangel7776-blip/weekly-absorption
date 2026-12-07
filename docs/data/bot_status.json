@@ -2,25 +2,25 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T16:29:06Z",
-  "updated_at_kst": "2026-12-07 17:29:06",
-  "btcPrice": 47430.3,
-  "btcChange": "+1.39%",
+  "updated_at": "2026-12-07T16:30:12Z",
+  "updated_at_kst": "2026-12-07 17:30:12",
+  "btcPrice": 47384.4,
+  "btcChange": "+1.38%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1328.14,
-      "avail": 1328.14,
-      "compounding": 132.81,
+      "total": 1327.48,
+      "avail": 1195.04,
+      "compounding": 132.75,
       "realizedPnl": 17.71,
       "realizedPct": "+1.35%",
       "winText": "오늘 11승 4패 · 승률 73%",
-      "chartCum": "+0.00% (+$0.00)",
+      "chartCum": "-0.00% (-$0.00)",
       "chartSeries": [
         {
           "date": "12-07",
-          "bal": 1328.14,
+          "bal": 1327.48,
           "pct": 0.0
         }
       ]
@@ -49,12 +49,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.028 BTC",
+    "unrealized": "-$0.19",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 47,377.6 · SL 47,661.9",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.30x 통과",
+        "val": "1.83x 통과",
         "ok": true
       },
       {
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "17:30:11",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.028 BTC @ 47377.6 (SL 47661.9 / TP1 46998.6)"
+    },
     {
       "time": "15:42:31",
       "type": "clean",
@@ -200,11 +205,6 @@
       "time": "12:10:08",
       "type": "tp",
       "msg": "[TP2_EXIT] Closed 0.007 (rem 0.007)"
-    },
-    {
-      "time": "11:02:30",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 48288.7 (qty 0.014)"
     }
   ]
 }
