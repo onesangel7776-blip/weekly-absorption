@@ -147,5 +147,18 @@
       "bias": "SHORT"
     }
   ],
-  "version": "V4.6 DYNAMIC - capital based ticker count"
+  "version": "V4.6 DYNAMIC - capital based ticker count",
+  "dxy": {
+    "price": 105.05,
+    "change_pct": 0.14,
+    "source": "yfinance (DX-Y.NYB)"
+  },
+  "nasdaq": {
+    "price": 24186.78,
+    "change_pct": -2.37,
+    "source": "yfinance (^IXIC)"
+  },
+  "market_regime": "중립장",
+  "market_regime_code": "NEUTRAL_MARKET",
+  "updated_at_kst": "2026-12-07T12:06:56.699122+09:00"
 }
