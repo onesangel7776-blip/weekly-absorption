@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T00:57:17Z",
-  "updated_at_kst": "2026-12-07 01:57:17",
-  "btcPrice": 46280.9,
-  "btcChange": "+7.19%",
+  "updated_at": "2026-12-07T01:05:08Z",
+  "updated_at_kst": "2026-12-07 02:05:08",
+  "btcPrice": 45881.5,
+  "btcChange": "+6.62%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1318.35,
-      "avail": 1184.45,
-      "compounding": 131.84,
-      "realizedPnl": -21.62,
-      "realizedPct": "-1.61%",
-      "winText": "오늘 6승 23패 · 승률 21%",
-      "chartCum": "-2.01% (-$27.04)",
+      "total": 1323.43,
+      "avail": 1258.79,
+      "compounding": 132.34,
+      "realizedPnl": -16.2,
+      "realizedPct": "-1.21%",
+      "winText": "오늘 7승 23패 · 승률 23%",
+      "chartCum": "-1.63% (-$21.96)",
       "chartSeries": [
         {
           "date": "12-05",
@@ -30,8 +30,8 @@
         },
         {
           "date": "12-07",
-          "bal": 1318.35,
-          "pct": -2.01
+          "bal": 1323.43,
+          "pct": -1.63
         }
       ]
     },
@@ -61,14 +61,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.029 BTC",
-    "unrealized": "-$0.81",
-    "unrealizedPositive": false,
-    "entryBeText": "진입 46,252.8 · SL 46,530.3",
+    "qty": "0.014 BTC",
+    "unrealized": "+$5.20",
+    "unrealizedPositive": true,
+    "entryBeText": "진입 46,252.8 · BE 46,229.7",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -130,7 +130,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.92x 통과",
+        "val": "1.38x 통과",
         "ok": true
       },
       {
@@ -141,6 +141,21 @@
     ]
   },
   "logs": [
+    {
+      "time": "02:05:07",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 46229.7 (qty 0.014)"
+    },
+    {
+      "time": "02:05:00",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
+    },
+    {
+      "time": "02:04:58",
+      "type": "info",
+      "msg": "[TP1_FALLBACK] Closed 0.015 @ 45881.5"
+    },
     {
       "time": "01:57:16",
       "type": "entry",
@@ -200,21 +215,6 @@
       "time": "16:05:14",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.029 BTC @ 45794.9 (SL 46069.7 / TP1 45428.5)"
-    },
-    {
-      "time": "15:32:03",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 46151.5"
-    },
-    {
-      "time": "14:38:13",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.029 BTC @ 45938.1 (SL 46213.7 / TP1 45570.6)"
-    },
-    {
-      "time": "10:12:20",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 43969.4"
     }
   ]
 }
