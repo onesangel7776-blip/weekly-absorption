@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T21:54:44Z",
-  "updated_at_kst": "2026-12-07 22:54:44",
-  "btcPrice": 47789.1,
-  "btcChange": "+2.71%",
+  "updated_at": "2026-12-07T22:05:06Z",
+  "updated_at_kst": "2026-12-07 23:05:06",
+  "btcPrice": 47767.8,
+  "btcChange": "+2.97%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1290.71,
       "avail": 1290.71,
       "compounding": 129.07,
-      "realizedPnl": -6.87,
-      "realizedPct": "-0.53%",
-      "winText": "오늘 11승 7패 · 승률 61%",
+      "realizedPnl": -12.01,
+      "realizedPct": "-0.92%",
+      "winText": "오늘 10승 7패 · 승률 59%",
       "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
         {
@@ -110,17 +110,17 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "정배열 유지",
-        "ok": true
-      },
-      {
-        "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
+        "val": "수렴/혼조",
         "ok": false
       },
       {
+        "name": "1분봉 일목 구름대 & 전환/기준선",
+        "val": "구름 상단 돌파",
+        "ok": true
+      },
+      {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.37x 통과",
+        "val": "2.57x 통과",
         "ok": true
       },
       {
