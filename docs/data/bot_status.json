@@ -2,25 +2,25 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T13:54:07Z",
-  "updated_at_kst": "2026-12-07 14:54:07",
-  "btcPrice": 46563.9,
-  "btcChange": "+1.27%",
+  "updated_at": "2026-12-07T14:01:09Z",
+  "updated_at_kst": "2026-12-07 15:01:09",
+  "btcPrice": 46690.1,
+  "btcChange": "+1.40%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1333.86,
-      "avail": 1300.87,
-      "compounding": 133.39,
-      "realizedPnl": 4.28,
-      "realizedPct": "+0.32%",
-      "winText": "오늘 10승 8패 · 승률 56%",
+      "total": 1337.44,
+      "avail": 1337.44,
+      "compounding": 133.74,
+      "realizedPnl": 8.03,
+      "realizedPct": "+0.60%",
+      "winText": "오늘 11승 8패 · 승률 58%",
       "chartCum": "+0.00% (+$0.00)",
       "chartSeries": [
         {
           "date": "12-07",
-          "bal": 1333.86,
+          "bal": 1337.44,
           "pct": 0.0
         }
       ]
@@ -51,8 +51,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.007 BTC",
-    "unrealized": "+$4.40",
+    "qty": "0.000 BTC",
+    "unrealized": "+$0.00",
     "unrealizedPositive": true,
     "entryBeText": "진입 47,192.5 · BE 47,168.9",
     "tpSteps": [
@@ -65,8 +65,8 @@
         "done": true
       },
       {
-        "label": "TP3 구름대 대기",
-        "done": false
+        "label": "TP3 구름대 완료",
+        "done": true
       }
     ]
   },
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.50x 통과",
+        "val": "0.91x 통과",
         "ok": true
       },
       {
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "15:01:06",
+      "type": "tp",
+      "msg": "[TP3_EXIT] Closed remaining 0.007"
+    },
     {
       "time": "14:34:04",
       "type": "tp",
