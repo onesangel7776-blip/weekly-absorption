@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T23:41:07Z",
-  "updated_at_kst": "2026-12-08 00:41:07",
-  "btcPrice": 47702.0,
-  "btcChange": "+3.12%",
+  "updated_at": "2026-12-07T23:48:14Z",
+  "updated_at_kst": "2026-12-08 00:48:14",
+  "btcPrice": 47593.3,
+  "btcChange": "+2.47%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1281.9,
-      "avail": 1281.9,
-      "compounding": 128.19,
+      "total": 1281.26,
+      "avail": 1153.21,
+      "compounding": 128.13,
       "realizedPnl": -23.95,
       "realizedPct": "-1.83%",
       "winText": "오늘 8승 9패 · 승률 47%",
-      "chartCum": "-0.68% (-$8.81)",
+      "chartCum": "-0.73% (-$9.45)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -25,8 +25,8 @@
         },
         {
           "date": "12-08",
-          "bal": 1281.9,
-          "pct": -0.68
+          "bal": 1281.26,
+          "pct": -0.73
         }
       ]
     },
@@ -54,12 +54,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.027 BTC",
+    "unrealized": "-$0.16",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 47,587.2 · SL 47,872.7",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -125,7 +125,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.61x 통과",
+        "val": "1.36x 통과",
         "ok": true
       },
       {
@@ -136,6 +136,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "00:48:13",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.027 BTC @ 47587.2 (SL 47872.7 / TP1 47206.5)"
+    },
     {
       "time": "00:09:52",
       "type": "clean",
@@ -205,11 +210,6 @@
       "time": "15:21:05",
       "type": "warn",
       "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 46545.9"
-    },
-    {
-      "time": "15:01:10",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 46690.1"
     }
   ]
 }
