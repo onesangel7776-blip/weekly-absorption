@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T14:01:09Z",
-  "updated_at_kst": "2026-12-07 15:01:09",
-  "btcPrice": 46690.1,
-  "btcChange": "+1.40%",
+  "updated_at": "2026-12-07T14:12:07Z",
+  "updated_at_kst": "2026-12-07 15:12:07",
+  "btcPrice": 46691.3,
+  "btcChange": "+1.60%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -49,24 +49,24 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
+    "active": false,
+    "side": "FLAT (대기중)",
     "qty": "0.000 BTC",
-    "unrealized": "+$0.00",
+    "unrealized": "$0.00",
     "unrealizedPositive": true,
-    "entryBeText": "진입 47,192.5 · BE 47,168.9",
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
-        "label": "TP1 완료 (BE)",
-        "done": true
+        "label": "TP1 +8% 대기",
+        "done": false
       },
       {
-        "label": "TP2 전환선 완료",
-        "done": true
+        "label": "TP2 전환선 대기",
+        "done": false
       },
       {
-        "label": "TP3 구름대 완료",
-        "done": true
+        "label": "TP3 구름대 대기",
+        "done": false
       }
     ]
   },
@@ -120,7 +120,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.91x 통과",
+        "val": "0.90x 통과",
         "ok": true
       },
       {
@@ -131,6 +131,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "15:01:10",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 46690.1"
+    },
     {
       "time": "15:01:06",
       "type": "tp",
