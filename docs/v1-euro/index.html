@@ -193,12 +193,12 @@
       <div class="card">
         <div class="label">전체 합산 계좌자산 (4개사 통합)</div>
         <div class="val" id="totalEquity">-</div>
-        <div class="sub" id="acctCapacitySub">가동 4 / 최대 15 계정 (50K 단위 확장)</div>
+        <div class="sub" id="acctCapacitySub">가동 0 / 최대 15 계정 (50K 단위 확장)</div>
       </div>
       <div class="card">
         <div class="label">금일 통합 손익</div>
         <div class="val pos" id="totalDailyPnl">-</div>
-        <div class="sub" id="exposureSub">포지션 4건 · 총 수량 20.0 랏</div>
+        <div class="sub" id="exposureSub">포지션 0건 · 총 수량 0 랏</div>
       </div>
       <div class="card">
         <div class="label">마스터 시그널 &amp; 현재가</div>
@@ -248,11 +248,89 @@
     let cachedData = null;
     let selectedFirm = "ALL";
 
+    function normalizeStatusData(raw) {
+      if (!raw || typeof raw !== "object") {
+        return {
+          price: 0,
+          event: "-",
+          detail: "-",
+          updated_at_utc: "-",
+          summary: {
+            total_equity: 0,
+            active_accounts: 0,
+            max_capacity_accounts: 15,
+            total_firms: 4,
+            total_daily_pnl: 0,
+            total_open_positions: 0,
+            total_exposure_lots: 0,
+            wins: 0,
+            losses: 0
+          },
+          firms: []
+        };
+      }
+
+      if (raw.summary && Array.isArray(raw.firms)) {
+        return raw;
+      }
+
+      const eq = Number(raw.equity ?? raw.total_equity ?? 0);
+      const pnl = Number(raw.daily_pnl ?? raw.total_daily_pnl ?? 0);
+      const openPos = Number(raw.open_positions ?? raw.total_open_positions ?? 0);
+      const lots = Number(raw.exposure ?? raw.lots ?? raw.total_exposure_lots ?? 0);
+      const wins = Number(raw.wins ?? 0);
+      const losses = Number(raw.losses ?? 0);
+      const acctId = String(raw.account ?? "DEFAULT");
+
+      const singleFirm = {
+        firm_id: raw.firm_id || "ALL",
+        firm_name: raw.firm_name || (raw.bot || "단일 계좌 관제"),
+        connection: raw.connection || (raw.symbol ? `Symbol: ${raw.symbol}` : ""),
+        feed_type: raw.feed_type || "LIVE",
+        active_accounts: acctId !== "DEFAULT" ? 1 : 0,
+        target_accounts: 1,
+        firm_equity: eq,
+        firm_daily_pnl: pnl,
+        accounts: [
+          {
+            id: acctId,
+            sub_id: raw.symbol ? `${raw.symbol} · ${raw.bot || ""}`.trim() : (raw.bot || ""),
+            lots: lots,
+            equity: eq,
+            daily_pnl: pnl,
+            status: raw.status || "ACTIVE"
+          }
+        ]
+      };
+
+      return {
+        ...raw,
+        price: Number(raw.price ?? 0),
+        event: raw.event || "-",
+        detail: raw.detail || raw.event || "-",
+        updated_at_utc: raw.updated_at_utc || "-",
+        summary: {
+          total_equity: eq,
+          active_accounts: acctId !== "DEFAULT" ? 1 : 0,
+          max_capacity_accounts: Number(raw.max_capacity_accounts ?? 15),
+          total_firms: Number(raw.total_firms ?? 1),
+          total_daily_pnl: pnl,
+          total_open_positions: openPos,
+          total_exposure_lots: lots,
+          wins: wins,
+          losses: losses
+        },
+        firms: [singleFirm]
+      };
+    }
+
     function renderFirms() {
       if (!cachedData) return;
       const grid = document.getElementById("firmsGrid");
       grid.innerHTML = "";
-      const firms = (cachedData.firms || []).filter(f => selectedFirm === "ALL" || f.firm_id === selectedFirm);
+      const firms = (cachedData.firms || []).filter(
+        f => selectedFirm === "ALL" || f.firm_id === selectedFirm || selectedFirm === "ALL"
+      );
       firms.forEach(f => {
         const pnl = Number(f.firm_daily_pnl || 0);
         const isDx = (f.feed_type || "").toLowerCase() === "dxfeed";
@@ -304,7 +382,8 @@
     async function loadStatus() {
       try {
         const res = await fetch("../data/euro_status.json?t=" + Date.now());
-        const d = await res.json();
+        const raw = await res.json();
+        const d = normalizeStatusData(raw);
         cachedData = d;
         const s = d.summary || {};
         document.getElementById("totalEquity").textContent = "$" + Number(s.total_equity || 0).toLocaleString("en-US", { minimumFractionDigits: 2 });
