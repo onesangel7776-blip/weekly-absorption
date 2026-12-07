@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-1 유로봇 다중 프랍 관제 (TPT · MFFU · TradeDay · Tradeify) | H_G</title>
+  <title>V-1 유로봇 다중 프랍 관제 (TakeProfit · MFFU · TradeDay · Tradeify) | H_G</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -181,7 +181,7 @@
     <header>
       <div class="title-group">
         <h1>V-1 유로봇 다중 프랍 관제 · H_G-2Bot-M6E-V1.0</h1>
-        <p>Quantower 1.145.11 All-in-One · Rithmic 3사(TPT · TradeDay · Tradeify) + dxFeed 1사(MFFU) · 50K 확장(최대 15계정)</p>
+        <p>Quantower 1.145.11 All-in-One · Rithmic 3사(TakeProfit · TradeDay · Tradeify) + dxFeed 1사(MFFU) · 50K 확장(최대 15계정)</p>
       </div>
       <div class="badge-row">
         <span class="badge live" id="statusBadge">실시간 · M6E</span>
@@ -215,7 +215,7 @@
     <div class="filter-bar">
       <div class="tabs" id="firmTabs">
         <button class="tab-btn active" data-firm="ALL">전체 합산 (4개사)</button>
-        <button class="tab-btn" data-firm="TPT">1. TPT (Rithmic)</button>
+        <button class="tab-btn" data-firm="TPT">1. TakeProfit (Rithmic)</button>
         <button class="tab-btn" data-firm="MFFU">2. MFFU (dxFeed)</button>
         <button class="tab-btn" data-firm="TRADEDAY">3. TradeDay (Rithmic)</button>
         <button class="tab-btn" data-firm="TRADEIFY">4. Tradeify (Rithmic)</button>
@@ -248,6 +248,15 @@
     let cachedData = null;
     let selectedFirm = "ALL";
 
+    function normalizeFirmDisplayName(firmId, firmName) {
+      const idUpper = String(firmId || "").toUpperCase();
+      const nameStr = String(firmName || "");
+      if (idUpper === "TPT" || /\bTPT\b/i.test(nameStr)) {
+        return nameStr ? nameStr.replace(/\bTPT\b/gi, "TakeProfit") : "1. TakeProfit (Rithmic)";
+      }
+      return nameStr || firmId || "프랍사";
+    }
+
     function normalizeStatusData(raw) {
       if (!raw || typeof raw !== "object") {
         return {
@@ -271,7 +280,13 @@
       }
 
       if (raw.summary && Array.isArray(raw.firms)) {
-        return raw;
+        return {
+          ...raw,
+          firms: raw.firms.map(f => ({
+            ...f,
+            firm_name: normalizeFirmDisplayName(f.firm_id, f.firm_name)
+          }))
+        };
       }
 
       const eq = Number(raw.equity ?? raw.total_equity ?? 0);
@@ -284,7 +299,7 @@
 
       const singleFirm = {
         firm_id: raw.firm_id || "ALL",
-        firm_name: raw.firm_name || (raw.bot || "단일 계좌 관제"),
+        firm_name: normalizeFirmDisplayName(raw.firm_id, raw.firm_name || (raw.bot || "단일 계좌 관제")),
         connection: raw.connection || (raw.symbol ? `Symbol: ${raw.symbol}` : ""),
         feed_type: raw.feed_type || "LIVE",
         active_accounts: acctId !== "DEFAULT" ? 1 : 0,
@@ -329,11 +344,12 @@
       const grid = document.getElementById("firmsGrid");
       grid.innerHTML = "";
       const firms = (cachedData.firms || []).filter(
-        f => selectedFirm === "ALL" || f.firm_id === selectedFirm || selectedFirm === "ALL"
+        f => selectedFirm === "ALL" || f.firm_id === selectedFirm
       );
       firms.forEach(f => {
         const pnl = Number(f.firm_daily_pnl || 0);
         const isDx = (f.feed_type || "").toLowerCase() === "dxfeed";
+        const displayFirmName = normalizeFirmDisplayName(f.firm_id, f.firm_name);
         const card = document.createElement("div");
         card.className = "firm-card";
         const rows = (f.accounts || []).map(a => {
@@ -361,7 +377,7 @@
         card.innerHTML = `
           <div class="firm-header">
             <div>
-              <div class="firm-title">${f.firm_name}</div>
+              <div class="firm-title">${displayFirmName}</div>
               <div class="firm-conn">${f.connection || ""}</div>
             </div>
             <div style="text-align:right;">
