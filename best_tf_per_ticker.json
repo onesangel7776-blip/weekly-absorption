@@ -1,73 +1,73 @@
 {
-  "date": "D2026-12-04",
-  "balance": 50192.02,
+  "date": "D2026-12-07",
+  "balance": 50229.71,
   "max_tickers": 5,
   "best_tf_per_ticker": {
-    "MNG": {
-      "tf": "2m",
-      "score": 112.3,
-      "entry": 2.75,
-      "sl": 2.39,
-      "tp1": 2.72,
-      "tp2": 2.84,
-      "tp3": 2.6,
-      "side": "LONG",
-      "pnl": null
-    },
-    "MES": {
-      "tf": "2m",
-      "score": 109.9,
-      "entry": 45.09,
-      "sl": 44.69,
-      "tp1": 44.96,
-      "tp2": 45.17,
-      "tp3": 45.45,
-      "side": "LONG",
-      "pnl": null
-    },
-    "MCL": {
+    "XLF": {
       "tf": "1m",
-      "score": 112.0,
-      "entry": 78.28,
-      "sl": 77.85,
-      "tp1": 78.14,
-      "tp2": 78.22,
-      "tp3": 78.27,
+      "score": 110.6,
+      "entry": 38.28,
+      "sl": 37.82,
+      "tp1": 38.12,
+      "tp2": 38.15,
+      "tp3": 38.01,
       "side": "LONG",
       "pnl": null
     },
-    "M2K2": {
-      "tf": "3m",
-      "score": 111.3,
-      "entry": 18.76,
-      "sl": 19.17,
-      "tp1": 18.88,
-      "tp2": 18.67,
-      "tp3": 18.72,
-      "side": "SHORT",
+    "MNQ": {
+      "tf": "2m",
+      "score": 111.7,
+      "entry": 121.53,
+      "sl": 121.08,
+      "tp1": 121.36,
+      "tp2": 121.64,
+      "tp3": 121.23,
+      "side": "LONG",
       "pnl": null
     },
-    "MYM": {
+    "MET": {
+      "tf": "2m",
+      "score": 115.4,
+      "entry": 22.16,
+      "sl": 21.62,
+      "tp1": 21.9,
+      "tp2": 22.05,
+      "tp3": 22.28,
+      "side": "LONG",
+      "pnl": null
+    },
+    "M6B": {
       "tf": "1m",
-      "score": 114.9,
-      "entry": 38.76,
-      "sl": 39.06,
-      "tp1": 38.81,
-      "tp2": 38.87,
-      "tp3": 38.68,
-      "side": "SHORT",
+      "score": 111.0,
+      "entry": 1.38,
+      "sl": 0.79,
+      "tp1": 1.19,
+      "tp2": 1.25,
+      "tp3": 1.55,
+      "side": "LONG",
+      "pnl": null
+    },
+    "MHG": {
+      "tf": "1m",
+      "score": 114.7,
+      "entry": 4.2,
+      "sl": 3.81,
+      "tp1": 4.09,
+      "tp2": 4.4,
+      "tp3": 4.12,
+      "side": "LONG",
       "pnl": null
     }
   },
   "topN_distinct": [
-    "MNG",
-    "MES",
-    "MCL",
-    "M2K2",
-    "MYM"
+    "XLF",
+    "MNQ",
+    "MET",
+    "M6B",
+    "MHG"
   ],
   "top2_distinct": [
-    "MNG",
-    "MES"
+    "XLF",
+    "MNQ"
   ]
 }
