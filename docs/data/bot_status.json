@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-08T05:34:06Z",
-  "updated_at_kst": "2026-12-08 06:34:06",
-  "btcPrice": 47240.4,
-  "btcChange": "-0.93%",
+  "updated_at": "2026-12-08T05:45:04Z",
+  "updated_at_kst": "2026-12-08 06:45:04",
+  "btcPrice": 47398.5,
+  "btcChange": "-0.34%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -125,12 +125,12 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.32x 미달",
-        "ok": false
+        "val": "0.92x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매도 우위 (-)",
+        "val": "매수 우위 (+)",
         "ok": true
       }
     ]
