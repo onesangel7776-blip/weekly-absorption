@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-07T23:59:05Z",
-  "updated_at_kst": "2026-12-08 00:59:05",
-  "btcPrice": 47489.0,
-  "btcChange": "+2.17%",
+  "updated_at": "2026-12-08T00:09:06Z",
+  "updated_at_kst": "2026-12-08 01:09:06",
+  "btcPrice": 47531.1,
+  "btcChange": "+2.07%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1281.26,
+      "total": 1281.25,
       "avail": 1153.21,
       "compounding": 128.13,
       "realizedPnl": -23.95,
       "realizedPct": "-1.83%",
       "winText": "오늘 8승 9패 · 승률 47%",
-      "chartCum": "-0.73% (-$9.45)",
+      "chartCum": "-0.73% (-$9.46)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -25,7 +25,7 @@
         },
         {
           "date": "12-08",
-          "bal": 1281.26,
+          "bal": 1281.25,
           "pct": -0.73
         }
       ]
@@ -57,7 +57,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.027 BTC",
-    "unrealized": "+$2.65",
+    "unrealized": "+$1.51",
     "unrealizedPositive": true,
     "entryBeText": "진입 47,587.2 · SL 47,872.7",
     "tpSteps": [
@@ -88,12 +88,12 @@
     "harmonic": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEAR EXT (CD/BC=3.19)"
+      "desc": "BEAR EXT (CD/BC=2.99)"
     },
     "ichi": {
       "vote": "-1",
       "type": "bear",
-      "desc": "3/4: FwdCld=S,TK=S,Tenkan=N,Chikou=S"
+      "desc": "3/4: FwdCld=S,TK=S,Tenkan=B,Chikou=S"
     }
   },
   "srMap": {
@@ -102,7 +102,7 @@
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
     "cloudBot": "$77,861.3",
     "cloudTop": "$80,038.1",
-    "kijun": "$57,784.2"
+    "kijun": "$57,494.4"
   },
   "m1Filters": {
     "statusText": "시그널 대기중",
@@ -125,8 +125,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.56x 미달",
-        "ok": false
+        "val": "0.99x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
