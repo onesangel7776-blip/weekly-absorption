@@ -1,73 +1,73 @@
 {
   "date": "D2026-12-08",
-  "balance": 50291.46,
+  "balance": 50499.54,
   "max_tickers": 5,
   "best_tf_per_ticker": {
-    "MNG": {
-      "tf": "2m",
-      "score": 111.3,
-      "entry": 2.9,
-      "sl": 2.31,
-      "tp1": 2.71,
-      "tp2": 2.74,
-      "tp3": 2.74,
+    "MHG": {
+      "tf": "1m",
+      "score": 109.7,
+      "entry": 4.26,
+      "sl": 3.88,
+      "tp1": 4.2,
+      "tp2": 4.15,
+      "tp3": 3.9,
       "side": "LONG",
-      "pnl": null
-    },
-    "SIL": {
-      "tf": "3m",
-      "score": 114.0,
-      "entry": 28.83,
-      "sl": 28.4,
-      "tp1": 28.58,
-      "tp2": 28.79,
-      "tp3": 28.99,
-      "side": "LONG",
-      "pnl": null
-    },
-    "TLT": {
-      "tf": "2m",
-      "score": 111.4,
-      "entry": 88.47,
-      "sl": 88.95,
-      "tp1": 88.62,
-      "tp2": 88.41,
-      "tp3": 88.03,
-      "side": "SHORT",
       "pnl": null
     },
     "MNQ": {
       "tf": "2m",
-      "score": 110.8,
-      "entry": 121.55,
-      "sl": 120.82,
-      "tp1": 121.22,
-      "tp2": 121.46,
-      "tp3": 121.91,
+      "score": 112.0,
+      "entry": 121.41,
+      "sl": 121.1,
+      "tp1": 121.39,
+      "tp2": 121.37,
+      "tp3": 122.03,
       "side": "LONG",
       "pnl": null
     },
-    "MGC": {
-      "tf": "1m",
+    "MGC2": {
+      "tf": "3m",
+      "score": 113.4,
+      "entry": 15.19,
+      "sl": 15.49,
+      "tp1": 15.28,
+      "tp2": 15.05,
+      "tp3": 15.53,
+      "side": "SHORT",
+      "pnl": null
+    },
+    "MBT": {
+      "tf": "2m",
       "score": 108.9,
-      "entry": 32.47,
-      "sl": 32.07,
-      "tp1": 32.32,
-      "tp2": 32.35,
-      "tp3": 32.1,
-      "side": "LONG",
+      "entry": 42.25,
+      "sl": 42.93,
+      "tp1": 42.49,
+      "tp2": 42.34,
+      "tp3": 41.49,
+      "side": "SHORT",
+      "pnl": null
+    },
+    "M6E": {
+      "tf": "3m",
+      "score": 111.0,
+      "entry": 0.97,
+      "sl": 1.63,
+      "tp1": 1.16,
+      "tp2": 1.06,
+      "tp3": 1.33,
+      "side": "SHORT",
       "pnl": null
     }
   },
   "topN_distinct": [
-    "MNG",
-    "SIL",
-    "TLT",
+    "MHG",
     "MNQ",
-    "MGC"
+    "MGC2",
+    "MBT",
+    "M6E"
   ],
   "top2_distinct": [
-    "MNG",
-    "SIL"
+    "MHG",
+    "MNQ"
   ]
 }
