@@ -1,73 +1,73 @@
 {
-  "date": "D2026-12-08",
-  "balance": 50499.54,
+  "date": "D2026-12-09",
+  "balance": 50236.64,
   "max_tickers": 5,
   "best_tf_per_ticker": {
-    "MHG": {
-      "tf": "1m",
-      "score": 109.7,
-      "entry": 4.26,
-      "sl": 3.88,
-      "tp1": 4.2,
-      "tp2": 4.15,
-      "tp3": 3.9,
-      "side": "LONG",
-      "pnl": null
-    },
-    "MNQ": {
+    "MES": {
       "tf": "2m",
-      "score": 112.0,
-      "entry": 121.41,
-      "sl": 121.1,
-      "tp1": 121.39,
-      "tp2": 121.37,
-      "tp3": 122.03,
+      "score": 114.4,
+      "entry": 45.13,
+      "sl": 44.59,
+      "tp1": 44.94,
+      "tp2": 45.16,
+      "tp3": 45.75,
       "side": "LONG",
-      "pnl": null
-    },
-    "MGC2": {
-      "tf": "3m",
-      "score": 113.4,
-      "entry": 15.19,
-      "sl": 15.49,
-      "tp1": 15.28,
-      "tp2": 15.05,
-      "tp3": 15.53,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "MBT": {
-      "tf": "2m",
-      "score": 108.9,
-      "entry": 42.25,
-      "sl": 42.93,
-      "tp1": 42.49,
-      "tp2": 42.34,
-      "tp3": 41.49,
-      "side": "SHORT",
       "pnl": null
     },
     "M6E": {
       "tf": "3m",
-      "score": 111.0,
-      "entry": 0.97,
-      "sl": 1.63,
-      "tp1": 1.16,
-      "tp2": 1.06,
-      "tp3": 1.33,
+      "score": 112.0,
+      "entry": 0.91,
+      "sl": 1.54,
+      "tp1": 1.2,
+      "tp2": 1.05,
+      "tp3": 0.32,
       "side": "SHORT",
+      "pnl": null
+    },
+    "SIL": {
+      "tf": "2m",
+      "score": 107.7,
+      "entry": 28.94,
+      "sl": 28.41,
+      "tp1": 28.72,
+      "tp2": 28.87,
+      "tp3": 28.57,
+      "side": "LONG",
+      "pnl": null
+    },
+    "GDX": {
+      "tf": "1m",
+      "score": 107.3,
+      "entry": 32.1,
+      "sl": 32.72,
+      "tp1": 32.29,
+      "tp2": 32.13,
+      "tp3": 31.94,
+      "side": "SHORT",
+      "pnl": null
+    },
+    "M6B": {
+      "tf": "2m",
+      "score": 106.2,
+      "entry": 1.26,
+      "sl": 0.65,
+      "tp1": 0.96,
+      "tp2": 1.39,
+      "tp3": 1.65,
+      "side": "LONG",
       "pnl": null
     }
   },
   "topN_distinct": [
-    "MHG",
-    "MNQ",
-    "MGC2",
-    "MBT",
-    "M6E"
+    "MES",
+    "M6E",
+    "SIL",
+    "GDX",
+    "M6B"
   ],
   "top2_distinct": [
-    "MHG",
-    "MNQ"
+    "MES",
+    "M6E"
   ]
 }
