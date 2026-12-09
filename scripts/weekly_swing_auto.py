@@ -15,7 +15,8 @@ SPREADSHEET_ID = "1ygZcJ_lErMppBO-14KaqVl4v2O_Kl8N7vGeirZOmoWY"
 TARGET_SHEET_GID = 1612543461
 TARGET_SHEET_NAME = "6_Weekly_Swing_Sim"
 
-TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "9041822286:AAHWnBBDPsr8LNKD4NzWNJC-fWAIv7ALy0Q").strip()
+# 토큰은 GitHub Secrets(TG_BOT_TOKEN)로만 받는다. 코드에 기본값을 두지 않는다.
+TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TG_CHAT_ID", "-1005958497193").strip()
 TG_THREAD_ID = 14
 

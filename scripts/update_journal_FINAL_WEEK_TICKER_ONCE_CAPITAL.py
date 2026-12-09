@@ -22,12 +22,11 @@ def parse_num(v,d=0):
         except: return d
     return d
 
+WEEKLY_TICKERS = 4  # [2026-12-09] 주간 선정은 자본과 무관하게 4개 고정
+
 def get_max_tickers(c):
-    c=parse_num(c,10000000)
-    if c>=60000000: return 6
-    if c>=30000000: return 5
-    if c>=20000000: return 4
-    return 3
+    # 예전 자본 기준(10M=3, 20M=4 …)은 4번째 주간 거래를 잘라내므로 사용하지 않는다.
+    return WEEKLY_TICKERS
 
 with open(JOURNAL_PATH,"r",encoding="utf-8") as f:
     data=json.load(f)

@@ -8,6 +8,9 @@ from datetime import datetime
 
 BALANCE_KRW = 10000000  # 기본 1000만원 - 실제로는 journal_data.json에서 읽음
 BASE_TICKERS = 3
+# 실제 주간 선정 파일(absorption.json)은 weekly_absorption.yml이 만든다.
+# 이 스크립트는 더미 점수이므로 절대 absorption.json에 쓰지 않는다.
+OUTPUT_FILE = "absorption_dummy.json"
 
 def get_max_tickers(balance_krw):
     # 1000만원 3개, 2000만원 4개, 3000만원 5개 ...
@@ -74,11 +77,12 @@ def score_tickers():
         "version": "V4.6 DYNAMIC - capital based ticker count"
     }
     
-    # 저장 - 절대 덮어쓰기 아닌 누적용으로 absorption.json 업데이트
+    # 저장 - [2026-12-09] 실제 absorption.json(weekly_absorption.yml 생성)을
+    # 덮어쓰지 않도록 별도 파일에만 저장한다. 대시보드·스윙은 이 파일을 읽지 않는다.
     try:
-        with open("absorption.json", "w", encoding="utf-8") as f:
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
-        print(f"[SAVED] absorption.json with {max_tickers} tickers")
+        print(f"[SAVED] {OUTPUT_FILE} with {max_tickers} tickers (더미, 실제 선정 아님)")
     except Exception as e:
         print(f"[ERR] {e}")
     

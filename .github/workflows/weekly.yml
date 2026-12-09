@@ -1,8 +1,11 @@
-name: 21 Ticker Command Center - News Hybrid
+name: 21 Ticker Command Center - News Hybrid (LEGACY, 수동 전용)
 
+# [2026-12-09] 일요일 자동 실행 중단.
+# scoring_engine.py는 더미 점수(6.5 - i*0.15)라서, 매주 일요일 금요일에 만든
+# 실제 absorption.json을 덮어쓰던 문제가 있었다. 실제 주간 선정은
+# weekly_absorption.yml이 담당한다. 이 워크플로는 수동 실행만 남기고,
+# 결과도 absorption_dummy.json(대시보드·스윙에서 읽지 않는 파일)에만 쓴다.
 on:
-  schedule:
-    - cron: '0 12 * * 0'
   workflow_dispatch:
 
 jobs:
@@ -28,8 +31,7 @@ jobs:
         run: |
           git config --local user.email "bot@commandcenter.local"
           git config --local user.name "command-bot"
-          git add absorption.json
-          git add docs/absorption.json
-          git add docs/index.html || true
-          git diff --staged --quiet || git commit -m "21 ticker HYBRID $(date +%Y-%m-%d) AUTO"
+          git add absorption_dummy.json
+          git diff --staged --quiet || git commit -m "chore(weekly): legacy dummy score $(date +%Y-%m-%d)"
+          git pull --rebase
           git push

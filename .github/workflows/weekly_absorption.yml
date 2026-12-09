@@ -430,7 +430,8 @@ jobs:
           delta_data = load_json("data/weekly_delta.json", {})
           deltas = delta_data.get("deltas", {}) if isinstance(delta_data, dict) else {}
 
-          max_tickers = int(abs_data.get("max_tickers", 4))
+          # [2026-12-09] 주간 선정은 자본과 무관하게 4개 고정 (이전 파일 값을 이어받지 않음)
+          max_tickers = 4
           prev_scored = abs_data.get("all_scored", [])
           prev_meta = abs_data.get("ticker_meta", {})
 
