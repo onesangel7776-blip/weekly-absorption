@@ -1,0 +1,167 @@
+{
+  "version": "2026-12-09",
+  "description": "주간 선정 21개 티커 단일 기준표. 점수·선정·스윙·단타·델타·COT가 모두 이 파일을 기준으로 한다.",
+  "rules": {
+    "weekly_pick_count": 4,
+    "swing": "주간 선정 4개 전부 가상 스윙 (선물 유무와 무관)",
+    "scalp": "주간 선정 4개 중 futures.scalp_eligible=true 인 티커만 가상 단타. 빈자리는 하위 순위로 채우지 않는다. 제외 티커는 사유와 함께 기록.",
+    "scalp_price_source": "단타 시뮬레이션은 ETF가 아니라 futures.data_symbol 가격과 futures 틱 가치로 계산",
+    "delta": "GitHub Actions에서 delta.source 기준으로 근사 계산 (binance는 실제 델타). 퀀타워 값(data/weekly_delta.json)이 있으면 우선",
+    "cot": "cot.code가 null이면 COT 점수 중립 5.0"
+  },
+  "reference": {
+    "ticker": "DXY",
+    "name_ko": "달러인덱스",
+    "role": "시장 국면(regime) 판단 기준. 매매·선정 대상 아님",
+    "yf_symbol": "DX-Y.NYB"
+  },
+  "tickers": [
+    {
+      "ticker": "US10Y", "name_ko": "미 10년물 국채금리", "group": "rates",
+      "yf_symbol": "^TNX",
+      "delta": {"source": "yfinance_approx", "symbol": "ZN=F", "note": "금리지수는 거래량이 없어 10년물 국채선물로 대체"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "프랍 단타 제외 (사용자 결정)"},
+      "cot": {"code": "043602", "name": "UST 10Y NOTE"}
+    },
+    {
+      "ticker": "TLT", "name_ko": "미 장기국채 ETF", "group": "rates",
+      "yf_symbol": "TLT",
+      "delta": {"source": "yfinance_approx", "symbol": "TLT"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"},
+      "cot": {"code": "020601", "name": "UST BOND"}
+    },
+    {
+      "ticker": "LQD", "name_ko": "투자등급 회사채 ETF", "group": "rates",
+      "yf_symbol": "LQD",
+      "delta": {"source": "yfinance_approx", "symbol": "LQD"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "HYG", "name_ko": "하이일드 채권 ETF", "group": "rates",
+      "yf_symbol": "HYG",
+      "delta": {"source": "yfinance_approx", "symbol": "HYG"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "SPY", "name_ko": "S&P 500", "group": "equity",
+      "yf_symbol": "SPY",
+      "delta": {"source": "yfinance_approx", "symbol": "SPY"},
+      "futures": {"symbol": "MES", "data_symbol": "ES=F", "tick_size": 0.25, "tick_value": 1.25, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "13874A", "name": "E-MINI S&P 500"}
+    },
+    {
+      "ticker": "QQQ", "name_ko": "나스닥 100", "group": "equity",
+      "yf_symbol": "QQQ",
+      "delta": {"source": "yfinance_approx", "symbol": "QQQ"},
+      "futures": {"symbol": "MNQ", "data_symbol": "NQ=F", "tick_size": 0.25, "tick_value": 0.5, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "209742", "name": "NASDAQ MINI"}
+    },
+    {
+      "ticker": "DIA", "name_ko": "다우존스", "group": "equity",
+      "yf_symbol": "DIA",
+      "delta": {"source": "yfinance_approx", "symbol": "DIA"},
+      "futures": {"symbol": "MYM", "data_symbol": "YM=F", "tick_size": 1.0, "tick_value": 0.5, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "124603", "name": "DJIA x $5"}
+    },
+    {
+      "ticker": "IWM", "name_ko": "러셀 2000", "group": "equity",
+      "yf_symbol": "IWM",
+      "delta": {"source": "yfinance_approx", "symbol": "IWM"},
+      "futures": {"symbol": "M2K", "data_symbol": "RTY=F", "tick_size": 0.1, "tick_value": 0.5, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "239742", "name": "RUSSELL E-MINI"}
+    },
+    {
+      "ticker": "XLE", "name_ko": "에너지 섹터 ETF", "group": "equity",
+      "yf_symbol": "XLE",
+      "delta": {"source": "yfinance_approx", "symbol": "XLE"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "NVDA", "name_ko": "엔비디아", "group": "equity",
+      "yf_symbol": "NVDA",
+      "delta": {"source": "yfinance_approx", "symbol": "NVDA"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "AAPL", "name_ko": "애플", "group": "equity",
+      "yf_symbol": "AAPL",
+      "delta": {"source": "yfinance_approx", "symbol": "AAPL"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "GLD", "name_ko": "금", "group": "commodity",
+      "yf_symbol": "GLD",
+      "delta": {"source": "yfinance_approx", "symbol": "GLD"},
+      "futures": {"symbol": "MGC", "data_symbol": "GC=F", "tick_size": 0.1, "tick_value": 1.0, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "088691", "name": "GOLD"}
+    },
+    {
+      "ticker": "SLV", "name_ko": "은", "group": "commodity",
+      "yf_symbol": "SLV",
+      "delta": {"source": "yfinance_approx", "symbol": "SLV"},
+      "futures": {"symbol": "SIL", "data_symbol": "SI=F", "tick_size": 0.005, "tick_value": 5.0, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "084691", "name": "SILVER"}
+    },
+    {
+      "ticker": "CPER", "name_ko": "구리", "group": "commodity",
+      "yf_symbol": "CPER",
+      "delta": {"source": "yfinance_approx", "symbol": "CPER"},
+      "futures": {"symbol": "MHG", "data_symbol": "HG=F", "tick_size": 0.0005, "tick_value": 1.25, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "085692", "name": "COPPER"}
+    },
+    {
+      "ticker": "USO", "name_ko": "원유", "group": "commodity",
+      "yf_symbol": "USO",
+      "delta": {"source": "yfinance_approx", "symbol": "USO"},
+      "futures": {"symbol": "MCL", "data_symbol": "CL=F", "tick_size": 0.01, "tick_value": 1.0, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "067651", "name": "WTI CRUDE OIL"}
+    },
+    {
+      "ticker": "VNQ", "name_ko": "미국 리츠", "group": "commodity",
+      "yf_symbol": "VNQ",
+      "delta": {"source": "yfinance_approx", "symbol": "VNQ"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "선물 없음"},
+      "cot": {"code": null, "name": null}
+    },
+    {
+      "ticker": "EURUSD", "name_ko": "유로/달러", "group": "fx_crypto",
+      "yf_symbol": "EURUSD=X",
+      "delta": {"source": "yfinance_approx", "symbol": "6E=F", "note": "현물 외환은 거래량이 없어 선물로 대체"},
+      "futures": {"symbol": "M6E", "data_symbol": "6E=F", "tick_size": 0.0001, "tick_value": 1.25, "inverse": false, "scalp_eligible": true},
+      "cot": {"code": "099741", "name": "EURO FX"}
+    },
+    {
+      "ticker": "USDJPY", "name_ko": "달러/엔", "group": "fx_crypto",
+      "yf_symbol": "JPY=X",
+      "delta": {"source": "yfinance_approx", "symbol": "6J=F", "inverse": true, "note": "엔 선물은 엔/달러 호가라 USDJPY와 방향 반대"},
+      "futures": {"symbol": "M6J", "data_symbol": "6J=F", "tick_size": 0.000001, "tick_value": 1.25, "inverse": true, "scalp_eligible": true},
+      "cot": {"code": "097741", "name": "JAPANESE YEN", "inverse": true}
+    },
+    {
+      "ticker": "EEM", "name_ko": "신흥국 증시", "group": "fx_crypto",
+      "yf_symbol": "EEM",
+      "delta": {"source": "yfinance_approx", "symbol": "EEM"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"},
+      "cot": {"code": "244042", "name": "MSCI EM INDEX"}
+    },
+    {
+      "ticker": "BTC", "name_ko": "비트코인", "group": "fx_crypto",
+      "yf_symbol": "BTC-USD",
+      "delta": {"source": "binance", "symbol": "BTCUSDT", "note": "taker buy volume으로 실제 델타"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "프랍 단타 제외 (사용자 결정)"},
+      "cot": {"code": "133741", "name": "BITCOIN"}
+    },
+    {
+      "ticker": "ETH", "name_ko": "이더리움", "group": "fx_crypto",
+      "yf_symbol": "ETH-USD",
+      "delta": {"source": "binance", "symbol": "ETHUSDT", "note": "taker buy volume으로 실제 델타"},
+      "futures": {"symbol": null, "scalp_eligible": false, "reason": "프랍 단타 제외 (사용자 결정)"},
+      "cot": {"code": "146021", "name": "ETHER"}
+    }
+  ]
+}
