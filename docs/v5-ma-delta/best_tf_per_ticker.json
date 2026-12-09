@@ -1,73 +1,26 @@
 {
-  "date": "D2026-12-09",
-  "balance": 50351.16,
-  "max_tickers": 5,
-  "best_tf_per_ticker": {
-    "MCL": {
-      "tf": "2m",
-      "score": 113.9,
-      "entry": 78.31,
-      "sl": 77.81,
-      "tp1": 78.09,
-      "tp2": 78.24,
-      "tp3": 78.61,
-      "side": "LONG",
-      "pnl": null
+  "date": "2026-12-09",
+  "week_of": "2026-12-09",
+  "topN_distinct": [],
+  "best_tf_per_ticker": {},
+  "tf_stats": {
+    "1m": {
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
     },
-    "MNQ": {
-      "tf": "2m",
-      "score": 108.3,
-      "entry": 121.42,
-      "sl": 121.09,
-      "tp1": 121.38,
-      "tp2": 121.68,
-      "tp3": 121.92,
-      "side": "LONG",
-      "pnl": null
+    "2m": {
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
     },
-    "MGC2": {
-      "tf": "2m",
-      "score": 107.6,
-      "entry": 15.37,
-      "sl": 16.13,
-      "tp1": 15.84,
-      "tp2": 15.77,
-      "tp3": 15.22,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "M6J": {
-      "tf": "2m",
-      "score": 107.4,
-      "entry": -0.09,
-      "sl": 0.63,
-      "tp1": 0.28,
-      "tp2": 0.05,
-      "tp3": 0.37,
-      "side": "SHORT",
-      "pnl": null
-    },
-    "MYM2": {
-      "tf": "1m",
-      "score": 107.5,
-      "entry": 28.44,
-      "sl": 27.95,
-      "tp1": 28.19,
-      "tp2": 28.29,
-      "tp3": 28.1,
-      "side": "LONG",
-      "pnl": null
+    "3m": {
+      "trades": 0,
+      "wins": 0,
+      "win_rate": null,
+      "pnl_usd": 0.0
     }
-  },
-  "topN_distinct": [
-    "MCL",
-    "MNQ",
-    "MGC2",
-    "M6J",
-    "MYM2"
-  ],
-  "top2_distinct": [
-    "MCL",
-    "MNQ"
-  ]
+  }
 }

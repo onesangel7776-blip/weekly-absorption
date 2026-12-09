@@ -1,0 +1,52 @@
+name: V5 Scalp Replay (1m/2m/3m) & Telegram
+
+# [2026-12-09] V5 단타 가상매매: 매일 CME 장 마감(17:00 ET) 뒤 그날 1분봉을 재생해 1·2·3분봉 계좌를 갱신한다.
+# 기존 v5-daily.yml / v5-ma-delta-auto.yml(난수 시뮬레이션)은 이 워크플로로 대체되어 정지됨.
+on:
+  schedule:
+    # 월~금 22:20 UTC = 화~토 07:20 KST (겨울 기준 장 마감 20분 뒤)
+    - cron: "20 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install --quiet requests yfinance pandas numpy gspread google-auth
+
+      - name: Replay today's session
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: "-1005958497193"
+          TG_THREAD_ID: "12"
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python v5_replay_sim.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add journal_data_v5.json absorption_v5.json best_tf_per_ticker.json \
+                  docs/journal_data_v5.json docs/absorption_v5.json docs/best_tf_per_ticker.json \
+                  docs/v5-ma-delta/journal_data_v5.json docs/v5-ma-delta/absorption_v5.json docs/v5-ma-delta/best_tf_per_ticker.json \
+                  data/news_calendar_week.json 2>/dev/null || true
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "chore(v5): scalp replay $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 5
+          done
