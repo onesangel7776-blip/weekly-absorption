@@ -1,0 +1,36 @@
+name: V3 Dividend Telegram (10th / 25th / last day)
+
+# [2026-12-10] v-3 배당 투자(가상) 알림 → 텔레그램 토픽 7 (thread 16)
+#   10일: 누적 투자금 + 10/20/30/40년 예상 · 25일: 월급날 응원 · 말일: 이번 달 투자 금액
+# 날짜 판정은 스크립트가 KST 기준으로 한다 (해당 날짜가 아니면 아무것도 보내지 않음).
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 매일 00:30 UTC = 09:30 KST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "날짜와 관계없이 보낼 알림 (10 / 25 / last, 비우면 날짜대로)"
+        required: false
+        default: ""
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet requests
+      - name: Send dividend notice
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: "-1005958497193"
+          TG_THREAD_ID: "16"
+          V3_APPS_SCRIPT_URL: ${{ vars.V3_APPS_SCRIPT_URL || secrets.V3_APPS_SCRIPT_URL }}
+        run: |
+          if [ -n "${{ github.event.inputs.force }}" ]; then
+            python scripts/v3_dividend_notify.py --force "${{ github.event.inputs.force }}"
+          else
+            python scripts/v3_dividend_notify.py
+          fi
