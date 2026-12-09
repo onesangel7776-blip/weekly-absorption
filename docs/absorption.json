@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "updated_at_kst": "2026-12-09T22:03:33.063051+09:00",
+  "updated_at_kst": "2026-12-09T22:12:30.626399+09:00",
   "delta_week_date": "2026-12-04",
   "market_regime": "중립장",
   "market_regime_code": "NEUTRAL_MARKET",
@@ -9,8 +9,8 @@
     "role": "시장 국면(regime) 판단 기준. 매매·선정 대상 아님"
   },
   "dxy": {
-    "price": 104.69,
-    "change_pct": -0.05,
+    "price": 104.62,
+    "change_pct": -0.11,
     "source": "yfinance (DX-Y.NYB)"
   },
   "nasdaq": {
@@ -492,13 +492,13 @@
       "bias": "LONG",
       "breakdown": {
         "cot": 8.52,
-        "floor_ceiling": 8.11,
+        "floor_ceiling": 8.12,
         "news": 6.0,
-        "etf_flow": 3.75,
+        "etf_flow": 3.73,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 1.24
+        "harmonic": 1.31
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -591,19 +591,54 @@
       }
     },
     {
+      "ticker": "USDJPY",
+      "name_ko": "달러/엔",
+      "score": 5.27,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 7.56,
+        "floor_ceiling": 7.6,
+        "news": 5.0,
+        "etf_flow": 4.92,
+        "delta": 3.89,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 4.08
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 097741 JAPANESE YEN",
+        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6J=F CMF 20일",
+        "delta": "yfinance 6J=F 근사 델타 5일",
+        "ichimoku": "yfinance JPY=X 1d",
+        "elliott": "yfinance JPY=X 1d",
+        "harmonic": "yfinance JPY=X 1d",
+        "daily_trend": "yfinance JPY=X 1d"
+      }
+    },
+    {
       "ticker": "ETH",
       "name_ko": "이더리움",
       "score": 5.23,
       "bias": "SHORT",
       "breakdown": {
         "cot": 5.94,
-        "floor_ceiling": 1.47,
+        "floor_ceiling": 1.45,
         "news": 4.0,
-        "etf_flow": 5.52,
+        "etf_flow": 5.56,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 8.95
+        "harmonic": 8.93
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -658,41 +693,6 @@
         "elliott": "yfinance HYG 1d",
         "harmonic": "yfinance HYG 1d",
         "daily_trend": "yfinance HYG 1d"
-      }
-    },
-    {
-      "ticker": "USDJPY",
-      "name_ko": "달러/엔",
-      "score": 5.21,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.56,
-        "floor_ceiling": 7.6,
-        "news": 5.0,
-        "etf_flow": 4.83,
-        "delta": 3.65,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 4.04
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 097741 JAPANESE YEN",
-        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6J=F CMF 20일",
-        "delta": "yfinance 6J=F 근사 델타 5일",
-        "ichimoku": "yfinance JPY=X 1d",
-        "elliott": "yfinance JPY=X 1d",
-        "harmonic": "yfinance JPY=X 1d",
-        "daily_trend": "yfinance JPY=X 1d"
       }
     },
     {
@@ -803,17 +803,17 @@
     {
       "ticker": "EURUSD",
       "name_ko": "유로/달러",
-      "score": 5.15,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
         "cot": 1.85,
-        "floor_ceiling": 9.24,
+        "floor_ceiling": 9.22,
         "news": 5.0,
-        "etf_flow": 4.3,
-        "delta": 8.53,
+        "etf_flow": 4.28,
+        "delta": 8.46,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 3.21
+        "harmonic": 3.01
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -984,13 +984,13 @@
       "bias": "LONG",
       "breakdown": {
         "cot": 8.52,
-        "floor_ceiling": 8.11,
+        "floor_ceiling": 8.12,
         "news": 6.0,
-        "etf_flow": 3.75,
+        "etf_flow": 3.73,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 1.24
+        "harmonic": 1.31
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1120,17 +1120,17 @@
     {
       "ticker": "EURUSD",
       "name_ko": "유로/달러",
-      "score": 5.15,
+      "score": 5.12,
       "bias": "LONG",
       "breakdown": {
         "cot": 1.85,
-        "floor_ceiling": 9.24,
+        "floor_ceiling": 9.22,
         "news": 5.0,
-        "etf_flow": 4.3,
-        "delta": 8.53,
+        "etf_flow": 4.28,
+        "delta": 8.46,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 3.21
+        "harmonic": 3.01
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1435,19 +1435,54 @@
       }
     },
     {
+      "ticker": "USDJPY",
+      "name_ko": "달러/엔",
+      "score": 5.27,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 7.56,
+        "floor_ceiling": 7.6,
+        "news": 5.0,
+        "etf_flow": 4.92,
+        "delta": 3.89,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 4.08
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 097741 JAPANESE YEN",
+        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6J=F CMF 20일",
+        "delta": "yfinance 6J=F 근사 델타 5일",
+        "ichimoku": "yfinance JPY=X 1d",
+        "elliott": "yfinance JPY=X 1d",
+        "harmonic": "yfinance JPY=X 1d",
+        "daily_trend": "yfinance JPY=X 1d"
+      }
+    },
+    {
       "ticker": "ETH",
       "name_ko": "이더리움",
       "score": 5.23,
       "bias": "SHORT",
       "breakdown": {
         "cot": 5.94,
-        "floor_ceiling": 1.47,
+        "floor_ceiling": 1.45,
         "news": 4.0,
-        "etf_flow": 5.52,
+        "etf_flow": 5.56,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 8.95
+        "harmonic": 8.93
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1502,41 +1537,6 @@
         "elliott": "yfinance HYG 1d",
         "harmonic": "yfinance HYG 1d",
         "daily_trend": "yfinance HYG 1d"
-      }
-    },
-    {
-      "ticker": "USDJPY",
-      "name_ko": "달러/엔",
-      "score": 5.21,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.56,
-        "floor_ceiling": 7.6,
-        "news": 5.0,
-        "etf_flow": 4.83,
-        "delta": 3.65,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 4.04
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 097741 JAPANESE YEN",
-        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6J=F CMF 20일",
-        "delta": "yfinance 6J=F 근사 델타 5일",
-        "ichimoku": "yfinance JPY=X 1d",
-        "elliott": "yfinance JPY=X 1d",
-        "harmonic": "yfinance JPY=X 1d",
-        "daily_trend": "yfinance JPY=X 1d"
       }
     },
     {
@@ -1683,7 +1683,7 @@
         "daily_trend": 5.0
       },
       "news_buzz": 10,
-      "delta_raw": 0.6056,
+      "delta_raw": 0.7604,
       "cot_detail": {
         "source": "CFTC 043602 UST 10Y NOTE",
         "report_date": "2026-12-01",
@@ -1696,7 +1696,7 @@
       },
       "etf_flow_detail": {
         "source": "yfinance ZN=F CMF 20일",
-        "raw": 0.4032
+        "raw": 0.405
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1940,7 +1940,7 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 223,
+      "news_buzz": 224,
       "delta_raw": -0.0258,
       "cot_detail": {
         "source": "CFTC 13874A E-MINI S&P 500",
@@ -2006,7 +2006,7 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 176,
+      "news_buzz": 177,
       "delta_raw": -0.0265,
       "cot_detail": {
         "source": "CFTC 209742 NASDAQ MINI",
@@ -2072,7 +2072,7 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 78,
+      "news_buzz": 79,
       "delta_raw": 0.1526,
       "cot_detail": {
         "source": "CFTC 124603 DJIA x $5",
@@ -2138,7 +2138,7 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 67,
+      "news_buzz": 68,
       "delta_raw": -0.0442,
       "cot_detail": {
         "source": "CFTC 239742 RUSSELL E-MINI",
@@ -2692,27 +2692,27 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 52,
-      "raw_score": 5.15,
+      "confidence_pct": 51,
+      "raw_score": 5.12,
       "breakdown": {
         "cot": 1.85,
-        "floor_ceiling": 9.24,
+        "floor_ceiling": 9.22,
         "news": 5.0,
-        "etf_flow": 4.3,
-        "delta": 8.53,
+        "etf_flow": 4.28,
+        "delta": 8.46,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 3.21
+        "harmonic": 3.01
       },
       "breakdown_bullish": {
         "cot": 1.85,
-        "floor_ceiling": 9.24,
+        "floor_ceiling": 9.22,
         "news": 5.0,
-        "etf_flow": 4.3,
-        "delta": 8.53,
+        "etf_flow": 4.28,
+        "delta": 8.46,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 3.21
+        "harmonic": 3.01
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2721,7 +2721,7 @@
         "daily_trend": 2.0
       },
       "news_buzz": 0,
-      "delta_raw": 0.3526,
+      "delta_raw": 0.346,
       "cot_detail": {
         "source": "CFTC 099741 EURO FX",
         "report_date": "2026-12-01",
@@ -2730,11 +2730,11 @@
       },
       "floor_ceiling_detail": {
         "source": "yfinance EURUSD=X 1년 범위 위치",
-        "range_pos_pct": 7.6
+        "range_pos_pct": 7.8
       },
       "etf_flow_detail": {
         "source": "yfinance 6E=F CMF 20일",
-        "raw": -0.056
+        "raw": -0.0572
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2758,27 +2758,27 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 52,
-      "raw_score": 4.79,
+      "confidence_pct": 53,
+      "raw_score": 4.73,
       "breakdown": {
         "cot": 7.56,
         "floor_ceiling": 7.6,
         "news": 5.0,
-        "etf_flow": 4.83,
-        "delta": 3.65,
+        "etf_flow": 4.92,
+        "delta": 3.89,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 4.04
+        "harmonic": 4.08
       },
       "breakdown_bullish": {
         "cot": 2.44,
         "floor_ceiling": 2.4,
         "news": 5.0,
-        "etf_flow": 5.17,
-        "delta": 6.35,
+        "etf_flow": 5.08,
+        "delta": 6.11,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 5.96
+        "harmonic": 5.92
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2787,7 +2787,7 @@
         "daily_trend": 2.0
       },
       "news_buzz": 0,
-      "delta_raw": -0.1353,
+      "delta_raw": -0.1109,
       "cot_detail": {
         "source": "CFTC 097741 JAPANESE YEN",
         "report_date": "2026-12-01",
@@ -2800,7 +2800,7 @@
       },
       "etf_flow_detail": {
         "source": "yfinance 6J=F CMF 20일",
-        "raw": -0.014
+        "raw": -0.0064
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2894,23 +2894,23 @@
       "raw_score": 5.5,
       "breakdown": {
         "cot": 8.52,
-        "floor_ceiling": 8.11,
+        "floor_ceiling": 8.12,
         "news": 6.0,
-        "etf_flow": 3.75,
+        "etf_flow": 3.73,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 1.24
+        "harmonic": 1.31
       },
       "breakdown_bullish": {
         "cot": 8.52,
-        "floor_ceiling": 8.11,
+        "floor_ceiling": 8.12,
         "news": 6.0,
-        "etf_flow": 3.75,
+        "etf_flow": 3.73,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 1.24
+        "harmonic": 1.31
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2928,11 +2928,11 @@
       },
       "floor_ceiling_detail": {
         "source": "yfinance BTC-USD 1년 범위 위치",
-        "range_pos_pct": 18.9
+        "range_pos_pct": 18.8
       },
       "etf_flow_detail": {
         "source": "yfinance BTC-USD CMF 20일",
-        "raw": -0.0998
+        "raw": -0.1013
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2960,23 +2960,23 @@
       "raw_score": 4.77,
       "breakdown": {
         "cot": 5.94,
-        "floor_ceiling": 1.47,
+        "floor_ceiling": 1.45,
         "news": 4.0,
-        "etf_flow": 5.52,
+        "etf_flow": 5.56,
         "delta": 5.0,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 8.95
+        "harmonic": 8.93
       },
       "breakdown_bullish": {
         "cot": 4.06,
-        "floor_ceiling": 8.53,
+        "floor_ceiling": 8.55,
         "news": 6.0,
-        "etf_flow": 4.48,
+        "etf_flow": 4.44,
         "delta": 5.0,
         "ichimoku": 2.0,
         "elliott": 3.0,
-        "harmonic": 1.05
+        "harmonic": 1.07
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2994,11 +2994,11 @@
       },
       "floor_ceiling_detail": {
         "source": "yfinance ETH-USD 1년 범위 위치",
-        "range_pos_pct": 14.7
+        "range_pos_pct": 14.5
       },
       "etf_flow_detail": {
         "source": "yfinance ETH-USD CMF 20일",
-        "raw": -0.0412
+        "raw": -0.045
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
