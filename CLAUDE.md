@@ -39,6 +39,7 @@
 - `daily_pnl.yml` 평일 13:30·21:00, `journal-FINAL-week-ticker-once.yml` 매일 21:00 — v-4 원장 정리 (새 진입 없음)
 - `v5_replay.yml` 평일 22:20 — v-5 리플레이 + 시트 `5_MA_Scalp_Sim` + Telegram (thread 12)
 - `v3_dividend_notify.yml` 매일 00:30 — 10일·25일·말일에만 v-3 Telegram (thread 16)
+- (Actions 아님) v-3 입력 즉시 알림은 Apps Script `doPost`가 직접 보낸다. 토큰은 Apps Script 스크립트 속성 `TG_BOT_TOKEN` (코드에 넣지 말 것). Apps Script를 고치면 붙여 넣은 뒤 [배포 관리]에서 "새 버전"으로 재배포해야 URL이 유지된다.
 - `vps_watchdog.yml` 10분마다 — `bot_status.json` 갱신이 멈추면 Telegram 경보
 - 수동 전용(은퇴): `weekly.yml`(더미 `scoring_engine.py` → `absorption_dummy.json`), `v5-daily.yml`, `v5-ma-delta-auto.yml`
 
