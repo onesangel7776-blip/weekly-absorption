@@ -26,7 +26,8 @@ jobs:
 
       - name: Build regime, breakdown scores, absorption.json & notify Telegram
         env:
-          TG_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # 스윙·감시 워크플로와 같은 TG_BOT_TOKEN을 우선 사용 (없으면 TELEGRAM_BOT_TOKEN)
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT_ID: "-1005958497193"
           TG_THREAD_ID: "10"
           FRED_API_KEY: "${{ secrets.FRED_API_KEY }}"
