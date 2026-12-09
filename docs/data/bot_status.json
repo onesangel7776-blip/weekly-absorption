@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-09T14:12:07Z",
-  "updated_at_kst": "2026-12-09 15:12:07",
-  "btcPrice": 49566.7,
-  "btcChange": "+4.09%",
+  "updated_at": "2026-12-09T14:18:15Z",
+  "updated_at_kst": "2026-12-09 15:18:15",
+  "btcPrice": 49423.5,
+  "btcChange": "+4.01%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1248.14,
-      "avail": 1248.14,
-      "compounding": 124.81,
+      "total": 1247.52,
+      "avail": 1124.56,
+      "compounding": 124.75,
       "realizedPnl": -9.64,
       "realizedPct": "-0.77%",
       "winText": "오늘 7승 13패 · 승률 35%",
-      "chartCum": "-3.30% (-$42.57)",
+      "chartCum": "-3.35% (-$43.19)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -30,8 +30,8 @@
         },
         {
           "date": "12-09",
-          "bal": 1248.14,
-          "pct": -3.3
+          "bal": 1247.52,
+          "pct": -3.35
         }
       ]
     },
@@ -59,12 +59,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.025 BTC",
+    "unrealized": "+$0.02",
     "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "entryBeText": "진입 49,424.2 · SL 49,720.7",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -120,8 +120,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "수렴/혼조",
-        "ok": false
+        "val": "역배열 유지",
+        "ok": true
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -130,7 +130,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.88x 통과",
+        "val": "2.85x 통과",
         "ok": true
       },
       {
@@ -141,6 +141,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "15:18:15",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.025 BTC @ 49424.2 (SL 49720.7 / TP1 49028.8)"
+    },
     {
       "time": "13:26:31",
       "type": "clean",
@@ -210,11 +215,6 @@
       "time": "03:32:12",
       "type": "info",
       "msg": "[TP1_FALLBACK] Closed 0.013 @ 47131.1"
-    },
-    {
-      "time": "21:46:12",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.027 BTC @ 47562.7 (SL 47848.1 / TP1 47182.2)"
     }
   ]
 }
