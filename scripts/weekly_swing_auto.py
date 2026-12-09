@@ -179,7 +179,10 @@ def main():
     tg_events = []
 
     # 1. 기존 OPEN 포지션 일 1회 SL / TP / 금요일 마감 점검
-    is_friday = (weekday_kst == 4)
+    # [2026-12-10] 관리 실행은 화~토 07:30 KST이고 직전 미국장 일봉을 본다.
+    # 금요일 미국장 일봉은 토요일 07:30 KST 실행에서 확인되므로 주간 종료 판정은 토요일(5)에 한다.
+    # (예전에는 금요일 KST 실행 = 목요일 일봉에서 청산해 금요일 장을 확인하지 못했다.)
+    is_week_end = (weekday_kst == 5)
     for pos in ledger:
         if str(pos.get("status", "")).upper() != "OPEN":
             continue
@@ -218,9 +221,12 @@ def main():
                 hit_type = "익절(TP)"
                 exit_px = tp
 
-        if hit_type is None and is_friday:
-            hit_type = "주간종료(금)"
-            exit_px = cl
+        # 금요일 장 마감까지 손절·익절에 닿지 않은 잔여 티커는 손절 처리 (작업지시서 v-4, 사용자 확인 2026-12-10)
+        # 지난 주차 포지션이 실행 누락 등으로 남아 있어도 같은 방식으로 정리한다.
+        stale_week = str(pos.get("week", "")) and str(pos.get("week", "")) < week_key
+        if hit_type is None and (is_week_end or stale_week):
+            hit_type = "손절(SL·금요일 종료)"
+            exit_px = sl
 
         if hit_type is not None and exit_px is not None:
             pnl_u = calc_pnl_usd(side, entry, exit_px)
