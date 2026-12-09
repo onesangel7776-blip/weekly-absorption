@@ -3,7 +3,7 @@
 
 ## 구조
 - 자동: GitHub Actions 일요일 21:00 KST (cron 0 12 * * 0 UTC) -> absorption.json -> docs/index.html + Discord
-- 수동: mcp_server.py -> "SLV 왜 9.5점이야?" 4레이어 분해
+- 수동: mcp_server.py -> "TLT 왜 6.5점이야?" 6개 기준 점수 분해 (`--all`이면 21티커 순위)
 
 ## 오늘 해야할 3개 (30분 컷)
 1. FRED 키 발급: https://fred.stlouisfed.org -> My Account -> API Keys -> 발급 -> GitHub Secrets에 FRED_API_KEY 등록
