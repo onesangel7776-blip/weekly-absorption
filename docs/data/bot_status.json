@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-09T08:26:08Z",
-  "updated_at_kst": "2026-12-09 09:26:08",
-  "btcPrice": 48028.2,
-  "btcChange": "+1.18%",
+  "updated_at": "2026-12-09T08:27:13Z",
+  "updated_at_kst": "2026-12-09 09:27:13",
+  "btcPrice": 48013.2,
+  "btcChange": "+1.21%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1274.82,
-      "avail": 1274.82,
-      "compounding": 127.48,
+      "total": 1274.17,
+      "avail": 1145.17,
+      "compounding": 127.42,
       "realizedPnl": 5.5,
       "realizedPct": "+0.43%",
       "winText": "오늘 7승 3패 · 승률 70%",
-      "chartCum": "-1.23% (-$15.89)",
+      "chartCum": "-1.28% (-$16.54)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -30,8 +30,8 @@
         },
         {
           "date": "12-09",
-          "bal": 1274.82,
-          "pct": -1.23
+          "bal": 1274.17,
+          "pct": -1.28
         }
       ]
     },
@@ -59,12 +59,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.027 BTC",
+    "unrealized": "-$0.01",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 48,012.9 · SL 48,301.0",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -130,7 +130,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.12x 통과",
+        "val": "1.22x 통과",
         "ok": true
       },
       {
@@ -141,6 +141,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "09:27:12",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.027 BTC @ 48012.9 (SL 48301.0 / TP1 47628.8)"
+    },
     {
       "time": "08:02:20",
       "type": "clean",
@@ -210,11 +215,6 @@
       "time": "16:13:08",
       "type": "tp",
       "msg": "[TP2_EXIT] Closed 0.007 (rem 0.007)"
-    },
-    {
-      "time": "15:34:10",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 47577.5 (qty 0.014)"
     }
   ]
 }
