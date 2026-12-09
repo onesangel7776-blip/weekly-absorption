@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-1 유로봇 다중 프랍 관제 (TakeProfit · MFFU · TradeDay · Tradeify) | H_G</title>
+  <title>V-1 유로봇 다중 프랍 관제 (TradeDay · MFFU · TakeProfit · Tradeify) | H_G</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -181,7 +181,7 @@
     <header>
       <div class="title-group">
         <h1>V-1 유로봇 다중 프랍 관제 · H_G-2Bot-M6E-V1.0</h1>
-        <p>Quantower 1.145.11 All-in-One · Rithmic 3사(TakeProfit · TradeDay · Tradeify) + dxFeed 1사(MFFU) · 50K 확장(최대 15계정)</p>
+        <p>Quantower 1.145.11 All-in-One · Rithmic 3사(TradeDay · TakeProfit · Tradeify) + dxFeed 1사(MFFU) · 50K 확장(최대 15계정)</p>
       </div>
       <div class="badge-row">
         <span class="badge live" id="statusBadge">실시간 · M6E</span>
@@ -215,9 +215,9 @@
     <div class="filter-bar">
       <div class="tabs" id="firmTabs">
         <button class="tab-btn active" data-firm="ALL">전체 합산 (4개사)</button>
-        <button class="tab-btn" data-firm="TPT">1. TakeProfit (Rithmic)</button>
+        <button class="tab-btn" data-firm="TRADEDAY">1. TradeDay (Rithmic)</button>
         <button class="tab-btn" data-firm="MFFU">2. MFFU (dxFeed)</button>
-        <button class="tab-btn" data-firm="TRADEDAY">3. TradeDay (Rithmic)</button>
+        <button class="tab-btn" data-firm="TPT">3. TakeProfit (Rithmic)</button>
         <button class="tab-btn" data-firm="TRADEIFY">4. Tradeify (Rithmic)</button>
       </div>
       <div class="nav-links">
@@ -251,8 +251,12 @@
     function normalizeFirmDisplayName(firmId, firmName) {
       const idUpper = String(firmId || "").toUpperCase();
       const nameStr = String(firmName || "");
+      if (idUpper === "TRADEDAY") {
+        return nameStr ? nameStr.replace(/^3\.\s*TradeDay/i, "1. TradeDay") : "1. TradeDay (Rithmic)";
+      }
       if (idUpper === "TPT" || /\bTPT\b/i.test(nameStr)) {
-        return nameStr ? nameStr.replace(/\bTPT\b/gi, "TakeProfit") : "1. TakeProfit (Rithmic)";
+        const replaced = nameStr.replace(/^1\.\s*(TakeProfit|TPT)/i, "3. TakeProfit").replace(/\bTPT\b/gi, "TakeProfit");
+        return replaced || "3. TakeProfit (Rithmic)";
       }
       return nameStr || firmId || "프랍사";
     }
