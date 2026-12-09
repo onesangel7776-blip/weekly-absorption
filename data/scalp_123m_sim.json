@@ -1,128 +1,30 @@
 {
-  "date": "2026-12-07",
-  "updated_at_kst": "2026-12-07T21:08:18.988546+09:00",
+  "date": "2026-12-09",
+  "updated_at_kst": "2026-12-09T22:03:33.063051+09:00",
   "selected_tickers": [
-    "UNG",
-    "SLV",
-    "TLT"
+    "TLT",
+    "US10Y",
+    "NVDA",
+    "XLE"
   ],
-  "data": {
-    "UNG": {
-      "yf_symbol": "UNG",
-      "tf_1m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 9.995,
-        "high": 10.01,
-        "low": 9.995,
-        "close": 10.01,
-        "prev_close": 9.995,
-        "volume": 149546.0,
-        "bars_count": 380
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 9.995,
-        "high": 10.01,
-        "low": 9.995,
-        "close": 10.01,
-        "prev_close": 9.995,
-        "volume": 149546.0,
-        "bars_count": 194
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-04 15:57:00-05:00",
-        "open": 9.99,
-        "high": 10.01,
-        "low": 9.99,
-        "close": 10.01,
-        "prev_close": 9.995,
-        "volume": 158447.0,
-        "bars_count": 130
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 10.0,
-        "daily_trend": 5.0
-      }
+  "scalp_targets": [],
+  "scalp_skipped": [
+    {
+      "ticker": "TLT",
+      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
     },
-    "SLV": {
-      "yf_symbol": "SLV",
-      "tf_1m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 41.72,
-        "high": 41.76,
-        "low": 41.72,
-        "close": 41.725,
-        "prev_close": 41.725,
-        "volume": 219349.0,
-        "bars_count": 389
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 41.72,
-        "high": 41.76,
-        "low": 41.72,
-        "close": 41.725,
-        "prev_close": 41.725,
-        "volume": 219349.0,
-        "bars_count": 195
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-04 15:57:00-05:00",
-        "open": 41.72,
-        "high": 41.76,
-        "low": 41.71,
-        "close": 41.725,
-        "prev_close": 41.715,
-        "volume": 297678.0,
-        "bars_count": 130
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 9.5,
-        "short_structure": 3.2,
-        "daily_trend": 5.0
-      }
+    {
+      "ticker": "US10Y",
+      "reason": "프랍 단타 제외 (사용자 결정)"
     },
-    "TLT": {
-      "yf_symbol": "TLT",
-      "tf_1m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 80.475,
-        "high": 80.5,
-        "low": 80.47,
-        "close": 80.495,
-        "prev_close": 80.48,
-        "volume": 194290.0,
-        "bars_count": 389
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-04 15:58:00-05:00",
-        "open": 80.475,
-        "high": 80.5,
-        "low": 80.47,
-        "close": 80.495,
-        "prev_close": 80.48,
-        "volume": 194290.0,
-        "bars_count": 195
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-04 15:57:00-05:00",
-        "open": 80.485,
-        "high": 80.5,
-        "low": 80.47,
-        "close": 80.495,
-        "prev_close": 80.485,
-        "volume": 377210.0,
-        "bars_count": 130
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": 4.8,
-        "short_structure": 3.32,
-        "daily_trend": 2.0
-      }
+    {
+      "ticker": "NVDA",
+      "reason": "선물 없음"
+    },
+    {
+      "ticker": "XLE",
+      "reason": "선물 없음"
     }
-  }
+  ],
+  "data": {}
 }
