@@ -88,6 +88,21 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 .foot-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#7a90a8;flex-wrap:wrap;padding-top:4px;border-top:1px solid #121f30}
 .footer{padding:14px;color:#5c7085;font-size:11px;border-top:1px solid #121d2b;margin-top:24px;text-align:center}
 .loading{padding:40px;text-align:center;color:#788da3}
+
+/* [2026-12-09] 모듈 이동 바 + 선정 기준 안내 */
+.module-nav{padding:9px 18px;background:#070b12;border-bottom:1px solid #162234;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.module-nav .nav-label{font-size:10px;font-weight:900;color:#5f7590;margin-right:4px;letter-spacing:0.5px}
+.module-nav a{color:#a8c8e8;text-decoration:none;background:#0e1726;border:1px solid #1f3148;border-radius:7px;padding:5px 11px;font-size:11px;font-weight:800;transition:0.15s}
+.module-nav a:hover{border-color:#4c9eff;color:#fff}
+.module-nav a small{color:#6f87a3;font-weight:700;margin-left:4px}
+.criteria{background:#0a111c;border:1px solid #1d2d44;border-radius:9px;padding:10px 14px;margin:4px 0 6px 0;display:flex;flex-direction:column;gap:7px}
+.criteria-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:11px;color:#9ab0c7}
+.criteria-row .c-title{font-weight:900;color:#e8f0fa;margin-right:2px}
+.criteria-row .c-chip{background:#080e17;border:1px solid #172538;border-radius:5px;padding:2px 8px}
+.criteria-row .c-chip b{color:#66b2ff}
+.criteria-row .c-flow{color:#4c6582}
+.criteria-row .c-scalp{color:#ff9e9e;font-weight:800}
+.criteria-row .c-skip{color:#7a90a8}
 </style>
 </head>
 <body>
@@ -101,6 +116,17 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
 
 <div class="regime-strip" id="regimeStrip"></div>
 
+<nav class="module-nav">
+  <span class="nav-label">모듈</span>
+  <a href="./v1-euro/">v-1 유로봇<small>프랍 3곳</small></a>
+  <a href="./v2-binance/">v-2 바이낸스<small>이평 자동봇</small></a>
+  <a href="./journal.html">v-4 주간 스윙<small>가상 4티커</small></a>
+  <a href="./v5-ma-delta/">v-5 단타<small>1·2·3분봉 가상</small></a>
+  <a href="./v5-ma-delta/entry.html">v-5 진입 메모</a>
+  <a href="./v3-dividend/">v-3 배당 투자<small>나·아들·딸</small></a>
+  <a href="./infra.html">인프라</a>
+</nav>
+
 <div class="wrap">
   <div class="mode-bar-wrap">
     <div class="mode-switch">
@@ -109,6 +135,7 @@ body{background:#06090f;color:#d0dae5;font-family:Pretendard,-apple-system,Blink
     </div>
   </div>
 
+  <div class="criteria" id="criteria"></div>
   <div id="content"><div class="loading">실제 데이터 로딩 중...</div></div>
   <div class="footer" id="footer">COMMAND CENTER - 21 TICKERS SCORE BREAKDOWN</div>
 </div>
@@ -558,8 +585,32 @@ function renderCard(t, mode, isPicked) {
   `;
 }
 
+/* [2026-12-09] 선정 기준(6개)과 주간 4개 → 스윙/단타 동선 안내 */
+function renderCriteria(data) {
+  const el = document.getElementById('criteria');
+  if (!el) return;
+  const w = data.weights || {};
+  const pct = k => (w[k] !== undefined ? Math.round(w[k] * 100) + '%' : '-');
+  const chips = [
+    ['COT 보고서', 'cot'], ['ETF 세력', 'etf_flow'], ['델타', 'delta'],
+    ['뉴스', 'news'], ['엘파·일목·하모닉', 'tech'], ['천장/바닥', 'floor_ceiling']
+  ].map(([label, key]) => `<span class="c-chip">${label} <b>${pct(key)}</b></span>`).join('');
+  const sel = (data.selected || []).map(x => `${x.ticker}(${x.bias === 'SHORT' ? '숏' : '롱'})`).join(', ') || '-';
+  const scalp = (data.scalp_targets || []).map(x => `${x.ticker}→${x.futures}`).join(', ') || '없음';
+  const skip = (data.scalp_skipped || []).map(x => x.ticker).join(', ') || '없음';
+  el.innerHTML = `
+    <div class="criteria-row"><span class="c-title">선정 기준</span>${chips}
+      <span class="c-flow">· 기준 지표 DXY(시장 국면: ${data.market_regime || '-'})</span></div>
+    <div class="criteria-row"><span class="c-title">주간 4개 티커</span>${sel}
+      <span class="c-flow">→</span><a href="./journal.html" style="color:#4cffb0;font-weight:800;text-decoration:none">v-4 주간 스윙 (4개 전부)</a>
+      <span class="c-flow">→</span><a href="./v5-ma-delta/" style="color:#ff9e9e;font-weight:800;text-decoration:none">v-5 단타 (선물 있는 티커만)</a></div>
+    <div class="criteria-row"><span class="c-title">단타 대상</span><span class="c-scalp">${scalp}</span>
+      <span class="c-skip">· 단타 제외(선물 없음): ${skip}</span></div>`;
+}
+
 function render(data) {
   currentData = data;
+  renderCriteria(data);
   const isKo = lang === 'ko';
   const dateStr = data.date || '--';
   const regimeInfo = classifyMarket(null, data.market_regime);
