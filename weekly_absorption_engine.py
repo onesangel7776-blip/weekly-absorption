@@ -107,25 +107,45 @@ def has_volume(df, rows=20):
 
 # ---------------------------------------------------------------- 매크로 (DXY·나스닥)
 
+# DXY 공식 산식 (ICE): 50.14348112 × EURUSD^-0.576 × USDJPY^0.136 × GBPUSD^-0.119
+#                       × USDCAD^0.091 × USDSEK^0.042 × USDCHF^0.036
+DXY_FORMULA = (("EURUSD=X", -0.576), ("JPY=X", 0.136), ("GBPUSD=X", -0.119),
+               ("CAD=X", 0.091), ("SEK=X", 0.042), ("CHF=X", 0.036))
+
+
+def dxy_from_fx():
+    """6개 통화 환율로 DXY를 직접 계산 (최근 2일)."""
+    closes = []
+    for sym, _ in DXY_FORMULA:
+        df = history(sym, "1mo")
+        if df is None or len(df) < 2:
+            return None
+        closes.append([float(df["Close"].iloc[-2]), float(df["Close"].iloc[-1])])
+    vals = []
+    for i in range(2):
+        v = 50.14348112
+        for (_, w), c in zip(DXY_FORMULA, closes):
+            v *= c[i] ** w
+        vals.append(v)
+    return vals[0], vals[1]
+
+
 def fetch_dxy(symbol):
-    df = history(symbol, "1mo")
-    if df is not None and len(df) >= 2:
-        last_px, prev_px = float(df["Close"].iloc[-1]), float(df["Close"].iloc[-2])
-        chg = round((last_px - prev_px) / prev_px * 100, 2) if prev_px else 0.0
-        return round(last_px, 2), chg, f"yfinance ({symbol})"
-    key = os.getenv("FRED_API_KEY", "").strip()
-    if key:
-        try:
-            url = ("https://api.stlouisfed.org/fred/series/observations"
-                   f"?series_id=DTWEXBGS&api_key={key}&file_type=json&sort_order=desc&limit=2")
-            obs = [x for x in requests.get(url, timeout=10).json().get("observations", [])
-                   if x.get("value") not in (None, ".", "")]
-            if len(obs) >= 2:
-                last_px, prev_px = float(obs[0]["value"]), float(obs[1]["value"])
-                chg = round((last_px - prev_px) / prev_px * 100, 2) if prev_px else 0.0
-                return round(last_px, 2), chg, "FRED (DTWEXBGS)"
-        except Exception:
-            pass
+    """DXY 현물 조회 → 실패하면 6개 통화 환율로 계산.
+    FRED DTWEXBGS(광의 달러지수, 약 120대)는 DXY(약 100대)와 다른 지수라서
+    국면 기준값(101.5 / 106)에 쓰면 항상 '하락장'으로 잘못 나온다. 대체값으로 쓰지 않는다."""
+    for attempt in range(2):
+        _HIST.pop((symbol, "1mo"), None)
+        df = history(symbol, "1mo")
+        if df is not None and len(df) >= 2:
+            last_px, prev_px = float(df["Close"].iloc[-1]), float(df["Close"].iloc[-2])
+            chg = round((last_px - prev_px) / prev_px * 100, 2) if prev_px else 0.0
+            return round(last_px, 2), chg, f"yfinance ({symbol})"
+        time.sleep(3)
+    fx = dxy_from_fx()
+    if fx:
+        prev_px, last_px = fx
+        return round(last_px, 2), round((last_px - prev_px) / prev_px * 100, 2), "환율 6종 계산 (DXY 산식)"
     return None, 0.0, "unavailable"
 
 

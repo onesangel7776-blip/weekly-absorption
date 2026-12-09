@@ -47,36 +47,38 @@ jobs:
                   return default
 
           def fetch_dxy():
-              try:
-                  import yfinance as yf
-                  hist = yf.Ticker("DX-Y.NYB").history(period="10d")
-                  if hist is not None and len(hist) >= 2:
-                      closes = [float(x) for x in hist["Close"].dropna().tolist()]
-                      if len(closes) >= 2:
-                          last_px = round(closes[-1], 2)
-                          prev_px = closes[-2]
-                          chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
-                          return last_px, chg_pct, "yfinance (DX-Y.NYB)"
-              except Exception:
-                  pass
+              # [2026-12-09] DXY 현물 조회 → 실패하면 6개 통화 환율로 DXY 산식 계산.
+              # FRED DTWEXBGS(광의 달러지수, 약 120대)는 DXY와 다른 지수라 국면 기준값에 맞지 않아 사용하지 않는다.
+              # 모두 실패하면 None → 기존 값 유지.
+              import time
+              import yfinance as yf
 
-              fred_key = os.getenv("FRED_API_KEY", "").strip()
-              if fred_key:
+              def last2(sym):
+                  hist = yf.Ticker(sym).history(period="10d")
+                  closes = [float(x) for x in hist["Close"].dropna().tolist()] if hist is not None else []
+                  return closes[-2:] if len(closes) >= 2 else None
+
+              for _ in range(2):
                   try:
-                      url = (
-                          f"https://api.stlouisfed.org/fred/series/observations"
-                          f"?series_id=DTWEXBGS&api_key={fred_key}&file_type=json&sort_order=desc&limit=2"
-                      )
-                      r = requests.get(url, timeout=10).json()
-                      obs = [x for x in r.get("observations", []) if x.get("value") not in (None, ".", "")]
-                      if len(obs) >= 2:
-                          last_px = round(float(obs[0]["value"]), 2)
-                          prev_px = float(obs[1]["value"])
-                          chg_pct = round(((last_px - prev_px) / prev_px) * 100, 2) if prev_px else 0.0
-                          return last_px, chg_pct, "FRED (DTWEXBGS)"
+                      c = last2("DX-Y.NYB")
+                      if c:
+                          return round(c[1], 2), round((c[1] - c[0]) / c[0] * 100, 2), "yfinance (DX-Y.NYB)"
                   except Exception:
                       pass
-
+                  time.sleep(3)
+              try:
+                  formula = [("EURUSD=X", -0.576), ("JPY=X", 0.136), ("GBPUSD=X", -0.119),
+                             ("CAD=X", 0.091), ("SEK=X", 0.042), ("CHF=X", 0.036)]
+                  prev_v, last_v = 50.14348112, 50.14348112
+                  for sym, w in formula:
+                      c = last2(sym)
+                      if not c:
+                          raise ValueError(sym)
+                      prev_v *= c[0] ** w
+                      last_v *= c[1] ** w
+                  return round(last_v, 2), round((last_v - prev_v) / prev_v * 100, 2), "환율 6종 계산 (DXY 산식)"
+              except Exception:
+                  pass
               return None, None, None
 
           def fetch_nasdaq():
