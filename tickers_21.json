@@ -19,9 +19,9 @@
     {
       "ticker": "US10Y", "name_ko": "미 10년물 국채금리", "group": "rates",
       "yf_symbol": "^TNX",
-      "delta": {"source": "yfinance_approx", "symbol": "ZN=F", "note": "금리지수는 거래량이 없어 10년물 국채선물로 대체"},
+      "delta": {"source": "yfinance_approx", "symbol": "ZN=F", "inverse": true, "note": "금리지수는 거래량이 없어 10년물 국채선물로 대체. 국채선물 가격과 금리는 반대로 움직임"},
       "futures": {"symbol": null, "scalp_eligible": false, "reason": "프랍 단타 제외 (사용자 결정)"},
-      "cot": {"code": "043602", "name": "UST 10Y NOTE"}
+      "cot": {"code": "043602", "name": "UST 10Y NOTE", "inverse": true}
     },
     {
       "ticker": "TLT", "name_ko": "미 장기국채 ETF", "group": "rates",
