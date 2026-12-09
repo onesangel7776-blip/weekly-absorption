@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-09T19:35:09Z",
-  "updated_at_kst": "2026-12-09 20:35:09",
-  "btcPrice": 49592.2,
-  "btcChange": "+4.63%",
+  "updated_at": "2026-12-09T19:39:10Z",
+  "updated_at_kst": "2026-12-09 20:39:10",
+  "btcPrice": 49824.9,
+  "btcChange": "+4.19%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1235.4,
-      "avail": 1175.84,
-      "compounding": 123.54,
-      "realizedPnl": -36.51,
-      "realizedPct": "-2.87%",
-      "winText": "오늘 8승 17패 · 승률 32%",
-      "chartCum": "-13.62% (-$194.73)",
+      "total": 1235.17,
+      "avail": 1235.17,
+      "compounding": 123.52,
+      "realizedPnl": -28.72,
+      "realizedPct": "-2.27%",
+      "winText": "오늘 9승 16패 · 승률 36%",
+      "chartCum": "-13.63% (-$194.96)",
       "chartSeries": [
         {
           "date": "12-03",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-09",
-          "bal": 1235.4,
-          "pct": -13.62
+          "bal": 1235.17,
+          "pct": -13.63
         }
       ]
     },
@@ -79,16 +79,16 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
-    "qty": "0.012 BTC",
-    "unrealized": "+$3.53",
+    "active": false,
+    "side": "FLAT (대기중)",
+    "qty": "0.000 BTC",
+    "unrealized": "$0.00",
     "unrealizedPositive": true,
-    "entryBeText": "진입 49,886.5 · BE 49,861.6",
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
-        "label": "TP1 완료 (BE)",
-        "done": true
+        "label": "TP1 +8% 대기",
+        "done": false
       },
       {
         "label": "TP2 전환선 대기",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.42x 통과",
+        "val": "2.25x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "20:39:07",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 49824.9"
+    },
     {
       "time": "20:24:39",
       "type": "info",
