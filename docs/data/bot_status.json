@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T23:47:05Z",
-  "updated_at_kst": "2026-12-11 00:47:05",
-  "btcPrice": 47002.1,
-  "btcChange": "-7.03%",
+  "updated_at": "2026-12-10T23:56:16Z",
+  "updated_at_kst": "2026-12-11 00:56:16",
+  "btcPrice": 46868.9,
+  "btcChange": "-7.04%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1252.83,
-      "avail": 1252.83,
-      "compounding": 125.28,
+      "total": 1252.19,
+      "avail": 1126.3,
+      "compounding": 125.22,
       "realizedPnl": 22.55,
       "realizedPct": "+1.83%",
       "winText": "오늘 14승 1패 · 승률 93%",
-      "chartCum": "-6.88% (-$92.56)",
+      "chartCum": "-6.93% (-$93.20)",
       "chartSeries": [
         {
           "date": "12-05",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-11",
-          "bal": 1252.83,
-          "pct": -6.88
+          "bal": 1252.19,
+          "pct": -6.93
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.027 BTC",
+    "unrealized": "-$0.18",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 46,862.1 · SL 47,143.3",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.09x 통과",
+        "val": "3.23x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "00:56:15",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.027 BTC @ 46862.1 (SL 47143.3 / TP1 46487.2)"
+    },
     {
       "time": "00:15:11",
       "type": "clean",
@@ -230,11 +235,6 @@
       "time": "15:49:15",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.026 BTC @ 48052.2 (SL 48340.5 / TP1 47667.8)"
-    },
-    {
-      "time": "15:03:54",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 48190.9"
     }
   ]
 }
