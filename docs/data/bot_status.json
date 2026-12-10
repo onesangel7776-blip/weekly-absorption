@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T16:22:07Z",
-  "updated_at_kst": "2026-12-10 17:22:07",
-  "btcPrice": 47578.1,
-  "btcChange": "-5.87%",
+  "updated_at": "2026-12-10T16:33:08Z",
+  "updated_at_kst": "2026-12-10 17:33:08",
+  "btcPrice": 47596.7,
+  "btcChange": "-6.23%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1242.48,
-      "avail": 1208.9,
-      "compounding": 124.25,
-      "realizedPnl": 8.86,
-      "realizedPct": "+0.72%",
-      "winText": "오늘 14승 4패 · 승률 78%",
-      "chartCum": "-12.61% (-$179.27)",
+      "total": 1245.47,
+      "avail": 1245.47,
+      "compounding": 124.55,
+      "realizedPnl": 12.01,
+      "realizedPct": "+0.97%",
+      "winText": "오늘 15승 4패 · 승률 79%",
+      "chartCum": "-12.40% (-$176.28)",
       "chartSeries": [
         {
           "date": "12-04",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-10",
-          "bal": 1242.48,
-          "pct": -12.61
+          "bal": 1245.47,
+          "pct": -12.4
         }
       ]
     },
@@ -81,8 +81,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.007 BTC",
-    "unrealized": "+$3.32",
+    "qty": "0.000 BTC",
+    "unrealized": "+$0.00",
     "unrealizedPositive": true,
     "entryBeText": "진입 48,052.2 · BE 48,028.2",
     "tpSteps": [
@@ -95,8 +95,8 @@
         "done": true
       },
       {
-        "label": "TP3 구름대 대기",
-        "done": false
+        "label": "TP3 구름대 완료",
+        "done": true
       }
     ]
   },
@@ -145,12 +145,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 상단 돌파",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.45x 미달",
+        "val": "0.64x 미달",
         "ok": false
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "17:33:05",
+      "type": "tp",
+      "msg": "[TP3_EXIT] Closed remaining 0.007"
+    },
     {
       "time": "16:19:04",
       "type": "tp",
