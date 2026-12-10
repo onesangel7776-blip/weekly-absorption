@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T13:34:09Z",
-  "updated_at_kst": "2026-12-10 14:34:09",
-  "btcPrice": 48095.2,
-  "btcChange": "-3.00%",
+  "updated_at": "2026-12-10T13:42:15Z",
+  "updated_at_kst": "2026-12-10 14:42:15",
+  "btcPrice": 47905.6,
+  "btcChange": "-3.69%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1245.66,
-      "avail": 1245.66,
-      "compounding": 124.57,
+      "total": 1245.04,
+      "avail": 1121.0,
+      "compounding": 124.5,
       "realizedPnl": 2.44,
       "realizedPct": "+0.20%",
       "winText": "오늘 10승 4패 · 승률 71%",
-      "chartCum": "-12.39% (-$176.09)",
+      "chartCum": "-12.43% (-$176.71)",
       "chartSeries": [
         {
           "date": "12-04",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-10",
-          "bal": 1245.66,
-          "pct": -12.39
+          "bal": 1245.04,
+          "pct": -12.43
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.026 BTC",
+    "unrealized": "+$1.07",
     "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "entryBeText": "진입 47,946.7 · SL 48,234.4",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -145,12 +145,12 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 하단 이탈",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.59x 통과",
+        "val": "1.26x 통과",
         "ok": true
       },
       {
@@ -160,5 +160,11 @@
       }
     ]
   },
-  "logs": []
+  "logs": [
+    {
+      "time": "14:42:14",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.026 BTC @ 47946.7 (SL 48234.4 / TP1 47563.1)"
+    }
+  ]
 }
