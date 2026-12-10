@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-09T19:39:10Z",
-  "updated_at_kst": "2026-12-09 20:39:10",
-  "btcPrice": 49824.9,
-  "btcChange": "+4.19%",
+  "updated_at": "2026-12-10T04:51:17Z",
+  "updated_at_kst": "2026-12-10 05:51:17",
+  "btcPrice": 48952.5,
+  "btcChange": "+3.00%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,45 +13,45 @@
       "total": 1235.17,
       "avail": 1235.17,
       "compounding": 123.52,
-      "realizedPnl": -28.72,
-      "realizedPct": "-2.27%",
-      "winText": "오늘 9승 16패 · 승률 36%",
-      "chartCum": "-13.63% (-$194.96)",
+      "realizedPnl": -39.8,
+      "realizedPct": "-3.12%",
+      "winText": "오늘 5승 16패 · 승률 24%",
+      "chartCum": "-13.12% (-$186.58)",
       "chartSeries": [
-        {
-          "date": "12-03",
-          "bal": 1430.13,
-          "pct": 0.0
-        },
         {
           "date": "12-04",
           "bal": 1421.75,
-          "pct": -0.59
+          "pct": 0.0
         },
         {
           "date": "12-05",
           "bal": 1345.39,
-          "pct": -5.93
+          "pct": -5.37
         },
         {
           "date": "12-06",
           "bal": 1316.41,
-          "pct": -7.95
+          "pct": -7.41
         },
         {
           "date": "12-07",
           "bal": 1290.71,
-          "pct": -9.75
+          "pct": -9.22
         },
         {
           "date": "12-08",
           "bal": 1273.39,
-          "pct": -10.96
+          "pct": -10.44
         },
         {
           "date": "12-09",
           "bal": 1235.17,
-          "pct": -13.63
+          "pct": -13.12
+        },
+        {
+          "date": "12-10",
+          "bal": 1235.17,
+          "pct": -13.12
         }
       ]
     },
@@ -108,26 +108,26 @@
     "elliott": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEARISH 22 major swings (LL+LH)"
+      "desc": "BEARISH 23 major swings (LL+LH)"
     },
     "harmonic": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEAR CONT (L-H-L, retrace=0.30)"
+      "desc": "BEAR CONT (L-H-L, retrace=0.45)"
     },
     "ichi": {
       "vote": "-1",
       "type": "bear",
-      "desc": "4/4: FwdCld=S,TK=S,Tenkan=S,Chikou=S"
+      "desc": "3/4: FwdCld=S,TK=S,Tenkan=B,Chikou=S"
     }
   },
   "srMap": {
     "blocked": false,
     "badge": "S/R 가드: 안전 (돌파 구간)",
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
-    "cloudBot": "$77,056.8",
-    "cloudTop": "$79,165.8",
-    "kijun": "$56,143.9"
+    "cloudBot": "$75,165.3",
+    "cloudTop": "$77,349.3",
+    "kijun": "$54,608.4"
   },
   "m1Filters": {
     "statusText": "시그널 대기중",
@@ -145,13 +145,13 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
+        "val": "구름 상단 돌파",
         "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.25x 통과",
-        "ok": true
+        "val": "0.83x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
@@ -160,41 +160,5 @@
       }
     ]
   },
-  "logs": [
-    {
-      "time": "20:39:07",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 49824.9"
-    },
-    {
-      "time": "20:24:39",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 49861.6 (qty 0.012)"
-    },
-    {
-      "time": "20:24:26",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.012 -> BE move"
-    },
-    {
-      "time": "20:24:23",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.013 @ 49439.3"
-    },
-    {
-      "time": "20:06:16",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.025 BTC @ 49886.5 (SL 50185.8 / TP1 49487.4)"
-    },
-    {
-      "time": "18:40:27",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 50704.6"
-    },
-    {
-      "time": "18:32:24",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.025 BTC @ 50415.1 (SL 50717.6 / TP1 50011.8)"
-    }
-  ]
+  "logs": []
 }
