@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T14:25:03Z",
-  "updated_at_kst": "2026-12-10 15:25:03",
-  "btcPrice": 48326.1,
-  "btcChange": "-2.35%",
+  "updated_at": "2026-12-10T14:35:07Z",
+  "updated_at_kst": "2026-12-10 15:35:07",
+  "btcPrice": 48130.0,
+  "btcChange": "-3.37%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -13,9 +13,9 @@
       "total": 1236.87,
       "avail": 1236.87,
       "compounding": 123.69,
-      "realizedPnl": -5.1,
-      "realizedPct": "-0.41%",
-      "winText": "오늘 10승 5패 · 승률 67%",
+      "realizedPnl": 2.17,
+      "realizedPct": "+0.18%",
+      "winText": "오늘 10승 4패 · 승률 71%",
       "chartCum": "-13.00% (-$184.88)",
       "chartSeries": [
         {
@@ -130,8 +130,8 @@
     "kijun": "$54,608.4"
   },
   "m1Filters": {
-    "statusText": "시그널 대기중",
-    "statusColor": "slate",
+    "statusText": "SHORT 조건 충족",
+    "statusColor": "rose",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -140,22 +140,22 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "정배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 상단 돌파",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "3.33x 통과",
+        "val": "1.59x 통과",
         "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매수 우위 (+)",
+        "val": "매도 우위 (-)",
         "ok": true
       }
     ]
