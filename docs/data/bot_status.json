@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T09:09:05Z",
-  "updated_at_kst": "2026-12-10 10:09:05",
-  "btcPrice": 47526.6,
-  "btcChange": "-1.76%",
+  "updated_at": "2026-12-10T09:20:06Z",
+  "updated_at_kst": "2026-12-10 10:20:06",
+  "btcPrice": 47663.4,
+  "btcChange": "-1.31%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.006 BTC",
-    "unrealized": "+$6.36",
+    "unrealized": "+$5.54",
     "unrealizedPositive": true,
     "entryBeText": "진입 48,585.9 · BE 48,561.6",
     "tpSteps": [
@@ -140,22 +140,22 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "역배열 유지",
-        "ok": true
-      },
-      {
-        "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
-      },
-      {
-        "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.32x 미달",
+        "val": "수렴/혼조",
         "ok": false
       },
       {
+        "name": "1분봉 일목 구름대 & 전환/기준선",
+        "val": "구름대 중립",
+        "ok": false
+      },
+      {
+        "name": "거래량 필터 (Vol > MA20 × 0.9)",
+        "val": "1.15x 통과",
+        "ok": true
+      },
+      {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매도 우위 (-)",
+        "val": "매수 우위 (+)",
         "ok": true
       }
     ]
