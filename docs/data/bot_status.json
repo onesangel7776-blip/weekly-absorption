@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T22:42:05Z",
-  "updated_at_kst": "2026-12-10 23:42:05",
-  "btcPrice": 47228.2,
-  "btcChange": "-6.01%",
+  "updated_at": "2026-12-10T22:43:01Z",
+  "updated_at_kst": "2026-12-10 23:43:01",
+  "btcPrice": 47057.0,
+  "btcChange": "-6.24%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1244.85,
-      "avail": 1121.91,
-      "compounding": 124.49,
-      "realizedPnl": 13.96,
-      "realizedPct": "+1.13%",
-      "winText": "오늘 10승 1패 · 승률 91%",
-      "chartCum": "-12.44% (-$176.90)",
+      "total": 1249.2,
+      "avail": 1187.73,
+      "compounding": 124.92,
+      "realizedPnl": 18.62,
+      "realizedPct": "+1.51%",
+      "winText": "오늘 11승 1패 · 승률 92%",
+      "chartCum": "-12.14% (-$172.55)",
       "chartSeries": [
         {
           "date": "12-04",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-10",
-          "bal": 1244.85,
-          "pct": -12.44
+          "bal": 1249.2,
+          "pct": -12.14
         }
       ]
     },
@@ -81,14 +81,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.026 BTC",
-    "unrealized": "+$6.29",
+    "qty": "0.013 BTC",
+    "unrealized": "+$5.37",
     "unrealizedPositive": true,
-    "entryBeText": "진입 47,470.3 · SL 47,755.1",
+    "entryBeText": "진입 47,470.3 · BE 47,446.6",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -161,6 +161,21 @@
     ]
   },
   "logs": [
+    {
+      "time": "23:42:59",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 47446.6 (qty 0.013)"
+    },
+    {
+      "time": "23:42:52",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.013 -> BE move"
+    },
+    {
+      "time": "23:42:51",
+      "type": "info",
+      "msg": "[TP1_FALLBACK] Closed 0.013 @ 47057.0"
+    },
     {
       "time": "19:06:14",
       "type": "entry",
