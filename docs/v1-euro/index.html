@@ -174,6 +174,24 @@
       color: var(--text);
       font-weight: 600;
     }
+    /* [2026-12-11] 누적 손익 그래프 · 최근 거래 */
+    .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chart-head h2 { font-size: 0.98rem; }
+    .chart-head .sub { color: var(--muted); font-size: 0.78rem; }
+    #pnlChart { width: 100%; height: 260px; display: block; }
+    .chart-empty { color: var(--muted); font-size: 0.86rem; padding: 40px 0; text-align: center; }
+    .trade-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; }
+    .trade-table th, .trade-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    .trade-table th { color: var(--muted); font-weight: 600; }
+    .trade-table td.num, .trade-table th.num { text-align: right; }
+    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -206,7 +224,7 @@
         <div class="sub" id="eventSub">-</div>
       </div>
       <div class="card">
-        <div class="label">누적 승 / 패 · 승률</div>
+        <div class="label">누적 승 / 패 · 승률 (거래 기준)</div>
         <div class="val" id="wlVal">-</div>
         <div class="sub" id="updatedSub">-</div>
       </div>
@@ -230,8 +248,24 @@
 
     <section class="firms-grid" id="firmsGrid"></section>
 
+    <section class="chart-box">
+      <div class="chart-head">
+        <h2>누적 손익 (거래별, 수수료 제외)</h2>
+        <span class="sub" id="chartSub">-</span>
+      </div>
+      <div id="pnlChartWrap"><div class="chart-empty">거래 기록 대기</div></div>
+    </section>
+
+    <section class="chart-box">
+      <div class="chart-head">
+        <h2>최근 거래</h2>
+        <span class="sub">봇 마스터 계좌 기준 · 카피 계좌는 같은 거래를 복사 · 시간은 한국시간</span>
+      </div>
+      <div class="table-wrap" id="tradeTableWrap"><div class="chart-empty">거래 기록 대기</div></div>
+    </section>
+
     <section class="arch-box">
-      <h2>봇 소스 무수정 유지 · 깃허브(docs/) 관제 구성</h2>
+      <h2>깃허브(docs/) 관제 구성 · 봇이 Quantower에 연결된 프랍 계좌(CopyBot 자식 계좌 포함)를 자동 보고</h2>
       <div class="arch-flow">
         <span class="flow-step">1. 퀀타워 유로 자동봇 (VPS)</span>
         <span>→</span>
@@ -253,6 +287,91 @@
     // 화면 표시 순서와 번호 (프랍1·2·3)
     const FIRM_ORDER = { TRADEDAY: 1, MFFU: 2, TPT: 3 };
 
+    // [2026-12-11] 봇이 거래 기록(trades)을 보내기 전의 거래. 12/10 헬퍼 테스트 (텔레그램 기록 기준, 수수료 제외)
+    //   당시 마스터 TradeDay → MFFU·TakeProfit 카피, 3개 계좌 모두 TP1 +20틱 익절
+    const SEED_TRADES = [
+      { id: "seed-20261210-helper", t: "2026-12-10T19:04:24Z", acct: "TDREQI1QR3HA", side: "SHORT", tag: "HELPER",
+        entry: 1.0847, exit: 1.0827, ticks: 20, pnl: 25.0, seed: true,
+        accts: ["TDREQI1QR3HA", "MFFUEVRPD775102001", "HK179127"] }
+    ];
+
+    // 봇 JSON의 trades + 위 기록 (같은 id는 한 번만), 시간순
+    function allTrades(d) {
+      const fromBot = Array.isArray(d && d.trades) ? d.trades : [];
+      const ids = new Set(fromBot.map(t => t.id));
+      return SEED_TRADES.filter(t => !ids.has(t.id)).concat(fromBot)
+        .filter(t => t && t.t)
+        .sort((a, b) => new Date(a.t) - new Date(b.t));
+    }
+
+    function money(v) {
+      const n = Number(v || 0);
+      return (n >= 0 ? "+$" : "-$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function kst(t) {
+      return new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+    }
+
+    function renderChart(trades) {
+      const wrap = document.getElementById("pnlChartWrap");
+      const sub = document.getElementById("chartSub");
+      if (!trades.length) { wrap.innerHTML = '<div class="chart-empty">거래 기록 대기</div>'; sub.textContent = "-"; return; }
+      let cum = 0;
+      const pts = [{ v: 0, t: null }].concat(trades.map(t => { cum += Number(t.pnl || 0); return { v: cum, t }; }));
+      const W = 1000, H = 260, L = 64, R = 16, T = 16, B = 30;
+      const vals = pts.map(p => p.v);
+      let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+      if (hi - lo < 1) { hi += 10; lo -= 10; }
+      const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+      const x = i => L + (pts.length === 1 ? 0 : (i / (pts.length - 1)) * (W - L - R));
+      const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      const color = cum >= 0 ? "var(--green)" : "var(--red)";
+      const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+      const area = `${line} L${x(pts.length - 1).toFixed(1)},${y(0).toFixed(1)} L${x(0).toFixed(1)},${y(0).toFixed(1)} Z`;
+      const ticks = [hi - pad, (hi + lo) / 2, lo + pad].map(v => `
+        <line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+        <text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" fill="var(--muted)" font-size="12" text-anchor="end">${money(v).replace("+", "")}</text>`).join("");
+      const dots = pts.slice(1).map((p, i) => {
+        const tr = p.t, ok = Number(tr.pnl) >= 0;
+        return `<circle cx="${x(i + 1).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4.5" fill="${ok ? "var(--green)" : "var(--red)"}" stroke="var(--panel)" stroke-width="1.5">
+          <title>${kst(tr.t)} · ${tr.side === "SHORT" ? "숏" : "롱"} ${tr.tag || ""} · ${tr.ticks}틱 · ${money(tr.pnl)} → 누적 ${money(p.v)}${tr.seed ? " (봇 기록 이전 거래)" : ""}</title></circle>`;
+      }).join("");
+      const first = trades[0].t, last = trades[trades.length - 1].t;
+      wrap.innerHTML = `
+        <svg id="pnlChart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="누적 손익 그래프">
+          ${ticks}
+          <line x1="${L}" x2="${W - R}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--muted)" stroke-width="1"/>
+          <path d="${area}" fill="${color}" opacity="0.12"/>
+          <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          ${dots}
+          <text x="${L}" y="${H - 8}" fill="var(--muted)" font-size="12">${kst(first)}</text>
+          <text x="${W - R}" y="${H - 8}" fill="var(--muted)" font-size="12" text-anchor="end">${kst(last)}</text>
+        </svg>`;
+      sub.textContent = `${trades.length}건 · 누적 ${money(cum)} · 점에 마우스를 올리면 거래 내용`;
+    }
+
+    function renderTrades(trades) {
+      const wrap = document.getElementById("tradeTableWrap");
+      if (!trades.length) { wrap.innerHTML = '<div class="chart-empty">거래 기록 대기</div>'; return; }
+      const rows = trades.slice(-10).reverse().map(t => {
+        const ok = Number(t.pnl) >= 0;
+        const fp = v => Number(v || 0).toFixed(4);
+        return `<tr>
+          <td>${kst(t.t)}${t.seed ? ' <span class="pill ready">기록 이전</span>' : ""}</td>
+          <td>${t.side === "SHORT" ? "숏" : "롱"}</td>
+          <td>${t.tag || "-"}</td>
+          <td>${fp(t.entry)} → ${fp(t.exit)}</td>
+          <td class="num">${Number(t.ticks || 0).toFixed(1)}</td>
+          <td class="num ${ok ? "pos" : "neg"}">${money(t.pnl)}</td>
+          <td><span class="pill ${ok ? "active" : "ready"}">${ok ? "승" : "패"}</span></td>
+        </tr>`;
+      }).join("");
+      wrap.innerHTML = `<table class="trade-table">
+        <thead><tr><th>청산 시간</th><th>방향</th><th>신호</th><th>진입 → 청산</th><th class="num">틱</th><th class="num">손익</th><th>결과</th></tr></thead>
+        <tbody>${rows}</tbody></table>`;
+    }
+
     function winRateText(wins, losses) {
       const w = Number(wins || 0), l = Number(losses || 0);
       const n = w + l;
@@ -260,13 +379,18 @@
     }
 
     // 계좌별 wins/losses가 봇 JSON에 있으면 프랍별로 합산 (없으면 null)
+    // [2026-12-11] 봇 기록 이전 거래(SEED_TRADES)도 해당 계좌에 더한다. 카피 계좌도 봇이 같은 거래 결과로 누적해 보낸다
     function firmWinLoss(f) {
-      const accs = (f.accounts || []).filter(a => a.wins !== undefined || a.losses !== undefined);
+      const accs = f.accounts || [];
       if (accs.length === 0) return null;
-      return {
-        wins: accs.reduce((t, a) => t + Number(a.wins || 0), 0),
-        losses: accs.reduce((t, a) => t + Number(a.losses || 0), 0)
-      };
+      let wins = 0, losses = 0;
+      accs.forEach(a => {
+        wins += Math.max(0, Number(a.wins ?? 0)); losses += Math.max(0, Number(a.losses ?? 0));
+        SEED_TRADES.forEach(t => {
+          if ((t.accts || []).includes(a.id)) { if (Number(t.pnl) >= 0) wins++; else losses++; }
+        });
+      });
+      return { wins, losses };
     }
 
     function normalizeFirmDisplayName(firmId, firmName) {
@@ -390,13 +514,14 @@
         card.className = "firm-card";
         const rows = (f.accounts || []).map(a => {
           const isReady = a.status === "추가대기" || a.status === "SLOT_READY";
+          const isOff = a.status === "DISCONNECTED";   // [2026-12-10] 봇 자동 보고: Quantower에서 연결이 끊긴 계좌 (기록은 유지)
           const aPnl = Number(a.daily_pnl || 0);
           return `
-            <li class="acct-row ${isReady ? "slot-ready" : ""}">
+            <li class="acct-row ${isReady ? "slot-ready" : ""}" style="${isOff ? "opacity:.55" : ""}">
               <div>
                 <div>
                   <strong>${a.id}</strong>
-                  <span class="pill ${isReady ? "ready" : "active"}">${isReady ? "추가대기" : a.lots + " 랏"}</span>
+                  <span class="pill ${isReady || isOff ? "ready" : "active"}">${isReady ? "추가대기" : isOff ? "연결 끊김" : a.lots + " 랏"}</span>
                 </div>
                 ${a.sub_id ? `<div class="acct-sub">${a.sub_id}</div>` : ""}
               </div>
@@ -427,7 +552,7 @@
           </div>
           <div class="firm-kpi">
             <span>승률</span>
-            <span><strong>${wl ? winRateText(wl.wins, wl.losses) : "봇 데이터 대기 (계좌별 승패 미전송)"}</strong></span>
+            <span><strong>${wl ? winRateText(wl.wins, wl.losses) : "계좌 없음"}</strong></span>
           </div>
           <ul class="acct-list">${rows}</ul>
         `;
@@ -451,7 +576,12 @@
         document.getElementById("exposureSub").textContent = `포지션 ${s.total_open_positions || 0}건 · 총 수량 ${s.total_exposure_lots || 0} 랏`;
         document.getElementById("priceVal").textContent = Number(d.price || 0).toFixed(5);
         document.getElementById("eventSub").textContent = d.detail || d.event || "-";
-        document.getElementById("wlVal").textContent = winRateText(s.wins, s.losses);
+        // [2026-12-11] 누적 승패는 거래 기록 기준 (봇을 다시 켜도 유지). 카피 계좌는 같은 거래라 한 번만 센다
+        const trades = allTrades(d);
+        const tw = trades.filter(t => Number(t.pnl) >= 0).length;
+        document.getElementById("wlVal").textContent = winRateText(tw, trades.length - tw);
+        renderChart(trades);
+        renderTrades(trades);
         document.getElementById("updatedSub").textContent = "기준시각(UTC): " + (d.updated_at_utc || "-");
         renderFirms();
       } catch (e) {
