@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-10T23:56:16Z",
-  "updated_at_kst": "2026-12-11 00:56:16",
-  "btcPrice": 46868.9,
-  "btcChange": "-7.04%",
+  "updated_at": "2026-12-11T00:07:07Z",
+  "updated_at_kst": "2026-12-11 01:07:07",
+  "btcPrice": 46835.3,
+  "btcChange": "-6.71%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1252.19,
+      "total": 1252.28,
       "avail": 1126.3,
-      "compounding": 125.22,
+      "compounding": 125.23,
       "realizedPnl": 22.55,
       "realizedPct": "+1.83%",
       "winText": "오늘 14승 1패 · 승률 93%",
-      "chartCum": "-6.93% (-$93.20)",
+      "chartCum": "-6.92% (-$93.11)",
       "chartSeries": [
         {
           "date": "12-05",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-11",
-          "bal": 1252.19,
-          "pct": -6.93
+          "bal": 1252.28,
+          "pct": -6.92
         }
       ]
     },
@@ -82,8 +82,8 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.027 BTC",
-    "unrealized": "-$0.18",
-    "unrealizedPositive": false,
+    "unrealized": "+$0.72",
+    "unrealizedPositive": true,
     "entryBeText": "진입 46,862.1 · SL 47,143.3",
     "tpSteps": [
       {
@@ -113,21 +113,21 @@
     "harmonic": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEAR CONT (L-H-L, retrace=0.45)"
+      "desc": "BEAR CONT (L-H-L, retrace=0.29)"
     },
     "ichi": {
       "vote": "-1",
       "type": "bear",
-      "desc": "3/4: FwdCld=S,TK=S,Tenkan=B,Chikou=S"
+      "desc": "4/4: FwdCld=S,TK=S,Tenkan=S,Chikou=S"
     }
   },
   "srMap": {
     "blocked": false,
     "badge": "S/R 가드: 안전 (돌파 구간)",
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
-    "cloudBot": "$75,165.3",
-    "cloudTop": "$77,349.3",
-    "kijun": "$54,608.4"
+    "cloudBot": "$71,949.6",
+    "cloudTop": "$75,260.3",
+    "kijun": "$53,445.1"
   },
   "m1Filters": {
     "statusText": "SHORT 조건 충족",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "3.23x 통과",
+        "val": "1.96x 통과",
         "ok": true
       },
       {
