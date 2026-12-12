@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-12T18:18:05Z",
-  "updated_at_kst": "2026-12-12 19:18:05",
-  "btcPrice": 47713.3,
-  "btcChange": "+1.85%",
+  "updated_at": "2026-12-12T18:18:20Z",
+  "updated_at_kst": "2026-12-12 19:18:20",
+  "btcPrice": 47690.0,
+  "btcChange": "+1.76%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1224.08,
-      "avail": 1104.46,
-      "compounding": 122.41,
-      "realizedPnl": -22.07,
-      "realizedPct": "-1.77%",
-      "winText": "오늘 3승 4패 · 승률 43%",
-      "chartCum": "-7.01% (-$92.33)",
+      "total": 1229.31,
+      "avail": 1171.9,
+      "compounding": 122.93,
+      "realizedPnl": -16.52,
+      "realizedPct": "-1.33%",
+      "winText": "오늘 4승 4패 · 승률 50%",
+      "chartCum": "-6.62% (-$87.10)",
       "chartSeries": [
         {
           "date": "12-06",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-12",
-          "bal": 1224.08,
-          "pct": -7.01
+          "bal": 1229.31,
+          "pct": -6.62
         }
       ]
     },
@@ -81,14 +81,14 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.025 BTC",
-    "unrealized": "+$9.31",
+    "qty": "0.012 BTC",
+    "unrealized": "+$4.75",
     "unrealizedPositive": true,
-    "entryBeText": "진입 48,085.6 · SL 48,374.1",
+    "entryBeText": "진입 48,085.6 · BE 48,061.6",
     "tpSteps": [
       {
-        "label": "TP1 +8% 대기",
-        "done": false
+        "label": "TP1 완료 (BE)",
+        "done": true
       },
       {
         "label": "TP2 전환선 대기",
@@ -162,6 +162,21 @@
   },
   "logs": [
     {
+      "time": "19:18:19",
+      "type": "info",
+      "msg": "[BE_MOVE] BUY @ 48061.6 (qty 0.012)"
+    },
+    {
+      "time": "19:18:12",
+      "type": "tp",
+      "msg": "[TP1_FILLED] Rem qty 0.012 -> BE move"
+    },
+    {
+      "time": "19:18:10",
+      "type": "info",
+      "msg": "[TP1_FALLBACK] Closed 0.013 @ 47690.0"
+    },
+    {
       "time": "17:43:13",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.025 BTC @ 48085.6 (SL 48374.1 / TP1 47700.9)"
@@ -220,21 +235,6 @@
       "time": "22:06:06",
       "type": "tp",
       "msg": "[TP3_EXIT] Closed remaining 0.014"
-    },
-    {
-      "time": "22:01:08",
-      "type": "info",
-      "msg": "[BE_MOVE] BUY @ 46776.1 (qty 0.014)"
-    },
-    {
-      "time": "22:01:00",
-      "type": "tp",
-      "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
-    },
-    {
-      "time": "22:00:58",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.013 @ 46413.2"
     }
   ]
 }
