@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-12T23:55:06Z",
-  "updated_at_kst": "2026-12-13 00:55:06",
-  "btcPrice": 47610.1,
-  "btcChange": "+1.34%",
+  "updated_at": "2026-12-13T00:05:06Z",
+  "updated_at_kst": "2026-12-13 01:05:06",
+  "btcPrice": 47581.9,
+  "btcChange": "+1.25%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1232.43,
+      "total": 1232.46,
       "avail": 1109.08,
-      "compounding": 123.24,
+      "compounding": 123.25,
       "realizedPnl": -12.47,
       "realizedPct": "-1.00%",
       "winText": "오늘 3승 3패 · 승률 50%",
-      "chartCum": "-4.52% (-$58.28)",
+      "chartCum": "-4.51% (-$58.25)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-13",
-          "bal": 1232.43,
-          "pct": -4.52
+          "bal": 1232.46,
+          "pct": -4.51
         }
       ]
     },
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.026 BTC",
-    "unrealized": "-$0.93",
+    "unrealized": "-$0.20",
     "unrealizedPositive": false,
     "entryBeText": "진입 47,574.3 · SL 47,859.7",
     "tpSteps": [
@@ -140,8 +140,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "정배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.18x 통과",
+        "val": "1.00x 통과",
         "ok": true
       },
       {
