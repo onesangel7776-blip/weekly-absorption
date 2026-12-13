@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-13T18:20:06Z",
-  "updated_at_kst": "2026-12-13 19:20:06",
-  "btcPrice": 47946.1,
-  "btcChange": "+0.56%",
+  "updated_at": "2026-12-13T18:23:27Z",
+  "updated_at_kst": "2026-12-13 19:23:27",
+  "btcPrice": 48012.4,
+  "btcChange": "+0.65%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1217.33,
-      "avail": 1098.4,
-      "compounding": 121.73,
-      "realizedPnl": -6.18,
-      "realizedPct": "-0.51%",
-      "winText": "오늘 5승 6패 · 승률 45%",
-      "chartCum": "-5.68% (-$73.38)",
+      "total": 1209.36,
+      "avail": 1209.36,
+      "compounding": 120.94,
+      "realizedPnl": -13.56,
+      "realizedPct": "-1.11%",
+      "winText": "오늘 5승 10패 · 승률 33%",
+      "chartCum": "-6.30% (-$81.35)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-13",
-          "bal": 1217.33,
-          "pct": -5.69
+          "bal": 1209.36,
+          "pct": -6.3
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
-    "qty": "0.025 BTC",
-    "unrealized": "-$4.35",
-    "unrealizedPositive": false,
-    "entryBeText": "진입 47,772.1 · SL 48,058.7",
+    "active": false,
+    "side": "FLAT (대기중)",
+    "qty": "0.000 BTC",
+    "unrealized": "$0.00",
+    "unrealizedPositive": true,
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -140,8 +140,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "수렴/혼조",
-        "ok": false
+        "val": "정배열 유지",
+        "ok": true
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -150,17 +150,22 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.23x 미달",
-        "ok": false
+        "val": "2.90x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매도 우위 (-)",
+        "val": "매수 우위 (+)",
         "ok": true
       }
     ]
   },
   "logs": [
+    {
+      "time": "19:23:24",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 48012.4"
+    },
     {
       "time": "16:50:14",
       "type": "entry",
@@ -230,11 +235,6 @@
       "time": "08:00:05",
       "type": "warn",
       "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 48339.9"
-    },
-    {
-      "time": "07:59:06",
-      "type": "warn",
-      "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 48344.2"
     }
   ]
 }
