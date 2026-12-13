@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-13T00:05:06Z",
-  "updated_at_kst": "2026-12-13 01:05:06",
-  "btcPrice": 47581.9,
-  "btcChange": "+1.25%",
+  "updated_at": "2026-12-13T00:15:07Z",
+  "updated_at_kst": "2026-12-13 01:15:07",
+  "btcPrice": 47628.4,
+  "btcChange": "+1.08%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.026 BTC",
-    "unrealized": "-$0.20",
+    "unrealized": "-$1.41",
     "unrealizedPositive": false,
     "entryBeText": "진입 47,574.3 · SL 47,859.7",
     "tpSteps": [
@@ -103,17 +103,17 @@
   "dailyBias": {
     "text": "SHORT ONLY",
     "color": "rose",
-    "score": "score -3",
-    "voters": "합의 기둥: Elliott+Harm+Ichi (3/3)",
+    "score": "score -2",
+    "voters": "합의 기둥: Elliott+Ichi (2/3)",
     "elliott": {
       "vote": "-1",
       "type": "bear",
-      "desc": "BEARISH 23 major swings (LL+LH)"
+      "desc": "BEARISH 24 major swings (LL+LH)"
     },
     "harmonic": {
-      "vote": "-1",
-      "type": "bear",
-      "desc": "BEAR CONT (L-H-L, retrace=0.29)"
+      "vote": "0",
+      "type": "neutral",
+      "desc": "NO PRZ/EXT (H-L-H)"
     },
     "ichi": {
       "vote": "-1",
@@ -125,9 +125,9 @@
     "blocked": false,
     "badge": "S/R 가드: 안전 (돌파 구간)",
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
-    "cloudBot": "$71,249.6",
+    "cloudBot": "$71,102.9",
     "cloudTop": "$74,603.0",
-    "kijun": "$53,238.1"
+    "kijun": "$53,111.3"
   },
   "m1Filters": {
     "statusText": "시그널 대기중",
@@ -150,8 +150,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.00x 통과",
-        "ok": true
+        "val": "0.27x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
