@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-13T10:04:47Z",
-  "updated_at_kst": "2026-12-13 11:04:47",
-  "btcPrice": 48029.4,
-  "btcChange": "+0.81%",
+  "updated_at": "2026-12-13T10:15:03Z",
+  "updated_at_kst": "2026-12-13 11:15:03",
+  "btcPrice": 48033.2,
+  "btcChange": "+0.83%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.012 BTC",
-    "unrealized": "+$4.66",
+    "unrealized": "+$4.62",
     "unrealizedPositive": true,
     "entryBeText": "진입 48,417.9 · BE 48,393.7",
     "tpSteps": [
@@ -130,8 +130,8 @@
     "kijun": "$53,111.3"
   },
   "m1Filters": {
-    "statusText": "SHORT 조건 충족",
-    "statusColor": "rose",
+    "statusText": "시그널 대기중",
+    "statusColor": "slate",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -140,8 +140,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "역배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -150,8 +150,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.88x 통과",
-        "ok": true
+        "val": "0.81x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
