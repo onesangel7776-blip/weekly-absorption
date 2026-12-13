@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-13T06:52:05Z",
-  "updated_at_kst": "2026-12-13 07:52:05",
-  "btcPrice": 48394.2,
-  "btcChange": "+1.68%",
+  "updated_at": "2026-12-13T06:53:04Z",
+  "updated_at_kst": "2026-12-13 07:53:04",
+  "btcPrice": 48386.4,
+  "btcChange": "+1.66%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.79x 통과",
+        "val": "1.03x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "07:53:03",
+      "type": "warn",
+      "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 48386.4"
+    },
     {
       "time": "07:52:04",
       "type": "warn",
@@ -230,11 +235,6 @@
       "time": "13:01:11",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.026 BTC @ 47625.9 (SL 47911.7 / TP1 47244.9)"
-    },
-    {
-      "time": "11:47:04",
-      "type": "warn",
-      "msg": "[DELTA_SKIP] SHORT (7/8) 가상추적 시작 @ 47581.9"
     }
   ]
 }
