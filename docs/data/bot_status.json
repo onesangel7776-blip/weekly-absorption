@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-13T12:06:05Z",
-  "updated_at_kst": "2026-12-13 13:06:05",
-  "btcPrice": 47521.9,
-  "btcChange": "-0.27%",
+  "updated_at": "2026-12-13T12:07:12Z",
+  "updated_at_kst": "2026-12-13 13:07:12",
+  "btcPrice": 47570.9,
+  "btcChange": "-0.20%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1226.87,
-      "avail": 1226.87,
-      "compounding": 122.69,
+      "total": 1226.25,
+      "avail": 1103.18,
+      "compounding": 122.63,
       "realizedPnl": -0.45,
       "realizedPct": "-0.04%",
       "winText": "오늘 6승 6패 · 승률 50%",
-      "chartCum": "-4.95% (-$63.84)",
+      "chartCum": "-4.99% (-$64.46)",
       "chartSeries": [
         {
           "date": "12-07",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-13",
-          "bal": 1226.87,
-          "pct": -4.95
+          "bal": 1226.25,
+          "pct": -4.99
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.026 BTC",
+    "unrealized": "+$0.04",
     "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "entryBeText": "진입 47,572.5 · SL 47,857.9",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "6.57x 통과",
+        "val": "1.05x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "13:07:11",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.026 BTC @ 47572.5 (SL 47857.9 / TP1 47191.9)"
+    },
     {
       "time": "13:06:04",
       "type": "warn",
@@ -230,11 +235,6 @@
       "time": "07:57:05",
       "type": "warn",
       "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 48368.9"
-    },
-    {
-      "time": "07:53:03",
-      "type": "warn",
-      "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 48386.4"
     }
   ]
 }
