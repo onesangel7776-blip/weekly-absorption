@@ -554,8 +554,14 @@ def append_sheet(rows):
         if ws is None:
             ws = sh.add_worksheet(title=SHEET_NAMES[0], rows=2000, cols=len(SHEET_HEADER))
             ws.append_row(SHEET_HEADER, value_input_option="USER_ENTERED")
-        if not ws.row_values(1):   # 빈 탭이면 머리글부터 기록
+        first = ws.row_values(1)
+        if not first:   # 빈 탭이면 머리글부터 기록
             ws.append_row(SHEET_HEADER, value_input_option="USER_ENTERED")
+        elif first != SHEET_HEADER:   # 예전 9칸 머리글 등 형식이 다르면 1행을 V5 14칸 머리글로 교체
+            if ws.col_count < len(SHEET_HEADER):
+                ws.resize(cols=len(SHEET_HEADER))
+            ws.update(range_name="A1", values=[SHEET_HEADER], value_input_option="USER_ENTERED")
+            print(f"[시트] {ws.title} 머리글을 V5 형식({len(SHEET_HEADER)}칸)으로 교체")
         ws.append_rows(rows, value_input_option="USER_ENTERED")
         print(f"[시트] {ws.title} 탭에 {len(rows)}행 추가")
     except Exception as e:
