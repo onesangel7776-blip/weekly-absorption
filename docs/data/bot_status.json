@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-14T18:15:08Z",
-  "updated_at_kst": "2026-12-14 19:15:08",
-  "btcPrice": 46483.1,
-  "btcChange": "-3.03%",
+  "updated_at": "2026-12-14T18:23:05Z",
+  "updated_at_kst": "2026-12-14 19:23:05",
+  "btcPrice": 46630.5,
+  "btcChange": "-2.86%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1217.91,
-      "avail": 1157.3,
-      "compounding": 121.79,
-      "realizedPnl": 8.16,
-      "realizedPct": "+0.67%",
-      "winText": "오늘 13승 11패 · 승률 54%",
-      "chartCum": "-4.36% (-$55.48)",
+      "total": 1219.11,
+      "avail": 1186.47,
+      "compounding": 121.91,
+      "realizedPnl": 9.5,
+      "realizedPct": "+0.79%",
+      "winText": "오늘 14승 11패 · 승률 56%",
+      "chartCum": "-4.26% (-$54.28)",
       "chartSeries": [
         {
           "date": "12-08",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-14",
-          "bal": 1217.91,
-          "pct": -4.36
+          "bal": 1219.11,
+          "pct": -4.26
         }
       ]
     },
@@ -81,8 +81,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.013 BTC",
-    "unrealized": "+$4.88",
+    "qty": "0.007 BTC",
+    "unrealized": "+$1.60",
     "unrealizedPositive": true,
     "entryBeText": "진입 46,858.8 · BE 46,835.4",
     "tpSteps": [
@@ -91,8 +91,8 @@
         "done": true
       },
       {
-        "label": "TP2 전환선 대기",
-        "done": false
+        "label": "TP2 전환선 완료",
+        "done": true
       },
       {
         "label": "TP3 구름대 대기",
@@ -145,13 +145,13 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.39x 미달",
-        "ok": false
+        "val": "1.40x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "19:23:04",
+      "type": "tp",
+      "msg": "[TP2_EXIT] Closed 0.006 (rem 0.007)"
+    },
     {
       "time": "19:04:37",
       "type": "info",
@@ -230,11 +235,6 @@
       "time": "09:26:27",
       "type": "info",
       "msg": "[TP1_FALLBACK] Closed 0.013 @ 47046.5"
-    },
-    {
-      "time": "04:21:11",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.026 BTC @ 47439.9 (SL 47724.5 / TP1 47060.4)"
     }
   ]
 }
