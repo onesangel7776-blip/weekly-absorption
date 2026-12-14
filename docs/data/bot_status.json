@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-14T00:00:06Z",
-  "updated_at_kst": "2026-12-14 01:00:06",
-  "btcPrice": 47576.7,
-  "btcChange": "-0.06%",
+  "updated_at": "2026-12-14T00:10:03Z",
+  "updated_at_kst": "2026-12-14 01:10:03",
+  "btcPrice": 47659.5,
+  "btcChange": "+0.11%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1213.6,
-      "avail": 1156.28,
-      "compounding": 121.36,
-      "realizedPnl": -12.43,
-      "realizedPct": "-1.01%",
-      "winText": "오늘 4승 10패 · 승률 29%",
-      "chartCum": "-4.70% (-$59.79)",
+      "total": 1215.26,
+      "avail": 1186.6,
+      "compounding": 121.53,
+      "realizedPnl": -10.62,
+      "realizedPct": "-0.87%",
+      "winText": "오늘 5승 10패 · 승률 33%",
+      "chartCum": "-4.56% (-$58.13)",
       "chartSeries": [
         {
           "date": "12-08",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-14",
-          "bal": 1213.6,
-          "pct": -4.7
+          "bal": 1215.26,
+          "pct": -4.56
         }
       ]
     },
@@ -81,8 +81,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.012 BTC",
-    "unrealized": "+$4.68",
+    "qty": "0.006 BTC",
+    "unrealized": "+$1.84",
     "unrealizedPositive": true,
     "entryBeText": "진입 47,966.9 · BE 47,942.9",
     "tpSteps": [
@@ -91,8 +91,8 @@
         "done": true
       },
       {
-        "label": "TP2 전환선 대기",
-        "done": false
+        "label": "TP2 전환선 완료",
+        "done": true
       },
       {
         "label": "TP3 구름대 대기",
@@ -118,16 +118,16 @@
     "ichi": {
       "vote": "-1",
       "type": "bear",
-      "desc": "3/4: FwdCld=S,TK=S,Tenkan=N,Chikou=S"
+      "desc": "4/4: FwdCld=S,TK=S,Tenkan=S,Chikou=S"
     }
   },
   "srMap": {
     "blocked": false,
     "badge": "S/R 가드: 안전 (돌파 구간)",
     "detail": "일봉 일목 저항/지지선 외곽 구간 (0.8% 차단 해당 없음)",
-    "cloudBot": "$71,102.9",
+    "cloudBot": "$70,380.7",
     "cloudTop": "$74,603.0",
-    "kijun": "$53,111.3"
+    "kijun": "$52,886.7"
   },
   "m1Filters": {
     "statusText": "시그널 대기중",
@@ -145,22 +145,27 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름 하단 이탈",
-        "ok": true
+        "val": "구름대 중립",
+        "ok": false
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.89x 미달",
+        "val": "0.50x 미달",
         "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
-        "val": "매도 우위 (-)",
+        "val": "매수 우위 (+)",
         "ok": true
       }
     ]
   },
   "logs": [
+    {
+      "time": "01:10:02",
+      "type": "tp",
+      "msg": "[TP2_EXIT] Closed 0.006 (rem 0.006)"
+    },
     {
       "time": "00:49:30",
       "type": "info",
@@ -230,11 +235,6 @@
       "time": "11:04:40",
       "type": "tp",
       "msg": "[TP1_FILLED] Rem qty 0.012 -> BE move"
-    },
-    {
-      "time": "11:04:39",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.013 @ 48029.4"
     }
   ]
 }
