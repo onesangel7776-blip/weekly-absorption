@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-14T22:54:08Z",
-  "updated_at_kst": "2026-12-14 23:54:08",
-  "btcPrice": 45290.8,
-  "btcChange": "-5.30%",
+  "updated_at": "2026-12-14T23:05:08Z",
+  "updated_at_kst": "2026-12-15 00:05:08",
+  "btcPrice": 45200.8,
+  "btcChange": "-5.58%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -16,42 +16,42 @@
       "realizedPnl": 31.32,
       "realizedPct": "+2.61%",
       "winText": "오늘 19승 7패 · 승률 73%",
-      "chartCum": "-3.31% (-$42.13)",
+      "chartCum": "-0.32% (-$3.91)",
       "chartSeries": [
-        {
-          "date": "12-08",
-          "bal": 1273.39,
-          "pct": 0.0
-        },
         {
           "date": "12-09",
           "bal": 1235.17,
-          "pct": -3.0
+          "pct": 0.0
         },
         {
           "date": "12-10",
           "bal": 1249.2,
-          "pct": -1.9
+          "pct": 1.14
         },
         {
           "date": "12-11",
           "bal": 1250.41,
-          "pct": -1.8
+          "pct": 1.23
         },
         {
           "date": "12-12",
           "bal": 1233.05,
-          "pct": -3.17
+          "pct": -0.17
         },
         {
           "date": "12-13",
           "bal": 1208.76,
-          "pct": -5.08
+          "pct": -2.14
         },
         {
           "date": "12-14",
           "bal": 1231.26,
-          "pct": -3.31
+          "pct": -0.32
+        },
+        {
+          "date": "12-15",
+          "bal": 1231.26,
+          "pct": -0.32
         }
       ]
     },
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.014 BTC",
-    "unrealized": "+$13.63",
+    "unrealized": "+$14.89",
     "unrealizedPositive": true,
     "entryBeText": "진입 46,264.6 · BE 46,241.5",
     "tpSteps": [
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.56x 미달",
+        "val": "0.60x 미달",
         "ok": false
       },
       {
