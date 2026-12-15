@@ -198,11 +198,11 @@
   <div class="container">
     <header>
       <div class="title-group">
-        <h1>V-1 유로봇 다중 프랍 관제 · H_G-2Bot-M6E-V1.0</h1>
+        <h1>V-1 유로봇 다중 프랍 관제 · <span id="botName">H_G-2Bot-Multi-V2.0</span></h1>
         <p>퀀타워 유로 자동봇 · 프랍1 TradeDay(Rithmic) · 프랍2 MFFU(dxFeed) · 프랍3 TakeProfit(Rithmic) · 50K 계정 확장</p>
       </div>
       <div class="badge-row">
-        <span class="badge live" id="statusBadge">실시간 · M6E</span>
+        <span class="badge live" id="statusBadge">실시간 · MYM·M2K·MES·MGC</span>
         <span class="badge dedup">텔레그램 2. 유로봇-실매매 (진입·손절·익절 1회 알림)</span>
       </div>
     </header>
@@ -273,7 +273,7 @@
         <span>→</span>
         <span class="flow-step">3. 구글시트 2 (유로 매매 기록)</span>
         <span>→</span>
-        <span class="flow-step">4. 프랍 3곳 50K 계좌 → docs/data/euro_status.json → 이 페이지</span>
+        <span class="flow-step">4. 프랍 3곳 50K 계좌 → docs/data/euro_status_종목.json (V2.0 종목별) → 이 페이지</span>
       </div>
     </section>
   </div>
@@ -356,11 +356,11 @@
       if (!trades.length) { wrap.innerHTML = '<div class="chart-empty">거래 기록 대기</div>'; return; }
       const rows = trades.slice(-10).reverse().map(t => {
         const ok = Number(t.pnl) >= 0;
-        const fp = v => Number(v || 0).toFixed(4);
+        const fp = v => { const n = Number(v || 0); return n >= 100 ? n.toFixed(2) : n.toFixed(4); };
         return `<tr>
           <td>${kst(t.t)}${t.seed ? ' <span class="pill ready">기록 이전</span>' : ""}</td>
           <td>${t.side === "SHORT" ? "숏" : "롱"}</td>
-          <td>${t.tag || "-"}</td>
+          <td>${t.sym ? symRoot(t.sym) + " · " : ""}${t.tag || "-"}</td>
           <td>${fp(t.entry)} → ${fp(t.exit)}</td>
           <td class="num">${Number(t.ticks || 0).toFixed(1)}</td>
           <td class="num ${ok ? "pos" : "neg"}">${money(t.pnl)}</td>
@@ -404,6 +404,63 @@
         return replaced || "3. TakeProfit (Rithmic)";
       }
       return nameStr || firmId || "프랍사";
+    }
+
+    // [2026-12-15] V2.0: 종목마다 봇이 따로 올리는 상태 파일을 합친다 (예전 M6E 파일은 거래 기록용으로 같이 읽음)
+    const STATUS_FILES = ["euro_status.json", "euro_status_MYM.json", "euro_status_M2K.json", "euro_status_MES.json", "euro_status_MGC.json"];
+
+    function symRoot(sym) {
+      return String(sym || "").replace(/^\//, "").slice(0, 3).toUpperCase();
+    }
+
+    function tms(v) {
+      const n = Date.parse(v || "");
+      return isNaN(n) ? 0 : n;
+    }
+
+    function mergeStatusFiles(list) {
+      const raws = list.filter(r => r && typeof r === "object");
+      if (raws.length <= 1) return raws[0] || null;
+      raws.sort((a, b) => tms(b.updated_at_utc) - tms(a.updated_at_utc));
+      const base = raws[0];
+      // 계좌: 여러 파일에 같은 계좌가 있으면 가장 최근에 보고된 값 사용 (잔고·랏은 계좌 전체 값이라 더하지 않음)
+      const firmMap = new Map();
+      raws.forEach(r => (r.firms || []).forEach(f => {
+        const id = String(f.firm_id || "");
+        if (!firmMap.has(id)) firmMap.set(id, { ...f, accounts: new Map() });
+        (f.accounts || []).forEach(a => {
+          const cur = firmMap.get(id).accounts.get(a.id);
+          if (!cur || tms(a.updated_at_utc) > tms(cur.updated_at_utc)) firmMap.get(id).accounts.set(a.id, a);
+        });
+      }));
+      const firms = [...firmMap.values()].map(f => {
+        const accounts = [...f.accounts.values()];
+        return {
+          ...f,
+          accounts,
+          active_accounts: accounts.filter(a => a.status !== "추가대기" && a.status !== "SLOT_READY").length,
+          firm_equity: accounts.reduce((t, a) => t + Number(a.equity || 0), 0),
+          firm_daily_pnl: accounts.reduce((t, a) => t + Number(a.daily_pnl || 0), 0)
+        };
+      });
+      // 거래: id로 중복 제거, 종목 표시용 sym 추가
+      const seen = new Map();
+      raws.forEach(r => (r.trades || []).forEach(t => {
+        if (t && t.id && !seen.has(t.id)) seen.set(t.id, { ...t, sym: t.sym || r.symbol || "" });
+      }));
+      const accts = firms.flatMap(f => f.accounts);
+      return {
+        ...base,
+        detail: (base.symbol ? symRoot(base.symbol) + " · " : "") + (base.detail || base.event || "-"),
+        symbols: raws.map(r => r.symbol).filter(Boolean),
+        summary: {
+          ...(base.summary || {}),
+          total_open_positions: accts.reduce((t, a) => t + Number(a.open_positions || 0), 0),
+          total_exposure_lots: accts.reduce((t, a) => t + Number(a.lots || 0), 0)
+        },
+        firms,
+        trades: [...seen.values()]
+      };
     }
 
     function normalizeStatusData(raw) {
@@ -562,8 +619,14 @@
 
     async function loadStatus() {
       try {
-        const res = await fetch("../data/euro_status.json?t=" + Date.now());
-        const raw = await res.json();
+        const got = await Promise.all(STATUS_FILES.map(f =>
+          fetch("../data/" + f + "?t=" + Date.now(), { cache: "no-store" })
+            .then(r => (r.ok ? r.json() : null)).catch(() => null)));
+        const raw = mergeStatusFiles(got);
+        if (raw && raw.bot) document.getElementById("botName").textContent = raw.bot;
+        // 최근 하루 안에 보고한 종목만 '실시간'에 표시
+        const live = got.filter(r => r && r.symbol && Date.now() - tms(r.updated_at_utc) < 86400000).map(r => symRoot(r.symbol));
+        if (live.length) document.getElementById("statusBadge").textContent = "실시간 · " + [...new Set(live)].join("·");
         const d = normalizeStatusData(raw);
         cachedData = d;
         const s = d.summary || {};
@@ -574,7 +637,8 @@
         tpnlEl.textContent = (tpnl >= 0 ? "+$" : "-$") + Math.abs(tpnl).toFixed(2);
         tpnlEl.className = "val " + (tpnl >= 0 ? "pos" : "neg");
         document.getElementById("exposureSub").textContent = `포지션 ${s.total_open_positions || 0}건 · 총 수량 ${s.total_exposure_lots || 0} 랏`;
-        document.getElementById("priceVal").textContent = Number(d.price || 0).toFixed(5);
+        const px = Number(d.price || 0);
+        document.getElementById("priceVal").textContent = (d.symbol ? symRoot(d.symbol) + " " : "") + (px >= 100 ? px.toFixed(2) : px.toFixed(5));
         document.getElementById("eventSub").textContent = d.detail || d.event || "-";
         // [2026-12-11] 누적 승패는 거래 기록 기준 (봇을 다시 켜도 유지). 카피 계좌는 같은 거래라 한 번만 센다
         const trades = allTrades(d);
