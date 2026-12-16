@@ -2,10 +2,10 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-16T22:53:11Z",
-  "updated_at_kst": "2026-12-16 23:53:11",
-  "btcPrice": 43850.0,
-  "btcChange": "-2.73%",
+  "updated_at": "2026-12-16T23:04:04Z",
+  "updated_at_kst": "2026-12-17 00:04:04",
+  "btcPrice": 43949.2,
+  "btcChange": "-2.16%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
@@ -16,42 +16,42 @@
       "realizedPnl": 10.73,
       "realizedPct": "+0.87%",
       "winText": "오늘 20승 4패 · 승률 83%",
-      "chartCum": "-0.50% (-$6.29)",
+      "chartCum": "-0.60% (-$7.50)",
       "chartSeries": [
-        {
-          "date": "12-10",
-          "bal": 1249.2,
-          "pct": 0.0
-        },
         {
           "date": "12-11",
           "bal": 1250.41,
-          "pct": 0.1
+          "pct": 0.0
         },
         {
           "date": "12-12",
           "bal": 1233.05,
-          "pct": -1.29
+          "pct": -1.39
         },
         {
           "date": "12-13",
           "bal": 1208.76,
-          "pct": -3.24
+          "pct": -3.33
         },
         {
           "date": "12-14",
           "bal": 1231.26,
-          "pct": -1.44
+          "pct": -1.53
         },
         {
           "date": "12-15",
           "bal": 1241.52,
-          "pct": -0.61
+          "pct": -0.71
         },
         {
           "date": "12-16",
           "bal": 1242.91,
-          "pct": -0.5
+          "pct": -0.6
+        },
+        {
+          "date": "12-17",
+          "bal": 1242.91,
+          "pct": -0.6
         }
       ]
     },
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.028 BTC",
-    "unrealized": "-$0.74",
+    "unrealized": "-$3.52",
     "unrealizedPositive": false,
     "entryBeText": "진입 43,823.4 · SL 44,086.3",
     "tpSteps": [
@@ -130,8 +130,8 @@
     "kijun": "$52,684.9"
   },
   "m1Filters": {
-    "statusText": "SHORT 조건 충족",
-    "statusColor": "rose",
+    "statusText": "시그널 대기중",
+    "statusColor": "slate",
     "items": [
       {
         "name": "일봉 2-of-3 바이어스 필터",
@@ -140,8 +140,8 @@
       },
       {
         "name": "단기 이평 배열 (MA 2·4·8·16·32)",
-        "val": "역배열 유지",
-        "ok": true
+        "val": "수렴/혼조",
+        "ok": false
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
@@ -150,8 +150,8 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.99x 통과",
-        "ok": true
+        "val": "0.39x 미달",
+        "ok": false
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
