@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-16T10:09:08Z",
-  "updated_at_kst": "2026-12-16 11:09:08",
-  "btcPrice": 43860.1,
-  "btcChange": "-2.49%",
+  "updated_at": "2026-12-16T10:10:07Z",
+  "updated_at_kst": "2026-12-16 11:10:07",
+  "btcPrice": 43910.6,
+  "btcChange": "-2.31%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1253.23,
-      "avail": 1222.37,
-      "compounding": 125.32,
-      "realizedPnl": 15.24,
-      "realizedPct": "+1.23%",
-      "winText": "오늘 14승 1패 · 승률 93%",
-      "chartCum": "+0.32% (+$4.03)",
+      "total": 1255.82,
+      "avail": 1255.82,
+      "compounding": 125.58,
+      "realizedPnl": 17.98,
+      "realizedPct": "+1.45%",
+      "winText": "오늘 15승 1패 · 승률 94%",
+      "chartCum": "+0.53% (+$6.62)",
       "chartSeries": [
         {
           "date": "12-10",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-16",
-          "bal": 1253.23,
-          "pct": 0.32
+          "bal": 1255.82,
+          "pct": 0.53
         }
       ]
     },
@@ -81,8 +81,8 @@
   "position": {
     "active": true,
     "side": "SHORT",
-    "qty": "0.007 BTC",
-    "unrealized": "+$3.10",
+    "qty": "0.000 BTC",
+    "unrealized": "+$0.00",
     "unrealizedPositive": true,
     "entryBeText": "진입 44,303.0 · BE 44,280.8",
     "tpSteps": [
@@ -95,8 +95,8 @@
         "done": true
       },
       {
-        "label": "TP3 구름대 대기",
-        "done": false
+        "label": "TP3 구름대 완료",
+        "done": true
       }
     ]
   },
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "1.62x 통과",
+        "val": "2.13x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "11:10:04",
+      "type": "tp",
+      "msg": "[TP3_EXIT] Closed remaining 0.007"
+    },
     {
       "time": "10:38:02",
       "type": "tp",
@@ -230,11 +235,6 @@
       "time": "06:35:06",
       "type": "warn",
       "msg": "[DELTA_SKIP] SHORT (6/8) 가상추적 시작 @ 44945.1"
-    },
-    {
-      "time": "05:00:34",
-      "type": "clean",
-      "msg": "[POS_CLOSED] Closed @ 44902.8"
     }
   ]
 }
