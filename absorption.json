@@ -1,21 +1,21 @@
 {
   "date": "2026-12-12",
-  "updated_at_kst": "2026-12-16T00:57:31.631433+09:00",
+  "updated_at_kst": "2026-12-16T18:43:49.001505+09:00",
   "delta_week_date": "2026-12-04",
-  "market_regime": "중립장",
-  "market_regime_code": "NEUTRAL_MARKET",
+  "market_regime": "하락장",
+  "market_regime_code": "SHORT_MARKET",
   "reference": {
     "ticker": "DXY",
     "role": "시장 국면(regime) 판단 기준. 매매·선정 대상 아님"
   },
   "dxy": {
-    "price": 105.93,
-    "change_pct": 0.01,
+    "price": 106.23,
+    "change_pct": 0.3,
     "source": "yfinance (DX-Y.NYB)"
   },
   "nasdaq": {
-    "price": 23291.45,
-    "change_pct": -0.07,
+    "price": 23308.75,
+    "change_pct": -1.18,
     "source": "yfinance (^IXIC)"
   },
   "max_tickers": 4,
