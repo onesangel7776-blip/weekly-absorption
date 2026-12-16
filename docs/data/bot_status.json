@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-16T15:59:04Z",
-  "updated_at_kst": "2026-12-16 16:59:04",
-  "btcPrice": 42770.0,
-  "btcChange": "-5.07%",
+  "updated_at": "2026-12-16T16:10:06Z",
+  "updated_at_kst": "2026-12-16 17:10:06",
+  "btcPrice": 42736.8,
+  "btcChange": "-5.02%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1253.31,
+      "total": 1253.33,
       "avail": 1222.54,
       "compounding": 125.33,
       "realizedPnl": 17.82,
       "realizedPct": "+1.44%",
       "winText": "오늘 19승 2패 · 승률 90%",
-      "chartCum": "+0.33% (+$4.11)",
+      "chartCum": "+0.33% (+$4.13)",
       "chartSeries": [
         {
           "date": "12-10",
@@ -50,7 +50,7 @@
         },
         {
           "date": "12-16",
-          "bal": 1253.31,
+          "bal": 1253.33,
           "pct": 0.33
         }
       ]
@@ -82,7 +82,7 @@
     "active": true,
     "side": "SHORT",
     "qty": "0.007 BTC",
-    "unrealized": "+$9.71",
+    "unrealized": "+$9.94",
     "unrealizedPositive": true,
     "entryBeText": "진입 44,157.5 · BE 44,135.4",
     "tpSteps": [
@@ -145,13 +145,13 @@
       },
       {
         "name": "1분봉 일목 구름대 & 전환/기준선",
-        "val": "구름대 중립",
-        "ok": false
+        "val": "구름 하단 이탈",
+        "ok": true
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "0.60x 미달",
-        "ok": false
+        "val": "0.91x 통과",
+        "ok": true
       },
       {
         "name": "순매수 체결강도 (CVD vs MA20)",
