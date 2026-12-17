@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-17T03:41:07Z",
-  "updated_at_kst": "2026-12-17 04:41:07",
-  "btcPrice": 45077.9,
-  "btcChange": "+0.70%",
+  "updated_at": "2026-12-17T03:42:04Z",
+  "updated_at_kst": "2026-12-17 04:42:04",
+  "btcPrice": 45093.5,
+  "btcChange": "+0.77%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1225.48,
-      "avail": 1104.89,
-      "compounding": 122.55,
-      "realizedPnl": -4.24,
-      "realizedPct": "-0.34%",
-      "winText": "오늘 20승 13패 · 승률 61%",
-      "chartCum": "-1.99% (-$24.93)",
+      "total": 1217.53,
+      "avail": 1217.53,
+      "compounding": 121.75,
+      "realizedPnl": -11.58,
+      "realizedPct": "-0.94%",
+      "winText": "오늘 20승 14패 · 승률 59%",
+      "chartCum": "-2.63% (-$32.88)",
       "chartSeries": [
         {
           "date": "12-11",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-17",
-          "bal": 1225.48,
-          "pct": -1.99
+          "bal": 1217.53,
+          "pct": -2.63
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": true,
-    "side": "SHORT",
-    "qty": "0.027 BTC",
-    "unrealized": "-$5.69",
-    "unrealizedPositive": false,
-    "entryBeText": "진입 44,867.2 · SL 45,136.4",
+    "active": false,
+    "side": "FLAT (대기중)",
+    "qty": "0.000 BTC",
+    "unrealized": "$0.00",
+    "unrealizedPositive": true,
+    "entryBeText": "포지션 없음 · 시그널 감시중",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -162,6 +162,11 @@
   },
   "logs": [
     {
+      "time": "04:42:01",
+      "type": "clean",
+      "msg": "[POS_CLOSED] Closed @ 45093.5"
+    },
+    {
       "time": "03:26:11",
       "type": "entry",
       "msg": "[ENTRY_SELL] 0.027 BTC @ 44867.2 (SL 45136.4 / TP1 44508.3)"
@@ -230,11 +235,6 @@
       "time": "14:32:40",
       "type": "tp",
       "msg": "[TP1_FILLED] Rem qty 0.014 -> BE move"
-    },
-    {
-      "time": "14:32:38",
-      "type": "info",
-      "msg": "[TP1_FALLBACK] Closed 0.014 @ 43790.0"
     }
   ]
 }
