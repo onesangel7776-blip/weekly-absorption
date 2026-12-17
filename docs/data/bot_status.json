@@ -2,21 +2,21 @@
   "bot_version": "V3-7",
   "symbol": "BTCUSDT",
   "leverage": 10,
-  "updated_at": "2026-12-17T02:25:07Z",
-  "updated_at_kst": "2026-12-17 03:25:07",
-  "btcPrice": 44810.5,
-  "btcChange": "+0.35%",
+  "updated_at": "2026-12-17T02:26:12Z",
+  "updated_at_kst": "2026-12-17 03:26:12",
+  "btcPrice": 44868.0,
+  "btcChange": "+0.41%",
   "cleanupStatus": "정상 작동중",
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · V3-7 메인 봇 (USDT)",
-      "total": 1226.09,
-      "avail": 1226.09,
-      "compounding": 122.61,
+      "total": 1225.48,
+      "avail": 1104.89,
+      "compounding": 122.55,
       "realizedPnl": -4.24,
       "realizedPct": "-0.34%",
       "winText": "오늘 20승 13패 · 승률 61%",
-      "chartCum": "-1.95% (-$24.32)",
+      "chartCum": "-1.99% (-$24.93)",
       "chartSeries": [
         {
           "date": "12-11",
@@ -50,8 +50,8 @@
         },
         {
           "date": "12-17",
-          "bal": 1226.09,
-          "pct": -1.94
+          "bal": 1225.48,
+          "pct": -1.99
         }
       ]
     },
@@ -79,12 +79,12 @@
     }
   },
   "position": {
-    "active": false,
-    "side": "FLAT (대기중)",
-    "qty": "0.000 BTC",
-    "unrealized": "$0.00",
-    "unrealizedPositive": true,
-    "entryBeText": "포지션 없음 · 시그널 감시중",
+    "active": true,
+    "side": "SHORT",
+    "qty": "0.027 BTC",
+    "unrealized": "-$0.02",
+    "unrealizedPositive": false,
+    "entryBeText": "진입 44,867.2 · SL 45,136.4",
     "tpSteps": [
       {
         "label": "TP1 +8% 대기",
@@ -150,7 +150,7 @@
       },
       {
         "name": "거래량 필터 (Vol > MA20 × 0.9)",
-        "val": "2.95x 통과",
+        "val": "1.05x 통과",
         "ok": true
       },
       {
@@ -161,6 +161,11 @@
     ]
   },
   "logs": [
+    {
+      "time": "03:26:11",
+      "type": "entry",
+      "msg": "[ENTRY_SELL] 0.027 BTC @ 44867.2 (SL 45136.4 / TP1 44508.3)"
+    },
     {
       "time": "01:28:17",
       "type": "clean",
@@ -230,11 +235,6 @@
       "time": "14:32:38",
       "type": "info",
       "msg": "[TP1_FALLBACK] Closed 0.014 @ 43790.0"
-    },
-    {
-      "time": "14:01:17",
-      "type": "entry",
-      "msg": "[ENTRY_SELL] 0.028 BTC @ 44157.5 (SL 44422.4 / TP1 43804.2)"
     }
   ]
 }
