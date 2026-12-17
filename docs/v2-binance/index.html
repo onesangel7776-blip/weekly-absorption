@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>가족 커맨드 센터 V-2 · V3-7 봇 실시간 연동</title>
+  <title>가족 커맨드 센터 V-2 · SWEEP6 바이낸스 봇</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,726 +28,266 @@
     };
   </script>
   <style>
-    body {
-      background-color: #0B0F17;
-      color: #F1F5F9;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0B0F17;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E293B;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
+    body { background-color: #0B0F17; color: #F1F5F9; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0F17; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
-
-  <!-- Main Container -->
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Header & Bot Telemetry Status -->
     <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-borderSubtle">
-      <div>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center">
-            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">가족 커맨드 센터 V-2 · V3-7 브릿지</h1>
-            <p class="text-xs sm:text-sm text-slate-400">GitHub Pages 정적 JSON 스냅샷 동기화 · BTCUSDT 10x Isolated 복리 봇</p>
-          </div>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">가족 커맨드 센터 V-2 · SWEEP6</h1>
+          <p class="text-xs sm:text-sm text-slate-400" id="subtitle">바이낸스 USDT-M · 6코인 3분봉 스윕 · 10x Isolated · 추적손절 2%</p>
         </div>
       </div>
-
-      <!-- Read-Only Bot Sync Status Pill -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle" id="sync-status-card">
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle">
           <span class="relative flex h-2.5 w-2.5">
             <span id="sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
             <span id="sync-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
           </span>
           <div class="text-xs">
-            <div class="font-semibold text-amber-400" id="sync-title">docs/data/bot_status.json 연결 대기중...</div>
-            <div class="text-slate-400 font-mono text-[11px]" id="sync-meta">스냅샷 수신 확인중 · API 키 서버 격리됨</div>
+            <div class="font-semibold text-amber-400" id="sync-title">상태 파일 연결 대기중...</div>
+            <div class="text-slate-400 font-mono text-[11px]" id="sync-meta">docs/data/bot_status.json</div>
           </div>
         </div>
-        <button id="manual-refresh-btn" class="p-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-slate-300 hover:text-white transition-colors" title="JSON 스냅샷 즉시 다시 읽기">
-          <svg id="refresh-icon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
+        <button id="refresh-btn" class="p-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-slate-300" title="다시 읽기" aria-label="다시 읽기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
         </button>
       </div>
     </header>
 
-    <!-- Error / Waiting Notice Banner (Hidden when connected) -->
-    <div id="connection-alert" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <div>
-        <span class="font-semibold text-amber-300">스냅샷 파일 대기 또는 경로 미발견:</span>
-        <span id="connection-alert-msg" class="ml-1 text-slate-300">VPS 봇에서 <code class="font-mono text-amber-300">docs/data/bot_status.json</code> 파일을 생성·푸시하면 자동으로 실시간 데이터가 표시됩니다.</span>
-      </div>
-      <span class="font-mono text-[11px] text-amber-400 shrink-0">자동 폴링 주기: 15초</span>
-    </div>
+    <div id="alert" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200"></div>
 
-    <!-- Family Account Filter Tabs -->
     <nav class="flex flex-wrap items-center justify-between gap-3">
-      <div class="inline-flex p-1 rounded-xl bg-surface border border-borderSubtle" id="account-tabs">
-        <button data-account="all" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-white shadow">
-          가족 합산 (All)
-        </button>
-        <button data-account="dad" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
-          <span>아빠</span>
-          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">V3-7</span>
-        </button>
-        <button data-account="son" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
-          아들
-        </button>
-        <button data-account="daughter" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
-          딸
-        </button>
-      </div>
-
-      <!-- 모듈 이동 (v-1 페이지와 같은 순서) -->
-      <div class="flex flex-wrap gap-2" id="module-links">
+      <div class="flex flex-wrap gap-2">
         <a href="../" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-400 bg-surface border border-borderSubtle hover:text-emerald-300 hover:border-emerald-500/50 transition-colors">커맨드 센터</a>
         <a href="../v1-euro/" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-400 bg-surface border border-borderSubtle hover:text-emerald-300 hover:border-emerald-500/50 transition-colors">v-1 유로</a>
         <a href="../v3-dividend/" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-400 bg-surface border border-borderSubtle hover:text-emerald-300 hover:border-emerald-500/50 transition-colors">v-3 배당</a>
         <a href="../journal.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-400 bg-surface border border-borderSubtle hover:text-emerald-300 hover:border-emerald-500/50 transition-colors">v-4 주간 스윙</a>
         <a href="../v5-ma-delta/" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-400 bg-surface border border-borderSubtle hover:text-emerald-300 hover:border-emerald-500/50 transition-colors">v-5 단타</a>
       </div>
-
       <div class="text-xs text-slate-400 font-mono flex items-center gap-2">
-        <span>BTC 현재가:</span>
-        <span id="btc-live-price" class="text-white font-semibold text-sm tabular-nums">$0.0</span>
-        <span id="btc-price-change" class="text-slate-400 tabular-nums">(0.00%)</span>
+        <span id="mode-badge" class="px-2 py-0.5 rounded bg-slate-800 border border-borderSubtle text-slate-300">-</span>
+        <span id="status-badge" class="px-2 py-0.5 rounded bg-slate-800 border border-borderSubtle text-slate-300">-</span>
       </div>
     </nav>
 
-    <!-- 4-Column KPI Summary Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <!-- Card 1: Total Balance & Dynamic Compounding Margin -->
-      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400" id="kpi-balance-label">가족 합산 자산 (USDT)</span>
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">10x ISOLATED</span>
-        </div>
-        <div>
-          <div class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white tabular-nums" id="kpi-total-balance">$0.00</div>
-          <div class="mt-1.5 flex items-center justify-between text-xs">
-            <span class="text-slate-400">가용 잔고: <strong class="text-slate-200 font-mono tabular-nums" id="kpi-avail-balance">$0.00</strong></span>
-            <span class="text-cyan-400 font-mono tabular-nums" id="kpi-compounding">10% 복리: $0.00</span>
-          </div>
-        </div>
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-2xl bg-surface border border-borderSubtle">
+        <div class="text-xs text-slate-400">선물 잔고 (USDT)</div>
+        <div class="mt-1 text-2xl font-semibold tabular-nums text-white" id="m-total">-</div>
+        <div class="text-[11px] text-slate-500 font-mono" id="m-avail">-</div>
       </div>
-
-      <!-- Card 2: Today Realized PnL -->
-      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">오늘 실현손익 (24h Realized)</span>
-          <span class="text-[11px] font-mono text-slate-500">BTCUSDT</span>
-        </div>
-        <div>
-          <div class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-slate-300 tabular-nums" id="kpi-realized-pnl">$0.00</div>
-          <div class="mt-1.5 flex items-center justify-between text-xs">
-            <span class="text-slate-400 font-mono tabular-nums" id="kpi-realized-pct">0.00% ROE</span>
-            <span class="text-slate-400" id="kpi-win-count">데이터 대기중</span>
-          </div>
-        </div>
+      <div class="p-4 rounded-2xl bg-surface border border-borderSubtle">
+        <div class="text-xs text-slate-400">오늘 실현손익</div>
+        <div class="mt-1 text-2xl font-semibold tabular-nums" id="m-today">-</div>
+        <div class="text-[11px] text-slate-500 font-mono" id="m-wins">-</div>
       </div>
-
-      <!-- Card 3: Active Position & TP/BE Status -->
-      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">실시간 포지션 &amp; 익절 단계</span>
-          <span id="pos-side-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700">NO POSITION</span>
-        </div>
-        <div>
-          <div class="flex items-baseline justify-between">
-            <span class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-slate-400 tabular-nums" id="kpi-unrealized-pnl">$0.00</span>
-            <span class="text-xs font-mono text-slate-400 tabular-nums" id="pos-entry-be">스냅샷 수신 대기</span>
-          </div>
-          <!-- TP1 / TP2 / TP3 Step Pills -->
-          <div class="mt-2 grid grid-cols-3 gap-1.5 text-[11px] font-mono text-center" id="tp-progress-pills">
-            <div class="py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">TP1 대기</div>
-            <div class="py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">TP2 대기</div>
-            <div class="py-1 rounded bg-slate-800/80 text-slate-400 border border-slate-700">TP3 대기</div>
-          </div>
-        </div>
+      <div class="p-4 rounded-2xl bg-surface border border-borderSubtle">
+        <div class="text-xs text-slate-400">누적 (봇 시작 이후)</div>
+        <div class="mt-1 text-2xl font-semibold tabular-nums" id="m-cum">-</div>
+        <div class="text-[11px] text-slate-500 font-mono" id="m-cumwin">-</div>
       </div>
-
-      <!-- Card 4: Daily 2-of-3 Majority Vote Bias -->
-      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">일봉 2-of-3 다수결 바이어스</span>
-          <span class="text-[11px] font-mono text-slate-500">10분 캐시</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-slate-300" id="kpi-daily-bias">WAITING</span>
-            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700" id="kpi-vote-score">score 0</span>
-          </div>
-          <div class="mt-1.5 text-xs text-slate-400 truncate" id="kpi-bias-voters">일봉 투표 데이터 대기중</div>
-        </div>
+      <div class="p-4 rounded-2xl bg-surface border border-borderSubtle">
+        <div class="text-xs text-slate-400">고점 대비 낙폭</div>
+        <div class="mt-1 text-2xl font-semibold tabular-nums" id="m-dd">-</div>
+        <div class="text-[11px] text-slate-500 font-mono" id="m-ddlimit">-</div>
       </div>
     </section>
 
-    <!-- V3-7 Algo Diagnostics & Telemetry Panel -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-      <!-- Left 7 Cols: Daily 2-of-3 Pillars & Ichimoku 0.8% Caution Zone Map -->
-      <div class="lg:col-span-7 p-5 rounded-2xl bg-surface border border-borderSubtle space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-borderSubtle pb-3">
-          <div>
-            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-              V3-7 일봉 2-of-3 투표 진단 &amp; 일목 0.8% 저항 가드
-            </h2>
-            <p class="text-xs text-slate-400 mt-0.5">엘리어트 · 하모닉 · 일목(4조건 중 3개 이상) 다수결 합의 및 추격진입 차단 맵</p>
-          </div>
-          <span id="sr-guard-badge" class="self-start sm:self-auto px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700">
-            S/R 가드: 대기
-          </span>
-        </div>
-
-        <!-- 3 Voting Pillars -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- Pillar 1: Elliott -->
-          <div class="p-3.5 rounded-xl bg-obsidian/70 border border-borderSubtle space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-medium">1. 엘리어트 파동</span>
-              <span id="pillar-elliott-vote" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-700/60 text-slate-300">0</span>
-            </div>
-            <div id="pillar-elliott-desc" class="text-xs font-mono text-slate-400">수신 대기중</div>
-            <div class="text-[11px] text-slate-500">4.0% 주요 스윙 + 20d/50d 파동</div>
-          </div>
-
-          <!-- Pillar 2: Harmonic -->
-          <div class="p-3.5 rounded-xl bg-obsidian/70 border border-borderSubtle space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-medium">2. 하모닉 패턴</span>
-              <span id="pillar-harmonic-vote" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-700/60 text-slate-300">0</span>
-            </div>
-            <div id="pillar-harmonic-desc" class="text-xs font-mono text-slate-400">수신 대기중</div>
-            <div class="text-[11px] text-slate-500">XABCD 피보나치 PRZ / 확장</div>
-          </div>
-
-          <!-- Pillar 3: Daily Ichimoku -->
-          <div class="p-3.5 rounded-xl bg-obsidian/70 border border-borderSubtle space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-medium">3. 일목균형표 (4조건)</span>
-              <span id="pillar-ichi-vote" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-700/60 text-slate-300">0</span>
-            </div>
-            <div id="pillar-ichi-desc" class="text-xs font-mono text-slate-400">수신 대기중</div>
-            <div class="text-[11px] text-slate-500">선행구름·전환기준·기울기·후행</div>
-          </div>
-        </div>
-
-        <!-- Ichimoku S/R Proximity Visual Map -->
-        <div class="p-4 rounded-xl bg-obsidian/70 border border-borderSubtle space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-medium text-slate-300">일봉 일목 지지/저항 경계선 맵 (0.8% 이내 진입 차단)</span>
-            <span id="sr-detail-text" class="font-mono text-slate-400">스냅샷 수신 시 이격도 자동 계산</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-            <div class="p-2.5 rounded-lg bg-surface border border-borderSubtle">
-              <div class="text-[11px] text-slate-400">일봉 구름 하단</div>
-              <div id="map-cloud-bot" class="text-sm font-semibold text-slate-200 mt-0.5 tabular-nums">-</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-surface border border-borderSubtle">
-              <div class="text-[11px] text-slate-400">일봉 구름 상단</div>
-              <div id="map-cloud-top" class="text-sm font-semibold text-slate-200 mt-0.5 tabular-nums">-</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-surface border border-borderSubtle">
-              <div class="text-[11px] text-slate-400">일봉 기준선 (Kijun)</div>
-              <div id="map-kijun" class="text-sm font-semibold text-amber-300 mt-0.5 tabular-nums">-</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right 5 Cols: Closed 1m Candle Signal Gates & Algo Order Cleanup -->
-      <div class="lg:col-span-5 p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-4">
-        <div>
-          <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-            <div>
-              <h2 class="text-sm font-semibold text-white">1분봉 마감 시그널 게이트</h2>
-              <p class="text-xs text-slate-400 mt-0.5">직전 확정 2연속 1분봉 기준 진입 필터</p>
-            </div>
-            <span id="m1-signal-status" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700">
-              대기중
-            </span>
-          </div>
-
-          <div class="mt-4 space-y-2.5 text-xs font-mono" id="m1-filter-list">
-            <div class="p-3 rounded-xl bg-obsidian/70 border border-borderSubtle text-slate-500 text-center">
-              docs/data/bot_status.json 수신 후 시그널 필터 상태가 표시됩니다.
-            </div>
-          </div>
-        </div>
-
-        <!-- Algo Cleanup & Compounding Footer -->
-        <div class="p-3.5 rounded-xl bg-obsidian/80 border border-borderSubtle flex items-center justify-between text-xs">
-          <div>
-            <div class="text-slate-300 font-medium">알고리즘 조건부 주문 정리 (Algo Cleanup)</div>
-            <div class="text-slate-500 text-[11px] mt-0.5">BE 이동 및 포지션 종료 시 잔여 STOP/TP 자동 일괄 취소</div>
-          </div>
-          <span id="cleanup-status-badge" class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">대기중</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Grid: Cumulative PnL Curve & Live Bot Execution Log -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-      <!-- Cumulative PnL Chart (7 Cols) -->
-      <div class="lg:col-span-7 p-5 rounded-2xl bg-surface border border-borderSubtle space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold text-white">최근 7일 누적 수익 곡선 (복리 반영)</h2>
-            <p class="text-xs text-slate-400">마우스를 올리면 일자별 손익과 잔고 추이를 확인할 수 있습니다</p>
-          </div>
-          <div class="text-right font-mono">
-            <span class="text-xs text-slate-400">7일 누적: </span>
-            <span id="chart-cum-pct" class="text-sm font-bold text-slate-300">0.00% ($0.00)</span>
-          </div>
-        </div>
-
-        <!-- Interactive SVG Chart Container -->
-        <div class="relative w-full h-52 pt-2" id="chart-container">
-          <svg id="pnl-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
-          <div id="chart-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-xl bg-slate-900/95 border border-slate-700 shadow-xl text-xs font-mono">
-            <div id="tt-date" class="text-slate-400 mb-0.5">-</div>
-            <div id="tt-val" class="text-emerald-400 font-bold">$0.00 (0.00%)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live V3-7 Bot Execution Log Feed (5 Cols) -->
-      <div class="lg:col-span-5 p-5 rounded-2xl bg-surface border border-borderSubtle flex flex-col justify-between space-y-3">
+    <section class="grid lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 p-5 rounded-2xl bg-surface border border-borderSubtle space-y-3">
         <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-          <h2 class="text-sm font-semibold text-white">V3-7 실시간 실행 로그 (<code class="font-mono text-xs text-slate-400">trades.log</code>)</h2>
-          <span class="text-[11px] font-mono text-slate-400">최근 이벤트</span>
+          <h2 class="text-sm font-semibold text-white">보유 포지션</h2>
+          <span class="text-[11px] font-mono text-slate-400" id="pos-count">-</span>
         </div>
-        <div id="bot-log-feed" class="space-y-2 max-h-52 overflow-y-auto pr-1 font-mono text-[11px] leading-relaxed">
-          <div class="p-2.5 rounded-lg bg-obsidian/80 border border-borderSubtle/80 text-slate-500">
-            로그 데이터 수신 대기중...
-          </div>
+        <div id="positions" class="text-sm text-slate-500">데이터 대기중...</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle space-y-3">
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+          <h2 class="text-sm font-semibold text-white">최근 7일 잔고</h2>
+          <span class="text-[11px] font-mono text-slate-400" id="chart-cum">-</span>
+        </div>
+        <div id="chart" class="h-40"></div>
+      </div>
+    </section>
+
+    <section class="p-5 rounded-2xl bg-surface border border-borderSubtle space-y-3">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+        <h2 class="text-sm font-semibold text-white">6코인 감시 현황</h2>
+        <span class="text-[11px] font-mono text-slate-400">마지막 신호 · 차단 사유</span>
+      </div>
+      <div id="coins" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-4">
+      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle space-y-3">
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+          <h2 class="text-sm font-semibold text-white">최근 매매</h2>
+          <span class="text-[11px] font-mono text-slate-400">최근 20건</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs tabular-nums">
+            <thead class="text-slate-400">
+              <tr class="text-left"><th class="py-1.5 pr-2 font-medium">청산</th><th class="pr-2 font-medium">코인</th><th class="pr-2 font-medium">방향</th><th class="pr-2 font-medium text-right">진입 → 청산</th><th class="pr-2 font-medium text-right">손익</th><th class="font-medium text-right">보유</th></tr>
+            </thead>
+            <tbody id="trades"><tr><td colspan="6" class="py-3 text-slate-500">아직 매매 없음</td></tr></tbody>
+          </table>
         </div>
       </div>
-
+      <div class="p-5 rounded-2xl bg-surface border border-borderSubtle space-y-3">
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+          <h2 class="text-sm font-semibold text-white">봇 이벤트</h2>
+          <span class="text-[11px] font-mono text-slate-400">최근 20건</span>
+        </div>
+        <div id="logs" class="space-y-1.5 max-h-72 overflow-y-auto pr-1 font-mono text-[11px] leading-relaxed text-slate-500">데이터 대기중...</div>
+      </div>
     </section>
+
+    <footer class="text-[11px] text-slate-500 font-mono pb-4" id="footer">-</footer>
   </div>
 
   <script>
-    // GitHub Pages 배포 경로(docs/data/bot_status.json 또는 data/bot_status.json) 순차 조회
-    const SNAPSHOT_URLS = [
-      './data/bot_status.json',
-      '../data/bot_status.json',
-      './docs/data/bot_status.json',
-      '../docs/data/bot_status.json'
-    ];
-    const POLL_INTERVAL_MS = 15000;
+    const URLS = ['../data/bot_status.json', './data/bot_status.json'];
+    const POLL_MS = 15000;
+    const STALE_MS = 12 * 60 * 1000;
+    let last = null;
 
-    let liveData = null;
-    let currentAccountKey = 'all';
-    let lastUpdatedIso = null;
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const usd = (v) => { const n = Number(v) || 0; return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    const signed = (v) => (Number(v) > 0 ? '+' : '') + usd(v);
+    const tone = (v) => Number(v) > 0 ? 'text-emerald-400' : (Number(v) < 0 ? 'text-rose-400' : 'text-slate-300');
+    const px = (v) => { const n = Number(v); if (!isFinite(n) || v === null) return '-'; return n >= 100 ? n.toLocaleString('en-US', {maximumFractionDigits: 1}) : n >= 1 ? n.toFixed(3) : n.toPrecision(4); };
+    const coin = (s) => String(s || '').replace('USDT', '');
 
-    function formatUSD(val) {
-      const num = Number(val) || 0;
-      return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function rel(iso) {
+      const t = Date.parse(iso); if (isNaN(t)) return '시간 정보 없음';
+      const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+      if (s < 60) return s + '초 전'; const m = Math.floor(s / 60);
+      if (m < 60) return m + '분 전'; return Math.floor(m / 60) + '시간 ' + (m % 60) + '분 전';
     }
 
-    function formatRelativeTime(isoString) {
-      if (!isoString) return '시간 정보 없음';
-      const parsed = Date.parse(isoString);
-      if (Number.isNaN(parsed)) return isoString;
-      const diffSec = Math.max(0, Math.floor((Date.now() - parsed) / 1000));
-      if (diffSec < 60) return `${diffSec}초 전`;
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin}분 전`;
-      const diffHr = Math.floor(diffMin / 60);
-      return `${diffHr}시간 ${diffMin % 60}분 전`;
+    function setSync(state, meta) {
+      const map = { ok: ['emerald', 'SWEEP6 실시간 수신중'], stale: ['amber', '상태 갱신 지연'], off: ['rose', '상태 파일 없음'], old: ['amber', '아직 V3-7 상태 파일입니다'] };
+      const [c, title] = map[state];
+      $('sync-ping').className = `animate-ping absolute inline-flex h-full w-full rounded-full bg-${c}-400 opacity-75`;
+      $('sync-dot').className = `relative inline-flex rounded-full h-2.5 w-2.5 bg-${c}-500`;
+      $('sync-title').className = `font-semibold text-${c}-400`;
+      $('sync-title').textContent = title;
+      $('sync-meta').textContent = meta;
+      const a = $('alert');
+      if (state === 'ok') { a.classList.add('hidden'); return; }
+      a.classList.remove('hidden');
+      a.textContent = state === 'stale' ? `마지막 갱신이 ${meta.replace('갱신 ', '')}입니다. 봇은 5분마다 올리므로 VPS의 SWEEP6 창과 GitHub 토큰을 확인하세요.`
+        : state === 'old' ? 'SWEEP6 실전 봇이 아직 상태를 올리지 않았습니다. V3-7이 마지막으로 올린 파일이 남아 있습니다.'
+        : 'docs/data/bot_status.json을 읽지 못했습니다.';
     }
 
-    function setConnectionStatus(state, detailText) {
-      const ping = document.getElementById('sync-ping');
-      const dot = document.getElementById('sync-dot');
-      const title = document.getElementById('sync-title');
-      const meta = document.getElementById('sync-meta');
-      const alertBox = document.getElementById('connection-alert');
-      const alertMsg = document.getElementById('connection-alert-msg');
-
-      if (state === 'connected') {
-        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
-        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
-        title.className = 'font-semibold text-emerald-400';
-        title.textContent = 'V3-7 봇 실시간 수신중';
-        meta.textContent = detailText;
-        alertBox.classList.add('hidden');
-      } else if (state === 'stale') {
-        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
-        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
-        title.className = 'font-semibold text-amber-400';
-        title.textContent = 'V3-7 스냅샷 지연됨';
-        meta.textContent = detailText;
-        alertBox.classList.remove('hidden');
-        alertMsg.innerHTML = `마지막 스냅샷 수신 이후 시간이 경과했습니다 (${detailText}). VPS 봇 프로세스 및 GitHub 푸시 상태를 확인해 주세요.`;
-      } else {
-        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75';
-        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
-        title.className = 'font-semibold text-rose-400';
-        title.textContent = 'bot_status.json 연결 대기';
-        meta.textContent = detailText;
-        alertBox.classList.remove('hidden');
-        alertMsg.innerHTML = `아직 <code class="font-mono text-amber-300">docs/data/bot_status.json</code> 파일을 찾을 수 없습니다. VPS 봇에서 JSON 스냅샷을 푸시하면 자동으로 전환됩니다.`;
+    async function load() {
+      let d = null;
+      for (const u of URLS) {
+        try { const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { d = await r.json(); break; } } catch (e) {}
       }
+      if (!d) { if (!last) setSync('off', 'docs/data/bot_status.json'); return; }
+      last = d;
+      if (d.bot_version !== 'SWEEP6') { setSync('old', `${d.bot_version || '?'} · ${rel(d.updated_at)}`); return; }
+      const stale = Date.now() - Date.parse(d.updated_at) > STALE_MS;
+      setSync(stale ? 'stale' : 'ok', '갱신 ' + rel(d.updated_at));
+      render(d);
     }
 
-    async function fetchBotSnapshot() {
-      const cacheBuster = `?t=${Date.now()}`;
-      let fetchedJson = null;
+    function render(d) {
+      const acc = (d.accounts && d.accounts.dad) || {};
+      const st = d.stats || {};
+      const cfg = d.config || {};
+      $('mode-badge').textContent = `${d.mode || '-'} · 증거금 ${Math.round((d.marginPct || 0) * 100)}% x ${d.leverage || '-'}배`;
+      $('status-badge').textContent = d.cleanupStatus || '-';
+      $('status-badge').className = 'px-2 py-0.5 rounded border ' + (d.halted ? 'bg-rose-500/10 border-rose-500/40 text-rose-300' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300');
 
-      for (const baseUrl of SNAPSHOT_URLS) {
-        try {
-          const res = await fetch(baseUrl + cacheBuster, { cache: 'no-store' });
-          if (res.ok) {
-            fetchedJson = await res.json();
-            break;
-          }
-        } catch (err) {
-          // Try next fallback path
-        }
-      }
+      $('m-total').textContent = usd(acc.total);
+      $('m-avail').textContent = '사용 가능 ' + usd(acc.avail) + ' · 1회 증거금 ' + usd(acc.compounding);
+      $('m-today').textContent = signed(acc.realizedPnl); $('m-today').className = 'mt-1 text-2xl font-semibold tabular-nums ' + tone(acc.realizedPnl);
+      $('m-wins').textContent = (acc.winText || '-') + ' · ' + (acc.realizedPct || '');
+      $('m-cum').textContent = signed(st.pnl); $('m-cum').className = 'mt-1 text-2xl font-semibold tabular-nums ' + tone(st.pnl);
+      const tr = Number(st.trades) || 0;
+      $('m-cumwin').textContent = `${tr}회 · 승 ${st.wins || 0} · 승률 ${tr ? Math.round((st.wins || 0) / tr * 100) : 0}%`;
+      const dd = Number(d.drawdownPct) || 0;
+      $('m-dd').textContent = (dd > 0 ? '-' : '') + dd.toFixed(2) + '%';
+      $('m-dd').className = 'mt-1 text-2xl font-semibold tabular-nums ' + (dd >= 10 ? 'text-rose-400' : dd >= 5 ? 'text-amber-400' : 'text-slate-200');
+      $('m-ddlimit').textContent = `고점 ${usd(d.peak)} · -${cfg.ddHalt || 20}%면 신규 진입 중지`;
 
-      if (!fetchedJson) {
-        if (!liveData) {
-          setConnectionStatus('offline', 'JSON 파일 미발견 · API 키 서버 격리됨');
-        }
-        return;
-      }
+      const pos = d.positions || [];
+      $('pos-count').textContent = `${pos.length} / ${cfg.maxPos || 3} (같은 방향 최대 ${cfg.maxSameSide || 2})`;
+      $('positions').innerHTML = pos.length ? `<div class="overflow-x-auto"><table class="w-full text-xs tabular-nums">
+        <thead class="text-slate-400"><tr class="text-left"><th class="py-1.5 pr-2 font-medium">코인</th><th class="pr-2 font-medium">방향</th><th class="pr-2 font-medium text-right">진입</th><th class="pr-2 font-medium text-right">현재</th><th class="pr-2 font-medium text-right">손절</th><th class="pr-2 font-medium text-right">미실현</th><th class="font-medium text-right">진입 시각</th></tr></thead><tbody>` +
+        pos.map(p => `<tr class="border-t border-borderSubtle/60"><td class="py-2 pr-2 text-white font-semibold">${esc(coin(p.symbol))}</td>
+          <td class="pr-2 ${p.side === 'LONG' ? 'text-emerald-400' : 'text-rose-400'}">${p.side === 'LONG' ? '롱' : '숏'}</td>
+          <td class="pr-2 text-right">${esc(px(p.entry))}</td><td class="pr-2 text-right text-white">${esc(px(p.price))}</td>
+          <td class="pr-2 text-right text-amber-300">${esc(px(p.stop))}</td>
+          <td class="pr-2 text-right ${tone(p.upnl)}">${esc(signed(p.upnl))} <span class="text-slate-500">(${esc(Number(p.upnlPct).toFixed(2))}%)</span></td>
+          <td class="text-right text-slate-400">${esc(p.entryTime)}</td></tr>`).join('') + '</tbody></table></div>'
+        : '<div class="py-6 text-center text-slate-500">포지션 없음 · 신호 감시중</div>';
 
-      liveData = fetchedJson;
-      lastUpdatedIso = fetchedJson.updated_at || fetchedJson.updatedAt || null;
+      $('coins').innerHTML = (d.coins || []).map(c => {
+        const ch = Number(c.chg);
+        return `<div class="p-3 rounded-xl bg-obsidian/70 border ${c.holding ? 'border-emerald-500/40' : 'border-borderSubtle'}">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">${esc(coin(c.symbol))}</span>
+            ${c.holding ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">보유중</span>' : ''}
+          </div>
+          <div class="mt-1 text-sm tabular-nums text-slate-200">${esc(px(c.price))} <span class="text-xs ${tone(ch)}">${isFinite(ch) && c.chg !== null ? (ch > 0 ? '+' : '') + ch.toFixed(2) + '%' : ''}</span></div>
+          <div class="mt-1 text-[11px] text-slate-500">${esc(c.lastSignal || '봇 시작 이후 신호 없음')}</div></div>`;
+      }).join('');
 
-      const relTime = formatRelativeTime(lastUpdatedIso);
-      const parsedTime = lastUpdatedIso ? Date.parse(lastUpdatedIso) : NaN;
-      const isStale = !Number.isNaN(parsedTime) && (Date.now() - parsedTime > 180000);
+      const trades = d.trades || [];
+      $('trades').innerHTML = trades.length ? trades.map(t => `<tr class="border-t border-borderSubtle/60">
+        <td class="py-1.5 pr-2 text-slate-400">${esc(String(t.time).slice(5, 16))}</td>
+        <td class="pr-2 text-white">${esc(coin(t.symbol))}</td>
+        <td class="pr-2 ${t.side === 'LONG' ? 'text-emerald-400' : 'text-rose-400'}">${t.side === 'LONG' ? '롱' : '숏'}</td>
+        <td class="pr-2 text-right">${esc(px(t.entry))} → ${esc(px(t.exit))}</td>
+        <td class="pr-2 text-right ${tone(t.pnl)}">${esc(signed(t.pnl))}</td>
+        <td class="text-right text-slate-400">${esc(t.mins)}분</td></tr>`).join('')
+        : '<tr><td colspan="6" class="py-3 text-slate-500">아직 매매 없음</td></tr>';
 
-      setConnectionStatus(
-        isStale ? 'stale' : 'connected',
-        `JSON 갱신: ${relTime} · API 키 서버 격리됨`
-      );
+      const color = { entry: 'text-sky-300', tp: 'text-emerald-300', sl: 'text-rose-300', warn: 'text-amber-300', skip: 'text-slate-400', info: 'text-slate-300' };
+      const logs = d.logs || [];
+      $('logs').innerHTML = logs.length ? logs.map(l => `<div class="p-2 rounded-lg bg-obsidian/80 border border-borderSubtle/80">
+        <span class="text-slate-500">${esc(l.time)}</span> <span class="${color[l.type] || 'text-slate-300'}">${esc(l.msg)}</span></div>`).join('')
+        : '<div class="text-slate-500">이벤트 없음</div>';
 
-      renderDashboard();
+      $('chart-cum').textContent = acc.chartCum || '-';
+      drawChart(acc.chartSeries || []);
+      $('footer').textContent = `SWEEP6 · 3분봉 · 손절 ${cfg.sl || 2}% · 추적 ${cfg.trail || 2}% · 갱신 ${d.updated_at_kst || '-'} KST · 백테스트 결과는 실전 수익을 보장하지 않습니다.`;
     }
 
-    function buildAllAccountFallback(accountsObj) {
-      const keys = ['dad', 'son', 'daughter'].filter(k => accountsObj && accountsObj[k]);
-      const sum = (field) => keys.reduce((acc, k) => acc + (Number(accountsObj[k][field]) || 0), 0);
-      const total = sum('total');
-      const avail = sum('avail');
-      const compounding = sum('compounding') || total * 0.1;
-      const realizedPnl = sum('realizedPnl');
-      const baseBal = total - realizedPnl;
-      const pct = baseBal > 0 ? ((realizedPnl / baseBal) * 100).toFixed(2) : '0.00';
-
-      return {
-        label: '가족 합산 자산 (USDT)',
-        total,
-        avail,
-        compounding,
-        realizedPnl,
-        realizedPct: `${realizedPnl >= 0 ? '+' : ''}${pct}%`,
-        winText: keys.map(k => accountsObj[k].winText).filter(Boolean).join(' · ') || '실시간 동기화 완료',
-        chartCum: accountsObj.dad?.chartCum || '0.00% ($0.00)',
-        chartSeries: accountsObj.dad?.chartSeries || []
-      };
+    function drawChart(s) {
+      const el = $('chart');
+      if (s.length < 2) { el.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-500">하루 이상 쌓이면 표시됩니다</div>'; return; }
+      const W = 320, H = 150, P = 18, v = s.map(x => Number(x.bal));
+      const lo = Math.min(...v), hi = Math.max(...v), span = (hi - lo) || 1;
+      const X = i => P + i * (W - 2 * P) / (s.length - 1), Y = b => H - P - (b - lo) / span * (H - 2 * P);
+      const pts = v.map((b, i) => `${X(i).toFixed(1)},${Y(b).toFixed(1)}`).join(' ');
+      const up = v[v.length - 1] >= v[0], c = up ? '#34d399' : '#fb7185';
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-full" role="img" aria-label="최근 7일 잔고 추이">
+        <polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        ${v.map((b, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="3" fill="${c}"><title>${esc(s[i].date)} ${esc(usd(b))}</title></circle>
+        <text x="${X(i).toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="9" fill="#64748b">${esc(s[i].date)}</text>`).join('')}
+      </svg>`;
     }
 
-    function renderDashboard() {
-      if (!liveData) return;
-
-      const accounts = liveData.accounts || {};
-      const acc = accounts[currentAccountKey] || (currentAccountKey === 'all' ? buildAllAccountFallback(accounts) : null);
-
-      const btcPrice = Number(liveData.btcPrice ?? liveData.btc_price ?? 0);
-      const btcChange = String(liveData.btcChange ?? liveData.btc_change ?? '0.00%');
-      document.getElementById('btc-live-price').textContent = '$' + btcPrice.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      const priceChgEl = document.getElementById('btc-price-change');
-      priceChgEl.textContent = btcChange.startsWith('(') ? btcChange : `(${btcChange})`;
-      priceChgEl.className = btcChange.includes('-') ? 'text-rose-400 tabular-nums' : 'text-emerald-400 tabular-nums';
-
-      if (acc) {
-        document.getElementById('kpi-balance-label').textContent = acc.label || '계좌 자산 (USDT)';
-        document.getElementById('kpi-total-balance').textContent = formatUSD(acc.total);
-        document.getElementById('kpi-avail-balance').textContent = formatUSD(acc.avail);
-        const compVal = acc.compounding !== undefined ? acc.compounding : (Number(acc.total) || 0) * 0.1;
-        document.getElementById('kpi-compounding').textContent = `10% 복리: ${formatUSD(compVal)}`;
-
-        const rPnl = Number(acc.realizedPnl) || 0;
-        const rPnlEl = document.getElementById('kpi-realized-pnl');
-        rPnlEl.textContent = (rPnl > 0 ? '+' : rPnl < 0 ? '-' : '') + formatUSD(Math.abs(rPnl));
-        rPnlEl.className = `text-2xl sm:text-3xl font-bold font-mono tracking-tight tabular-nums ${
-          rPnl > 0 ? 'text-emerald-400' : rPnl < 0 ? 'text-rose-400' : 'text-slate-300'
-        }`;
-        const rPct = String(acc.realizedPct || '0.00%');
-        document.getElementById('kpi-realized-pct').textContent = rPct.includes('ROE') ? rPct : `${rPct} ROE`;
-        document.getElementById('kpi-win-count').textContent = acc.winText || '-';
-
-        document.getElementById('chart-cum-pct').textContent = acc.chartCum || '0.00% ($0.00)';
-        renderChart(acc.chartSeries || []);
-      }
-
-      const pos = liveData.position || {};
-      const posBadge = document.getElementById('pos-side-badge');
-      const isActive = Boolean(pos.active);
-      const isShort = String(pos.side || '').toUpperCase().includes('SHORT');
-
-      posBadge.textContent = isActive ? `${pos.side} ${pos.qty || ''}`.trim() : (pos.side || 'NO POSITION');
-      if (isActive) {
-        posBadge.className = isShort
-          ? 'px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30'
-          : 'px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-      } else {
-        posBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700';
-      }
-
-      const uPnlEl = document.getElementById('kpi-unrealized-pnl');
-      const uPnlStr = String(pos.unrealized || '$0.00');
-      uPnlEl.textContent = uPnlStr;
-      if (!isActive) {
-        uPnlEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight tabular-nums text-slate-400';
-      } else if (uPnlStr.includes('-') || pos.unrealizedPositive === false) {
-        uPnlEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight tabular-nums text-rose-400';
-      } else {
-        uPnlEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight tabular-nums text-emerald-400';
-      }
-      document.getElementById('pos-entry-be').textContent = pos.entryBeText || '-';
-
-      const tpSteps = Array.isArray(pos.tpSteps) && pos.tpSteps.length
-        ? pos.tpSteps
-        : [
-            { label: 'TP1 대기', done: false },
-            { label: 'TP2 대기', done: false },
-            { label: 'TP3 대기', done: false }
-          ];
-      document.getElementById('tp-progress-pills').innerHTML = tpSteps.map(step => `
-        <div class="py-1 rounded border font-semibold ${step.done
-          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-          : 'bg-slate-800/80 text-slate-400 border-slate-700'}">
-          ${step.label}
-        </div>
-      `).join('');
-
-      const bias = liveData.dailyBias || {};
-      const biasEl = document.getElementById('kpi-daily-bias');
-      const scoreEl = document.getElementById('kpi-vote-score');
-      biasEl.textContent = bias.text || 'NO TRADE';
-      scoreEl.textContent = bias.score || 'score 0';
-      document.getElementById('kpi-bias-voters').textContent = bias.voters || '-';
-
-      const biasColor = bias.color || (String(bias.text).includes('LONG') ? 'emerald' : String(bias.text).includes('SHORT') ? 'rose' : 'slate');
-      if (biasColor === 'emerald') {
-        biasEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight text-emerald-400';
-        scoreEl.className = 'px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-      } else if (biasColor === 'rose') {
-        biasEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight text-rose-400';
-        scoreEl.className = 'px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30';
-      } else {
-        biasEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight text-slate-300';
-        scoreEl.className = 'px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700';
-      }
-
-      applyPillar('elliott', bias.elliott || { vote: '0', type: 'neutral', desc: '-' });
-      applyPillar('harmonic', bias.harmonic || { vote: '0', type: 'neutral', desc: '-' });
-      applyPillar('ichi', bias.ichi || { vote: '0', type: 'neutral', desc: '-' });
-
-      const srMap = liveData.srMap || {};
-      const srBadge = document.getElementById('sr-guard-badge');
-      srBadge.textContent = srMap.badge || 'S/R 가드: 대기';
-      srBadge.className = srMap.blocked
-        ? 'self-start sm:self-auto px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40'
-        : 'self-start sm:self-auto px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-      document.getElementById('sr-detail-text').textContent = srMap.detail || '-';
-      document.getElementById('map-cloud-bot').textContent = srMap.cloudBot || '-';
-      document.getElementById('map-cloud-top').textContent = srMap.cloudTop || '-';
-      document.getElementById('map-kijun').textContent = srMap.kijun || '-';
-
-      const m1 = liveData.m1Filters || {};
-      const m1Status = document.getElementById('m1-signal-status');
-      m1Status.textContent = m1.statusText || '대기중';
-      const statusMap = {
-        emerald: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-        amber: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-        rose: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
-        slate: 'bg-slate-800 text-slate-400 border-slate-700'
-      };
-      m1Status.className = `px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border ${statusMap[m1.statusColor] || statusMap.slate}`;
-
-      const items = Array.isArray(m1.items) ? m1.items : [];
-      document.getElementById('m1-filter-list').innerHTML = items.length
-        ? items.map(item => `
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/70 border border-borderSubtle">
-              <span class="text-slate-300">${item.name}</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${item.ok
-                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">
-                ${item.val}
-              </span>
-            </div>
-          `).join('')
-        : `<div class="p-3 rounded-xl bg-obsidian/70 border border-borderSubtle text-slate-500 text-center">필터 항목 없음</div>`;
-
-      document.getElementById('cleanup-status-badge').textContent = liveData.cleanupStatus || '정상 작동중';
-
-      const logColorMap = {
-        tp: 'text-emerald-400',
-        entry: 'text-cyan-300',
-        bias: 'text-indigo-300',
-        warn: 'text-amber-300',
-        error: 'text-rose-400',
-        info: 'text-slate-200',
-        clean: 'text-slate-400'
-      };
-      const logs = Array.isArray(liveData.logs) ? liveData.logs : [];
-      document.getElementById('bot-log-feed').innerHTML = logs.length
-        ? logs.map(l => `
-            <div class="p-2 rounded-lg bg-obsidian/80 border border-borderSubtle/80">
-              <span class="text-slate-500">[${l.time || '--:--:--'}]</span>
-              <span class="${logColorMap[l.type] || 'text-slate-300'}">${l.msg || ''}</span>
-            </div>
-          `).join('')
-        : `<div class="p-2.5 rounded-lg bg-obsidian/80 border border-borderSubtle/80 text-slate-500">기록된 실행 로그가 없습니다.</div>`;
-    }
-
-    function applyPillar(key, data) {
-      const voteEl = document.getElementById(`pillar-${key}-vote`);
-      const descEl = document.getElementById(`pillar-${key}-desc`);
-      voteEl.textContent = data.vote ?? '0';
-      descEl.textContent = data.desc || '-';
-      descEl.className = 'text-xs font-mono text-slate-200';
-
-      if (data.type === 'bull' || String(data.vote) === '+1' || Number(data.vote) > 0) {
-        voteEl.className = 'px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300';
-      } else if (data.type === 'bear' || Number(data.vote) < 0) {
-        voteEl.className = 'px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300';
-      } else {
-        voteEl.className = 'px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-700/60 text-slate-300';
-      }
-    }
-
-    function renderChart(series) {
-      const svg = document.getElementById('pnl-svg');
-      const tooltip = document.getElementById('chart-tooltip');
-      const width = 600;
-      const height = 180;
-      const padX = 28;
-      const padY = 22;
-
-      if (!Array.isArray(series) || series.length === 0) {
-        svg.innerHTML = `
-          <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#1E293B" stroke-width="1" />
-          <text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#64748B" font-size="12" font-family="JetBrains Mono">수익 곡선 데이터 수신 대기중</text>
-        `;
-        return;
-      }
-
-      const vals = series.map(d => Number(d.bal) || 0);
-      const minVal = Math.min(...vals) * 0.996;
-      const maxVal = Math.max(...vals) * 1.004;
-      const range = maxVal - minVal || 1;
-
-      const points = series.map((d, i) => {
-        const x = series.length === 1
-          ? width / 2
-          : padX + (i / (series.length - 1)) * (width - padX * 2);
-        const y = height - padY - (((Number(d.bal) || 0) - minVal) / range) * (height - padY * 2);
-        return { x, y, ...d };
-      });
-
-      const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-      const areaPath = points.length > 1
-        ? `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${height - padY} L ${points[0].x.toFixed(1)} ${height - padY} Z`
-        : '';
-
-      svg.innerHTML = `
-        <defs>
-          <linearGradient id="pnlGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#10B981" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#10B981" stop-opacity="0.0" />
-          </linearGradient>
-        </defs>
-        <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#1E293B" stroke-width="1" />
-        <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="1" />
-        ${areaPath ? `<path d="${areaPath}" fill="url(#pnlGrad)" />` : ''}
-        ${points.length > 1 ? `<path d="${linePath}" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
-        ${points.map((p, idx) => `
-          <g class="chart-pt cursor-pointer" data-idx="${idx}">
-            <text x="${p.x}" y="${height - 4}" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">${p.date || ''}</text>
-            <circle cx="${p.x}" cy="${p.y}" r="12" fill="transparent" />
-            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#0B0F17" stroke="#10B981" stroke-width="2.5" />
-          </g>
-        `).join('')}
-      `;
-
-      svg.querySelectorAll('.chart-pt').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          const idx = Number(el.getAttribute('data-idx'));
-          const pt = points[idx];
-          const pctNum = Number(pt.pct) || 0;
-          document.getElementById('tt-date').textContent = pt.date || '-';
-          document.getElementById('tt-val').textContent = `${formatUSD(pt.bal)} (${pctNum >= 0 ? '+' : ''}${pctNum.toFixed(2)}%)`;
-          tooltip.style.left = `calc(${(pt.x / width) * 100}% - 55px)`;
-          tooltip.style.top = `${Math.max(0, pt.y - 48)}px`;
-          tooltip.classList.remove('hidden');
-        });
-        el.addEventListener('mouseleave', () => {
-          tooltip.classList.add('hidden');
-        });
-      });
-    }
-
-    document.querySelectorAll('.acc-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        currentAccountKey = tab.getAttribute('data-account');
-        document.querySelectorAll('.acc-tab').forEach(t => {
-          t.classList.remove('bg-slate-800', 'text-white', 'shadow', 'font-semibold');
-          t.classList.add('text-slate-400', 'font-medium');
-        });
-        tab.classList.add('bg-slate-800', 'text-white', 'shadow', 'font-semibold');
-        tab.classList.remove('text-slate-400', 'font-medium');
-        renderDashboard();
-      });
-    });
-
-    document.getElementById('manual-refresh-btn').addEventListener('click', async () => {
-      const icon = document.getElementById('refresh-icon');
-      icon.classList.add('rotate-180');
-      await fetchBotSnapshot();
-      setTimeout(() => icon.classList.remove('rotate-180'), 500);
-    });
-
-    fetchBotSnapshot();
-    setInterval(fetchBotSnapshot, POLL_INTERVAL_MS);
-    setInterval(() => {
-      if (lastUpdatedIso) {
-        const relTime = formatRelativeTime(lastUpdatedIso);
-        document.getElementById('sync-meta').textContent = `JSON 갱신: ${relTime} · API 키 서버 격리됨`;
-      }
-    }, 5000);
+    $('refresh-btn').addEventListener('click', load);
+    load();
+    setInterval(() => { load(); if (last && last.bot_version === 'SWEEP6') setSync(Date.now() - Date.parse(last.updated_at) > STALE_MS ? 'stale' : 'ok', '갱신 ' + rel(last.updated_at)); }, POLL_MS);
   </script>
 </body>
 </html>

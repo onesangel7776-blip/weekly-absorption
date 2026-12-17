@@ -7,7 +7,7 @@
 |---|---|---|
 | `index.html` | 커맨드 센터: 21티커 점수, 6개 기준 가중치, 국면, 주간 4티커와 단타 대상 | `absorption.json` |
 | `v1-euro/` | 유로 봇: 프랍 3곳(TRADEDAY·MFFU·TPT, Tradeify 제외) | `data/euro_status.json` |
-| `v2-binance/` | 바이낸스 V3-7 봇 상태, 최근 7일 손익 곡선 | `data/bot_status.json` |
+| `v2-binance/` | 바이낸스 SWEEP6 봇(6코인 3분봉) 상태: 잔고·포지션·6코인 신호·최근 매매·7일 잔고 (2026-12-17 V3-7에서 교체) | `data/bot_status.json` |
 | `v3-dividend/` | 배당 적립 입력(나·아들·딸) + 10/20/30/40년 예상 | 구글 시트 `7_Dividend_Sim` (Apps Script 웹 앱 GET/POST) |
 | `journal.html` | v-4 주간 스윙 원장 (최신 주 4티커, 원장은 최신순) | `journal_data.json` |
 | `v5-ma-delta/` | v-5 단타 리플레이: 1m/2m/3m 계좌, 티커별 최적 TF, 원장 | `v5-ma-delta/journal_data_v5.json` |
