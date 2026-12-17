@@ -14,8 +14,8 @@
   "win_rate": 66.7,
   "win_count": 14,
   "total_closed": 21,
-  "total_weeks": 7,
-  "total_entries": 21,
+  "total_weeks": 8,
+  "total_entries": 25,
   "max_tickers": 4,
   "ledger": [
     {
@@ -347,6 +347,70 @@
       "is_new": true,
       "exit_reason": "익절(TP)",
       "closed_at": "2026-12-08 12:45"
+    },
+    {
+      "week": "2026-12-14",
+      "ticker": "TLT",
+      "name": "NO_MICRO",
+      "side": "LONG",
+      "score": 6.23,
+      "entry": 81.64,
+      "sl": 80.9869,
+      "tp": 82.9462,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 81.64,
+      "is_new": true
+    },
+    {
+      "week": "2026-12-14",
+      "ticker": "XLE",
+      "name": "NO_MICRO",
+      "side": "SHORT",
+      "score": 7.09,
+      "entry": 57.19,
+      "sl": 57.6475,
+      "tp": 56.275,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 57.19,
+      "is_new": true
+    },
+    {
+      "week": "2026-12-14",
+      "ticker": "CPER",
+      "name": "MHG",
+      "side": "LONG",
+      "score": 5.47,
+      "entry": 31.65,
+      "sl": 31.3968,
+      "tp": 32.1564,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 31.65,
+      "is_new": true
+    },
+    {
+      "week": "2026-12-14",
+      "ticker": "USO",
+      "name": "MCL",
+      "side": "SHORT",
+      "score": 6.8,
+      "entry": 132.34,
+      "sl": 133.3987,
+      "tp": 130.2226,
+      "qty": 1,
+      "status": "OPEN",
+      "pnl_krw": 0,
+      "pnl_usd": 0.0,
+      "current": 132.34,
+      "is_new": true
     }
   ]
 }
