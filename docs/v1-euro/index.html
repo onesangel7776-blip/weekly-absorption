@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-1 유로봇 프랍 관제 (TradeDay · MFFU · TakeProfit) | H_G</title>
+  <title>V-1 프랍봇 관제 (TradeDay · MFFU · TakeProfit) | H_G</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -198,12 +198,12 @@
   <div class="container">
     <header>
       <div class="title-group">
-        <h1>V-1 유로봇 다중 프랍 관제 · <span id="botName">H_G-2Bot-Multi-V2.0</span></h1>
-        <p>퀀타워 유로 자동봇 · 프랍1 TradeDay(Rithmic) · 프랍2 MFFU(dxFeed) · 프랍3 TakeProfit(Rithmic) · 50K 계정 확장</p>
+        <h1>V-1 프랍봇 다중 프랍 관제 · <span id="botName">H_G-2Bot-Multi-V2.3</span></h1>
+        <p>퀀타워 프랍 자동봇 (MYM·M2K·MES·MGC·MCL) · 프랍1 TradeDay(Rithmic) · 프랍2 MFFU(dxFeed) · 프랍3 TakeProfit(Rithmic) · 50K 계정 확장</p>
       </div>
       <div class="badge-row">
-        <span class="badge live" id="statusBadge">실시간 · MYM·M2K·MES·MGC</span>
-        <span class="badge dedup">텔레그램 2. 유로봇-실매매 (진입·손절·익절 1회 알림)</span>
+        <span class="badge live" id="statusBadge">실시간 · MYM·M2K·MES·MGC·MCL</span>
+        <span class="badge dedup">텔레그램 2. 프랍봇-실매매 (진입·손절·익절 1회 알림)</span>
       </div>
     </header>
 
@@ -267,13 +267,13 @@
     <section class="arch-box">
       <h2>깃허브(docs/) 관제 구성 · 봇이 Quantower에 연결된 프랍 계좌(CopyBot 자식 계좌 포함)를 자동 보고</h2>
       <div class="arch-flow">
-        <span class="flow-step">1. 퀀타워 유로 자동봇 (VPS)</span>
+        <span class="flow-step">1. 퀀타워 프랍 자동봇 (VPS)</span>
         <span>→</span>
-        <span class="flow-step">2. 텔레그램 2. 유로봇-실매매 (진입·손절·익절)</span>
+        <span class="flow-step">2. 텔레그램 2. 프랍봇-실매매 (진입·손절·익절)</span>
         <span>→</span>
-        <span class="flow-step">3. 구글시트 2 (유로 매매 기록)</span>
+        <span class="flow-step">3. 구글시트 2 (프랍 매매 기록)</span>
         <span>→</span>
-        <span class="flow-step">4. 프랍 3곳 50K 계좌 → docs/data/euro_status_종목.json (V2.0 종목별) → 이 페이지</span>
+        <span class="flow-step">4. 프랍 3곳 50K 계좌 → docs/data/euro_status_종목.json (V2.0부터 종목별) → 이 페이지</span>
       </div>
     </section>
   </div>
@@ -407,7 +407,7 @@
     }
 
     // [2026-12-15] V2.0: 종목마다 봇이 따로 올리는 상태 파일을 합친다 (예전 M6E 파일은 거래 기록용으로 같이 읽음)
-    const STATUS_FILES = ["euro_status.json", "euro_status_MYM.json", "euro_status_M2K.json", "euro_status_MES.json", "euro_status_MGC.json"];
+    const STATUS_FILES = ["euro_status.json", "euro_status_MYM.json", "euro_status_M2K.json", "euro_status_MES.json", "euro_status_MGC.json", "euro_status_MCL.json"];
 
     function symRoot(sym) {
       return String(sym || "").replace(/^\//, "").slice(0, 3).toUpperCase();
