@@ -143,6 +143,18 @@ def current_monday_str(dt_kst):
     return mon.strftime("%Y-%m-%d")
 
 
+def us_session_is_open(dt_kst):
+    """KST 시각이 미국 주식 정규장(09:30~16:00 ET, 평일) 안인지."""
+    try:
+        from zoneinfo import ZoneInfo
+
+        et = dt_kst.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        # zoneinfo를 못 쓰면 EST(-5)로 근사한다.
+        et = dt_kst.astimezone(timezone(timedelta(hours=-5)))
+    return et.weekday() < 5 and (9, 30) <= (et.hour, et.minute) < (16, 0)
+
+
 def calc_pnl_usd(side, entry, exit_px):
     if not entry or entry <= 0:
         return 0.0
@@ -258,11 +270,24 @@ def main():
                 f"{pos.get('week', week_key)} 주간 청산",
             ])
 
-    # 2. 월요일 장 시작 시 선정 4개 티커 진입
-    open_now = [x for x in ledger if str(x.get("status", "")).upper() == "OPEN"]
-    already_entered_this_week = any(str(x.get("week", "")) == week_key for x in ledger)
+    # 2. 이번 주(week_key) 미진입이면 선정 4개 티커 진입
+    # [2026-12-17] 예전에는 "월요일(weekday_kst == 0)에만 진입"이었다. 월요일 실행이 밀리거나
+    # 실패하면 그 주를 통째로 건너뛰는 문제가 있어(2026-12-14 주: 월요일 실행 누락)
+    # "이번 주에 아직 진입 기록이 없고, 청산일 이전이면 진입"으로 바꿨다(사용자 승인 2026-12-17).
+    #   - 진입 가능 요일: 월~목 KST. 금요일 KST 실행은 그 주 마지막 미국장에 새로 들어가는 것이라
+    #     주간 스윙이 되지 않고(토 07:30 KST 실행에서 금요일 종료 청산), 주말도 제외한다.
+    #   - 이번 주 진입 기록(OPEN/CLOSED)이 하나라도 있으면 다시 넣지 않는다.
+    #   - 지난 주 포지션이 데이터 실패 등으로 OPEN으로 남아 있으면 이번 주 진입은 다음 실행으로 미룬다.
+    week_entries = [x for x in ledger if str(x.get("week", "")) == week_key]
+    leftover_open = [
+        x
+        for x in ledger
+        if str(x.get("status", "")).upper() == "OPEN" and str(x.get("week", "")) != week_key
+    ]
+    entry_day_allowed = weekday_kst in (0, 1, 2, 3)
+    session_open_now = us_session_is_open(now_kst)
 
-    if weekday_kst == 0 and not open_now and not already_entered_this_week and selected_4:
+    if entry_day_allowed and not week_entries and not leftover_open and selected_4:
         for item in selected_4:
             sym = str(item.get("ticker", "")).upper()
             side = str(item.get("bias", "LONG")).upper()
@@ -275,7 +300,12 @@ def main():
             if not ohlc:
                 continue
 
-            entry_px = ohlc["open"] if ohlc["open"] > 0 else ohlc["close"]
+            # 정상 경로(월요일 장 시작 직후 실행)는 그 세션 시가로 진입하고,
+            # 실행이 밀려 미국장이 끝난 뒤에 진입하면 최신 종가를 진입가로 쓴다.
+            if session_open_now and ohlc["open"] > 0:
+                entry_px = ohlc["open"]
+            else:
+                entry_px = ohlc["close"]
             if side == "LONG":
                 sl_px = round(entry_px * (1.0 - SL_PCT), 4)
                 tp_px = round(entry_px * (1.0 + TP_PCT), 4)
@@ -318,6 +348,16 @@ def main():
                 cum_pnl_usd,
                 f"{week_key} 주간 진입 (SL {sl_px} / TP {tp_px})",
             ])
+    elif week_entries:
+        print(f"Already entered this week ({week_key}); no new entry.")
+    elif leftover_open:
+        print(
+            "Leftover OPEN position(s) from a previous week: "
+            + ", ".join(f"{x.get('ticker')}({x.get('week')})" for x in leftover_open)
+            + "; deferring this week's entry."
+        )
+    else:
+        print(f"No entry today (weekday_kst={weekday_kst}, week={week_key}); journal refreshed.")
 
     # 3. 누적 통계 재계산 및 저장
     closed_list = [x for x in ledger if str(x.get("status", "")).upper() == "CLOSED"]
