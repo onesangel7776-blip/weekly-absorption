@@ -81,6 +81,16 @@
       </div>
     </nav>
 
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="inline-flex p-1 rounded-xl bg-surface border border-borderSubtle" id="acc-tabs">
+        <button data-acc="all" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold">가족 합산</button>
+        <button data-acc="dad" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5">아빠 <span class="px-1.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SWEEP6</span></button>
+        <button data-acc="son" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold">아들</button>
+        <button data-acc="daughter" class="acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold">딸</button>
+      </div>
+      <span class="text-xs text-slate-400" id="acc-label">-</span>
+    </div>
+
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="p-4 rounded-2xl bg-surface border border-borderSubtle">
         <div class="text-xs text-slate-400">선물 잔고 (USDT)</div>
@@ -161,6 +171,8 @@
     const POLL_MS = 15000;
     const STALE_MS = 12 * 60 * 1000;
     let last = null;
+    let accKey = 'all';
+    const ACC_KEYS = ['dad', 'son', 'daughter'];
 
     const $ = (id) => document.getElementById(id);
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -206,18 +218,49 @@
       render(d);
     }
 
+    function pickAccount(d) {
+      const A = d.accounts || {};
+      if (accKey !== 'all') return Object.assign({ connected: accKey === 'dad' }, A[accKey] || { label: '미연동', connected: false });
+      const on = ACC_KEYS.filter(k => A[k] && A[k].connected !== false && A[k].total !== undefined && (k === 'dad' || A[k].connected));
+      const sum = f => on.reduce((a, k) => a + (Number(A[k][f]) || 0), 0);
+      const tot = sum('total'), rp = sum('realizedPnl'), base = tot - rp;
+      const dad = A.dad || {};
+      return { label: `연결 계좌 ${on.length}개 합산 (아빠${A.son && A.son.connected ? ' · 아들' : ''}${A.daughter && A.daughter.connected ? ' · 딸' : ''})`,
+        total: tot, avail: sum('avail'), compounding: sum('compounding'), realizedPnl: rp,
+        realizedPct: (base > 0 ? (rp / base * 100 >= 0 ? '+' : '') + (rp / base * 100).toFixed(2) : '+0.00') + '%',
+        winText: dad.winText, chartCum: on.length === 1 ? dad.chartCum : '-', chartSeries: on.length === 1 ? (dad.chartSeries || []) : [], connected: true };
+    }
+
+    function paintTabs() {
+      document.querySelectorAll('.acc-tab').forEach(b => {
+        b.className = 'acc-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ' +
+          (b.dataset.acc === accKey ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200') + (b.dataset.acc === 'dad' ? ' flex items-center gap-1.5' : '');
+      });
+    }
+
     function render(d) {
-      const acc = (d.accounts && d.accounts.dad) || {};
+      paintTabs();
+      const acc = pickAccount(d);
+      $('acc-label').textContent = acc.label || '-';
       const st = d.stats || {};
       const cfg = d.config || {};
       $('mode-badge').textContent = `${d.mode || '-'} · 증거금 ${Math.round((d.marginPct || 0) * 100)}% x ${d.leverage || '-'}배`;
       $('status-badge').textContent = d.cleanupStatus || '-';
       $('status-badge').className = 'px-2 py-0.5 rounded border ' + (d.halted ? 'bg-rose-500/10 border-rose-500/40 text-rose-300' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300');
 
+      if (acc.connected === false) {
+        ['m-total', 'm-today'].forEach(id => { $(id).textContent = '미연동'; $(id).className = 'mt-1 text-2xl font-semibold text-slate-500'; });
+        $('m-avail').textContent = '이 계좌에 연결된 봇이 없습니다'; $('m-wins').textContent = '-';
+        $('chart-cum').textContent = '-'; drawChart([]);
+      } else {
+      $('m-total').className = 'mt-1 text-2xl font-semibold tabular-nums text-white';
       $('m-total').textContent = usd(acc.total);
       $('m-avail').textContent = '사용 가능 ' + usd(acc.avail) + ' · 1회 증거금 ' + usd(acc.compounding);
       $('m-today').textContent = signed(acc.realizedPnl); $('m-today').className = 'mt-1 text-2xl font-semibold tabular-nums ' + tone(acc.realizedPnl);
       $('m-wins').textContent = (acc.winText || '-') + ' · ' + (acc.realizedPct || '');
+      $('chart-cum').textContent = acc.chartCum || '-';
+      drawChart(acc.chartSeries || []);
+      }
       $('m-cum').textContent = signed(st.pnl); $('m-cum').className = 'mt-1 text-2xl font-semibold tabular-nums ' + tone(st.pnl);
       const tr = Number(st.trades) || 0;
       $('m-cumwin').textContent = `${tr}회 · 승 ${st.wins || 0} · 승률 ${tr ? Math.round((st.wins || 0) / tr * 100) : 0}%`;
@@ -246,7 +289,8 @@
             ${c.holding ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">보유중</span>' : ''}
           </div>
           <div class="mt-1 text-sm tabular-nums text-slate-200">${esc(px(c.price))} <span class="text-xs ${tone(ch)}">${isFinite(ch) && c.chg !== null ? (ch > 0 ? '+' : '') + ch.toFixed(2) + '%' : ''}</span></div>
-          <div class="mt-1 text-[11px] text-slate-500">${esc(c.lastSignal || '봇 시작 이후 신호 없음')}</div></div>`;
+          ${viewBlock(c.view || {})}
+          <div class="mt-2 text-[11px] text-slate-500">${esc(c.lastSignal || '봇 시작 이후 신호 없음')}</div></div>`;
       }).join('');
 
       const trades = d.trades || [];
@@ -265,9 +309,25 @@
         <span class="text-slate-500">${esc(l.time)}</span> <span class="${color[l.type] || 'text-slate-300'}">${esc(l.msg)}</span></div>`).join('')
         : '<div class="text-slate-500">이벤트 없음</div>';
 
-      $('chart-cum').textContent = acc.chartCum || '-';
-      drawChart(acc.chartSeries || []);
       $('footer').textContent = `SWEEP6 · 3분봉 · 손절 ${cfg.sl || 2}% · 추적 ${cfg.trail || 2}% · 갱신 ${d.updated_at_kst || '-'} KST · 백테스트 결과는 실전 수익을 보장하지 않습니다.`;
+    }
+
+    function chip(label, val, kind) {
+      const pal = { up: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30', dn: 'bg-rose-500/10 text-rose-300 border-rose-500/30', mid: 'bg-slate-700/40 text-slate-300 border-slate-600/50' };
+      return `<div class="flex items-center justify-between gap-2"><span class="text-slate-500">${esc(label)}</span><span class="px-1.5 py-0.5 rounded border ${pal[kind]}">${esc(val || '-')}</span></div>`;
+    }
+    function viewBlock(v) {
+      if (!v || !v.allowed) return '<div class="mt-2 text-[11px] text-slate-500">방향 정보 계산 대기 (3분봉 마감마다 갱신)</div>';
+      const k = (x, up, dn) => x === up ? 'up' : (x === dn ? 'dn' : 'mid');
+      const allowKind = v.allowed === '롱만 가능' ? 'up' : v.allowed === '숏만 가능' ? 'dn' : v.allowed === '차단' ? 'dn' : 'mid';
+      return `<div class="mt-2 space-y-1 text-[11px]">
+        ${chip('일봉 하모닉', v.harmonic, k(v.harmonic, '롱', '숏'))}
+        ${chip('1시간 구름', v.cloud, k(v.cloud, '구름 위', '구름 아래'))}
+        ${chip('3분봉 이평', v.ma, k(v.ma, '정배열', '역배열'))}
+        ${chip('CVD 흐름', v.cvd, k(v.cvd, '매수 전환', '매도 전환'))}
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderSubtle/60"><span class="text-slate-300 font-semibold">진입 가능</span><span class="px-1.5 py-0.5 rounded border font-semibold ${allowKind === 'up' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : allowKind === 'dn' && v.allowed === '차단' ? 'bg-slate-700/40 text-slate-400 border-slate-600/50' : allowKind === 'dn' ? 'bg-rose-500/15 text-rose-300 border-rose-500/40' : 'bg-sky-500/10 text-sky-300 border-sky-500/30'}">${esc(v.allowed)}</span></div>
+        ${v.sweep ? `<div class="text-amber-300/90">${esc(v.sweep)}</div>` : ''}
+        <div class="text-slate-600">${esc(v.time || '')} 기준</div></div>`;
     }
 
     function drawChart(s) {
@@ -286,6 +346,8 @@
     }
 
     $('refresh-btn').addEventListener('click', load);
+    document.querySelectorAll('.acc-tab').forEach(b => b.addEventListener('click', () => { accKey = b.dataset.acc; if (last && last.bot_version === 'SWEEP6') render(last); else paintTabs(); }));
+    paintTabs();
     load();
     setInterval(() => { load(); if (last && last.bot_version === 'SWEEP6') setSync(Date.now() - Date.parse(last.updated_at) > STALE_MS ? 'stale' : 'ok', '갱신 ' + rel(last.updated_at)); }, POLL_MS);
   </script>
