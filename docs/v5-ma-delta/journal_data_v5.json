@@ -1,135 +1,135 @@
 {
   "version": "V5.1 REPLAY (MA+ICHIMOKU, EURO PROP)",
-  "date": "2026-12-17",
-  "updated_at_kst": "2026-12-17T11:34:50.075809+09:00",
+  "date": "2026-12-18",
+  "updated_at_kst": "2026-12-18T10:34:03.069351+09:00",
   "week_of": "2026-12-12",
   "capital_usd": 50000.0,
   "capital_krw": 67500000,
   "accounts": {
     "1m": {
-      "balance": 49399.53,
+      "balance": 49398.38,
       "hwm": 50000.0,
-      "total_pnl": -600.47,
-      "wins": 4,
-      "losses": 10,
-      "trades": 14,
+      "total_pnl": -601.62,
+      "wins": 6,
+      "losses": 13,
+      "trades": 19,
       "blown": false,
       "blown_reason": "",
       "blown_date": "",
       "resets": 0,
       "reset_log": [],
-      "win_rate": 28.6,
+      "win_rate": 31.6,
       "loss_line": 48200.0
     },
     "2m": {
-      "balance": 49702.01,
+      "balance": 49812.4,
+      "hwm": 50036.82,
+      "total_pnl": -187.6,
+      "wins": 8,
+      "losses": 12,
+      "trades": 20,
+      "blown": false,
+      "blown_reason": "",
+      "blown_date": "",
+      "resets": 0,
+      "reset_log": [],
+      "win_rate": 40.0,
+      "loss_line": 48200.0
+    },
+    "3m": {
+      "balance": 49485.26,
       "hwm": 50000.0,
-      "total_pnl": -297.99,
-      "wins": 5,
-      "losses": 8,
+      "total_pnl": -514.74,
+      "wins": 4,
+      "losses": 9,
       "trades": 13,
       "blown": false,
       "blown_reason": "",
       "blown_date": "",
       "resets": 0,
       "reset_log": [],
-      "win_rate": 38.5,
-      "loss_line": 48200.0
-    },
-    "3m": {
-      "balance": 49381.18,
-      "hwm": 50000.0,
-      "total_pnl": -618.82,
-      "wins": 2,
-      "losses": 7,
-      "trades": 9,
-      "blown": false,
-      "blown_reason": "",
-      "blown_date": "",
-      "resets": 0,
-      "reset_log": [],
-      "win_rate": 22.2,
+      "win_rate": 30.8,
       "loss_line": 48200.0
     }
   },
   "tf_stats": {
     "1m": {
-      "trades": 14,
-      "wins": 4,
-      "win_rate": 28.6,
-      "pnl_usd": -600.47
+      "trades": 19,
+      "wins": 6,
+      "win_rate": 31.6,
+      "pnl_usd": -601.62
     },
     "2m": {
-      "trades": 13,
-      "wins": 5,
-      "win_rate": 38.5,
-      "pnl_usd": -297.99
+      "trades": 20,
+      "wins": 8,
+      "win_rate": 40.0,
+      "pnl_usd": -187.6
     },
     "3m": {
-      "trades": 9,
-      "wins": 2,
-      "win_rate": 22.2,
-      "pnl_usd": -618.82
+      "trades": 13,
+      "wins": 4,
+      "win_rate": 30.8,
+      "pnl_usd": -514.74
     }
   },
   "best_tf_per_ticker": {
     "USO": {
-      "tf": "2m",
-      "win_rate": 33.3,
-      "pnl_usd": -176.88,
-      "trades": 6,
+      "tf": "3m",
+      "win_rate": 28.6,
+      "pnl_usd": -372.36,
+      "trades": 7,
       "by_tf": {
         "1m": {
-          "trades": 7,
+          "trades": 9,
           "wins": 0,
-          "pnl_usd": -669.36,
+          "pnl_usd": -864.32,
           "win_rate": 0.0
         },
         "2m": {
-          "trades": 6,
+          "trades": 9,
           "wins": 2,
-          "pnl_usd": -176.88,
-          "win_rate": 33.3
+          "pnl_usd": -470.32,
+          "win_rate": 22.2
         },
         "3m": {
-          "trades": 6,
+          "trades": 7,
           "wins": 2,
-          "pnl_usd": -273.88,
-          "win_rate": 33.3
+          "pnl_usd": -372.36,
+          "win_rate": 28.6
         }
       }
     },
     "CPER": {
-      "tf": "1m",
-      "win_rate": 57.1,
-      "pnl_usd": 68.89,
-      "trades": 7,
+      "tf": "2m",
+      "win_rate": 54.5,
+      "pnl_usd": 282.72,
+      "trades": 11,
       "by_tf": {
         "1m": {
-          "trades": 7,
-          "wins": 4,
-          "pnl_usd": 68.89,
-          "win_rate": 57.1
+          "trades": 10,
+          "wins": 6,
+          "pnl_usd": 262.7,
+          "win_rate": 60.0
         },
         "2m": {
-          "trades": 7,
-          "wins": 3,
-          "pnl_usd": -121.11,
-          "win_rate": 42.9
+          "trades": 11,
+          "wins": 6,
+          "pnl_usd": 282.72,
+          "win_rate": 54.5
         },
         "3m": {
-          "trades": 3,
-          "wins": 0,
-          "pnl_usd": -344.94,
-          "win_rate": 0.0
+          "trades": 6,
+          "wins": 2,
+          "pnl_usd": -142.38,
+          "win_rate": 33.3
         }
       }
     }
   },
-  "balance_usd": 49494.24,
+  "balance_usd": 49565.35,
   "balance_note": "세 분봉 계좌(1m/2m/3m) 잔고 평균",
-  "total_pnl_usd": -1517.28,
-  "total_pnl_krw": -2048328,
+  "total_pnl_usd": -1303.96,
+  "total_pnl_krw": -1760346,
   "max_tickers": 4,
   "max_slots": 12,
   "account_blown": false,
@@ -205,7 +205,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-12",
-      "best_tf_so_far": "1m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "CPER-2m",
@@ -216,7 +216,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-12",
-      "best_tf_so_far": "1m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "CPER-3m",
@@ -227,7 +227,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-12",
-      "best_tf_so_far": "1m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "USO-1m",
@@ -238,7 +238,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-12",
-      "best_tf_so_far": "2m"
+      "best_tf_so_far": "3m"
     },
     {
       "id": "USO-2m",
@@ -249,7 +249,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-12",
-      "best_tf_so_far": "2m"
+      "best_tf_so_far": "3m"
     },
     {
       "id": "USO-3m",
@@ -260,7 +260,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-12",
-      "best_tf_so_far": "2m"
+      "best_tf_so_far": "3m"
     }
   ],
   "positions": [],
@@ -436,6 +436,59 @@
           "halt": "3연패 쿨다운",
           "notes": [],
           "balance_after": 49381.18
+        }
+      }
+    },
+    {
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "replayed_at_kst": "2026-12-18T10:34:03.069351+09:00",
+      "targets": [
+        {
+          "ticker": "CPER",
+          "bias": "LONG",
+          "side": "LONG",
+          "futures": "MHG"
+        },
+        {
+          "ticker": "USO",
+          "bias": "SHORT",
+          "side": "SHORT",
+          "futures": "MCL"
+        }
+      ],
+      "by_tf": {
+        "1m": {
+          "pnl": -1.15,
+          "trades": 5,
+          "wins": 2,
+          "losses": 3,
+          "halt": "3연패 쿨다운",
+          "notes": [
+            "CPER 01:42 델타 과열 진입 차단",
+            "USO 03:30 델타 과열 진입 차단",
+            "USO 07:32 델타 과열 진입 차단",
+            "USO 07:33 델타 과열 진입 차단"
+          ],
+          "balance_after": 49398.38
+        },
+        "2m": {
+          "pnl": 110.39,
+          "trades": 7,
+          "wins": 3,
+          "losses": 4,
+          "halt": "3연패 쿨다운",
+          "notes": [],
+          "balance_after": 49812.4
+        },
+        "3m": {
+          "pnl": 104.08,
+          "trades": 4,
+          "wins": 2,
+          "losses": 2,
+          "halt": "",
+          "notes": [],
+          "balance_after": 49485.26
         }
       }
     }
@@ -1749,6 +1802,601 @@
       "pnl_krw": -26973,
       "cost_usd": 2.48,
       "balance_after": 49381.18
+    },
+    {
+      "id": "2026-12-17-1m-CPER-1",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "LONG",
+      "entry_time": "2026-12-16 20:03",
+      "entry": 5.3585,
+      "qty": 2,
+      "sl": 5.3265,
+      "tp1": 5.4015,
+      "exits": [
+        {
+          "time": "2026-12-16 20:34",
+          "price": 5.4015,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 106.26
+        },
+        {
+          "time": "2026-12-16 21:02",
+          "price": 5.39900017,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 100.01
+        }
+      ],
+      "exit_time": "2026-12-16 21:02",
+      "exit_price": 5.39900017,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 206.27,
+      "pnl_usd": 206.27,
+      "pnl_krw": 278465,
+      "cost_usd": 2.48,
+      "balance_after": 49605.8
+    },
+    {
+      "id": "2026-12-17-1m-CPER-2",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "LONG",
+      "entry_time": "2026-12-16 21:15",
+      "entry": 5.42150021,
+      "qty": 2,
+      "sl": 5.389,
+      "tp1": 5.465,
+      "exits": [
+        {
+          "time": "2026-12-17 01:15",
+          "price": 5.465,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 107.51
+        },
+        {
+          "time": "2026-12-17 01:24",
+          "price": 5.44099998,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 47.51
+        }
+      ],
+      "exit_time": "2026-12-17 01:24",
+      "exit_price": 5.44099998,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 155.02,
+      "pnl_usd": 155.02,
+      "pnl_krw": 209276,
+      "cost_usd": 2.48,
+      "balance_after": 49760.82
+    },
+    {
+      "id": "2026-12-17-1m-USO-3",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-17 04:47",
+      "entry": 79.16000366,
+      "qty": 2,
+      "sl": 79.63,
+      "tp1": 78.53,
+      "exits": [
+        {
+          "time": "2026-12-17 06:12",
+          "price": 79.63,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -96.48
+        }
+      ],
+      "exit_time": "2026-12-17 06:12",
+      "exit_price": 79.63,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -96.48,
+      "pnl_usd": -96.48,
+      "pnl_krw": -130247,
+      "cost_usd": 2.48,
+      "balance_after": 49664.34
+    },
+    {
+      "id": "2026-12-17-1m-USO-4",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-17 07:34",
+      "entry": 79.66999817,
+      "qty": 2,
+      "sl": 80.15,
+      "tp1": 79.03,
+      "exits": [
+        {
+          "time": "2026-12-17 08:00",
+          "price": 80.15,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-17 08:00",
+      "exit_price": 80.15,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 49565.86
+    },
+    {
+      "id": "2026-12-17-1m-CPER-5",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "LONG",
+      "entry_time": "2026-12-17 04:25",
+      "entry": 5.47200012,
+      "qty": 2,
+      "sl": 5.439,
+      "tp1": 5.516,
+      "exits": [
+        {
+          "time": "2026-12-17 08:50",
+          "price": 5.439,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -167.48
+        }
+      ],
+      "exit_time": "2026-12-17 08:50",
+      "exit_price": 5.439,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -167.48,
+      "pnl_usd": -167.48,
+      "pnl_krw": -226099,
+      "cost_usd": 2.48,
+      "balance_after": 49398.38
+    },
+    {
+      "id": "2026-12-17-2m-USO-1",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "SHORT",
+      "entry_time": "2026-12-16 19:52",
+      "entry": 78.73999786,
+      "qty": 2,
+      "sl": 79.21,
+      "tp1": 78.11,
+      "exits": [
+        {
+          "time": "2026-12-16 20:12",
+          "price": 79.21,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -96.48
+        }
+      ],
+      "exit_time": "2026-12-16 20:12",
+      "exit_price": 79.21,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -96.48,
+      "pnl_usd": -96.48,
+      "pnl_krw": -130249,
+      "cost_usd": 2.48,
+      "balance_after": 49605.53
+    },
+    {
+      "id": "2026-12-17-2m-CPER-2",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "entry_time": "2026-12-16 20:14",
+      "entry": 5.36499977,
+      "qty": 2,
+      "sl": 5.333,
+      "tp1": 5.408,
+      "exits": [
+        {
+          "time": "2026-12-16 20:36",
+          "price": 5.408,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 106.26
+        },
+        {
+          "time": "2026-12-16 22:00",
+          "price": 5.41349983,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 120.01
+        }
+      ],
+      "exit_time": "2026-12-16 22:00",
+      "exit_price": 5.41349983,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 226.27,
+      "pnl_usd": 226.27,
+      "pnl_krw": 305465,
+      "cost_usd": 2.48,
+      "balance_after": 49831.8
+    },
+    {
+      "id": "2026-12-17-2m-CPER-3",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "entry_time": "2026-12-17 00:40",
+      "entry": 5.42999983,
+      "qty": 2,
+      "sl": 5.3975,
+      "tp1": 5.4735,
+      "exits": [
+        {
+          "time": "2026-12-17 04:26",
+          "price": 5.4735,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 107.51
+        },
+        {
+          "time": "2026-12-17 04:54",
+          "price": 5.46950006,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 97.51
+        }
+      ],
+      "exit_time": "2026-12-17 04:54",
+      "exit_price": 5.46950006,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 205.02,
+      "pnl_usd": 205.02,
+      "pnl_krw": 276778,
+      "cost_usd": 2.48,
+      "balance_after": 50036.82
+    },
+    {
+      "id": "2026-12-17-2m-USO-4",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "SHORT",
+      "entry_time": "2026-12-17 05:00",
+      "entry": 79.19999695,
+      "qty": 2,
+      "sl": 79.68,
+      "tp1": 78.57,
+      "exits": [
+        {
+          "time": "2026-12-17 06:12",
+          "price": 79.68,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-17 06:12",
+      "exit_price": 79.68,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132949,
+      "cost_usd": 2.48,
+      "balance_after": 49938.34
+    },
+    {
+      "id": "2026-12-17-2m-CPER-5",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "entry_time": "2026-12-17 08:10",
+      "entry": 5.48050022,
+      "qty": 2,
+      "sl": 5.4475,
+      "tp1": 5.5245,
+      "exits": [
+        {
+          "time": "2026-12-17 08:32",
+          "price": 5.4475,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -167.48
+        }
+      ],
+      "exit_time": "2026-12-17 08:32",
+      "exit_price": 5.4475,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -167.48,
+      "pnl_usd": -167.48,
+      "pnl_krw": -226099,
+      "cost_usd": 2.48,
+      "balance_after": 49770.86
+    },
+    {
+      "id": "2026-12-17-2m-USO-6",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "SHORT",
+      "entry_time": "2026-12-17 10:24",
+      "entry": 80.29000092,
+      "qty": 2,
+      "sl": 80.77,
+      "tp1": 79.65,
+      "exits": [
+        {
+          "time": "2026-12-17 11:02",
+          "price": 80.77,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-17 11:02",
+      "exit_price": 80.77,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 49672.38
+    },
+    {
+      "id": "2026-12-17-2m-CPER-7",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "entry_time": "2026-12-17 10:50",
+      "entry": 5.46500015,
+      "qty": 2,
+      "sl": 5.432,
+      "tp1": 5.5085,
+      "exits": [
+        {
+          "time": "2026-12-17 16:00",
+          "price": 5.49350023,
+          "qty": 2,
+          "reason": "마감 60분 전 시간청산",
+          "pnl_usd": 140.02
+        }
+      ],
+      "exit_time": "2026-12-17 16:00",
+      "exit_price": 5.49350023,
+      "exit_reason": "마감 60분 전 시간청산",
+      "status": "CLOSED",
+      "pnl": 140.02,
+      "pnl_usd": 140.02,
+      "pnl_krw": 189028,
+      "cost_usd": 2.48,
+      "balance_after": 49812.4
+    },
+    {
+      "id": "2026-12-17-3m-CPER-1",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "LONG",
+      "entry_time": "2026-12-16 20:33",
+      "entry": 5.38850021,
+      "qty": 2,
+      "sl": 5.356,
+      "tp1": 5.4315,
+      "exits": [
+        {
+          "time": "2026-12-17 00:39",
+          "price": 5.4315,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 106.26
+        },
+        {
+          "time": "2026-12-17 02:51",
+          "price": 5.44950008,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 151.26
+        }
+      ],
+      "exit_time": "2026-12-17 02:51",
+      "exit_price": 5.44950008,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 257.52,
+      "pnl_usd": 257.52,
+      "pnl_krw": 347651,
+      "cost_usd": 2.48,
+      "balance_after": 49638.7
+    },
+    {
+      "id": "2026-12-17-3m-USO-2",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "entry_time": "2026-12-17 04:39",
+      "entry": 79.31999969,
+      "qty": 2,
+      "sl": 79.8,
+      "tp1": 78.69,
+      "exits": [
+        {
+          "time": "2026-12-17 06:15",
+          "price": 79.8,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-17 06:15",
+      "exit_price": 79.8,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 49540.22
+    },
+    {
+      "id": "2026-12-17-3m-CPER-3",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "LONG",
+      "entry_time": "2026-12-17 08:21",
+      "entry": 5.48950005,
+      "qty": 2,
+      "sl": 5.4565,
+      "tp1": 5.5335,
+      "exits": [
+        {
+          "time": "2026-12-17 08:33",
+          "price": 5.4565,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -167.48
+        }
+      ],
+      "exit_time": "2026-12-17 08:33",
+      "exit_price": 5.4565,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -167.48,
+      "pnl_usd": -167.48,
+      "pnl_krw": -226098,
+      "cost_usd": 2.48,
+      "balance_after": 49372.74
+    },
+    {
+      "id": "2026-12-17-3m-CPER-4",
+      "date": "2026-12-17",
+      "session_date": "2026-12-17",
+      "week_of": "2026-12-12",
+      "ticker": "CPER",
+      "futures": "MHG",
+      "data_symbol": "HG=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "LONG",
+      "entry_time": "2026-12-17 11:18",
+      "entry": 5.47049999,
+      "qty": 2,
+      "sl": 5.4375,
+      "tp1": 5.5145,
+      "exits": [
+        {
+          "time": "2026-12-17 16:00",
+          "price": 5.49350023,
+          "qty": 2,
+          "reason": "마감 60분 전 시간청산",
+          "pnl_usd": 112.52
+        }
+      ],
+      "exit_time": "2026-12-17 16:00",
+      "exit_price": 5.49350023,
+      "exit_reason": "마감 60분 전 시간청산",
+      "status": "CLOSED",
+      "pnl": 112.52,
+      "pnl_usd": 112.52,
+      "pnl_krw": 151904,
+      "cost_usd": 2.48,
+      "balance_after": 49485.26
     }
   ]
 }
