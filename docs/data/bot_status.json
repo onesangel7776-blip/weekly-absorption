@@ -4,8 +4,8 @@
   "leverage": 10,
   "mode": "실전",
   "marginPct": 0.03,
-  "updated_at": "2026-12-18T20:18:36Z",
-  "updated_at_kst": "2026-12-19 05:18:36",
+  "updated_at": "2026-12-18T20:23:37Z",
+  "updated_at_kst": "2026-12-19 05:23:37",
   "cleanupStatus": "정상 작동중",
   "halted": false,
   "peak": 1202.44,
@@ -71,8 +71,8 @@
   "coins": [
     {
       "symbol": "BTCUSDT",
-      "price": 45650.0,
-      "chg": -0.653,
+      "price": 45626.4,
+      "chg": -0.959,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -82,29 +82,29 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "05:18"
+        "time": "05:21"
       }
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1498.92,
-      "chg": 0.447,
+      "price": 1497.6,
+      "chg": 0.292,
       "holding": false,
       "lastSignal": "",
       "view": {
         "ma": "정배열",
         "sweep": "역배열로 바뀌면 숏 후보",
-        "cvd": "매도 전환",
+        "cvd": "없음",
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "05:18"
+        "time": "05:21"
       }
     },
     {
       "symbol": "SOLUSDT",
-      "price": 57.59,
-      "chg": -0.69,
+      "price": 57.46,
+      "chg": -1.016,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -114,13 +114,13 @@
         "harmonic": "숏",
         "cloud": "구름 위",
         "allowed": "차단",
-        "time": "05:18"
+        "time": "05:21"
       }
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.7701,
-      "chg": -1.961,
+      "price": 0.7699,
+      "chg": -2.123,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -130,13 +130,13 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "05:18"
+        "time": "05:21"
       }
     },
     {
       "symbol": "DOGEUSDT",
-      "price": 0.04745,
-      "chg": 0.084,
+      "price": 0.04743,
+      "chg": 0.169,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -146,13 +146,13 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "05:18"
+        "time": "05:21"
       }
     },
     {
       "symbol": "BNBUSDT",
-      "price": 444.02,
-      "chg": -0.611,
+      "price": 444.22,
+      "chg": -0.697,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -162,7 +162,7 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "05:18"
+        "time": "05:21"
       }
     }
   ],
@@ -187,6 +187,6 @@
     "ddHalt": 20.0,
     "tf": "3m"
   },
-  "btcPrice": 45650.0,
-  "btcChange": "-0.65%"
+  "btcPrice": 45626.4,
+  "btcChange": "-0.96%"
 }
