@@ -1,8 +1,8 @@
 {
   "version": "V5.1 REPLAY (MA+ICHIMOKU, EURO PROP)",
-  "date": "2026-12-18",
-  "date_kst": "2026-12-18T10:34:03.069351+09:00",
-  "week_of": "2026-12-12",
+  "date": "2026-12-19",
+  "date_kst": "2026-12-19T10:25:57.537724+09:00",
+  "week_of": "2026-12-19",
   "source": "absorption.json scalp_targets (주간 선정 4종목 중 선물 있는 티커)",
   "max_tickers": 4,
   "tf_list": [
@@ -11,20 +11,10 @@
     "3m"
   ],
   "topN_distinct": [
-    "CPER",
-    "USO"
+    "USO",
+    "EURUSD"
   ],
   "targets": [
-    {
-      "ticker": "CPER",
-      "bias": "LONG",
-      "side": "LONG",
-      "futures": "MHG",
-      "data_symbol": "HG=F",
-      "tick_size": 0.0005,
-      "tick_value": 1.25,
-      "inverse": false
-    },
     {
       "ticker": "USO",
       "bias": "SHORT",
@@ -34,12 +24,22 @@
       "tick_size": 0.01,
       "tick_value": 1.0,
       "inverse": false
+    },
+    {
+      "ticker": "EURUSD",
+      "bias": "SHORT",
+      "side": "SHORT",
+      "futures": "M6E",
+      "data_symbol": "6E=F",
+      "tick_size": 0.0001,
+      "tick_value": 1.25,
+      "inverse": false
     }
   ],
   "scalp_skipped": [
     {
-      "ticker": "TLT",
-      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
+      "ticker": "US10Y",
+      "reason": "프랍 단타 제외 (사용자 결정)"
     },
     {
       "ticker": "XLE",
@@ -48,39 +48,6 @@
   ],
   "slots": [
     {
-      "id": "CPER-1m",
-      "ticker": "CPER",
-      "futures": "MHG",
-      "tf": "1m",
-      "family": "FATHER",
-      "side": "LONG",
-      "bias": "LONG",
-      "date": "2026-12-12",
-      "best_tf_so_far": "2m"
-    },
-    {
-      "id": "CPER-2m",
-      "ticker": "CPER",
-      "futures": "MHG",
-      "tf": "2m",
-      "family": "SON",
-      "side": "LONG",
-      "bias": "LONG",
-      "date": "2026-12-12",
-      "best_tf_so_far": "2m"
-    },
-    {
-      "id": "CPER-3m",
-      "ticker": "CPER",
-      "futures": "MHG",
-      "tf": "3m",
-      "family": "DAUGHTER",
-      "side": "LONG",
-      "bias": "LONG",
-      "date": "2026-12-12",
-      "best_tf_so_far": "2m"
-    },
-    {
       "id": "USO-1m",
       "ticker": "USO",
       "futures": "MCL",
@@ -88,7 +55,7 @@
       "family": "FATHER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "best_tf_so_far": "3m"
     },
     {
@@ -99,7 +66,7 @@
       "family": "SON",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "best_tf_so_far": "3m"
     },
     {
@@ -110,8 +77,41 @@
       "family": "DAUGHTER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "best_tf_so_far": "3m"
+    },
+    {
+      "id": "EURUSD-1m",
+      "ticker": "EURUSD",
+      "futures": "M6E",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "bias": "SHORT",
+      "date": "2026-12-19",
+      "best_tf_so_far": null
+    },
+    {
+      "id": "EURUSD-2m",
+      "ticker": "EURUSD",
+      "futures": "M6E",
+      "tf": "2m",
+      "family": "SON",
+      "side": "SHORT",
+      "bias": "SHORT",
+      "date": "2026-12-19",
+      "best_tf_so_far": null
+    },
+    {
+      "id": "EURUSD-3m",
+      "ticker": "EURUSD",
+      "futures": "M6E",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "bias": "SHORT",
+      "date": "2026-12-19",
+      "best_tf_so_far": null
     }
   ],
   "prop_locked": {
