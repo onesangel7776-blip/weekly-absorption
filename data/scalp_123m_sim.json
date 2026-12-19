@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-12",
-  "updated_at_kst": "2026-12-12T20:21:34.694636+09:00",
+  "date": "2026-12-19",
+  "updated_at_kst": "2026-12-19T09:49:05.405834+09:00",
   "selected_tickers": [
-    "TLT",
-    "XLE",
-    "CPER",
-    "USO"
+    "USO",
+    "US10Y",
+    "EURUSD",
+    "XLE"
   ],
   "scalp_targets": [
-    {
-      "ticker": "CPER",
-      "bias": "LONG",
-      "futures": "MHG",
-      "data_symbol": "HG=F"
-    },
     {
       "ticker": "USO",
       "bias": "SHORT",
       "futures": "MCL",
       "data_symbol": "CL=F"
+    },
+    {
+      "ticker": "EURUSD",
+      "bias": "SHORT",
+      "futures": "M6E",
+      "data_symbol": "6E=F"
     }
   ],
   "scalp_skipped": [
     {
-      "ticker": "TLT",
-      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
+      "ticker": "US10Y",
+      "reason": "프랍 단타 제외 (사용자 결정)"
     },
     {
       "ticker": "XLE",
@@ -32,83 +32,83 @@
     }
   ],
   "data": {
-    "CPER": {
-      "futures": "MHG",
-      "yf_symbol": "HG=F",
-      "tf_1m": {
-        "bar_time": "2026-12-11 16:58:00-05:00",
-        "open": 5.489,
-        "high": 5.489,
-        "low": 5.489,
-        "close": 5.489,
-        "prev_close": 5.4885,
-        "volume": 2.0,
-        "bars_count": 995
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-11 16:58:00-05:00",
-        "open": 5.489,
-        "high": 5.489,
-        "low": 5.489,
-        "close": 5.489,
-        "prev_close": 5.4885,
-        "volume": 2.0,
-        "bars_count": 506
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-11 16:57:00-05:00",
-        "open": 5.489,
-        "high": 5.489,
-        "low": 5.489,
-        "close": 5.489,
-        "prev_close": 5.4885,
-        "volume": 2.0,
-        "bars_count": 339
-      },
-      "scalp_breakdown": {
-        "delta_cvd": 7.03,
-        "volume_flow": 2.81,
-        "short_structure": 2.22,
-        "daily_trend": 2.0
-      }
-    },
     "USO": {
       "futures": "MCL",
       "yf_symbol": "CL=F",
       "tf_1m": {
-        "bar_time": "2026-12-11 16:58:00-05:00",
-        "open": 76.959999,
-        "high": 76.959999,
-        "low": 76.940002,
-        "close": 76.949997,
-        "prev_close": 76.949997,
-        "volume": 22.0,
-        "bars_count": 1015
+        "bar_time": "2026-12-18 16:58:00-05:00",
+        "open": 81.029999,
+        "high": 81.050003,
+        "low": 81.019997,
+        "close": 81.050003,
+        "prev_close": 81.029999,
+        "volume": 38.0,
+        "bars_count": 1018
       },
       "tf_2m": {
-        "bar_time": "2026-12-11 16:58:00-05:00",
-        "open": 76.959999,
-        "high": 76.959999,
-        "low": 76.940002,
-        "close": 76.949997,
-        "prev_close": 76.949997,
-        "volume": 22.0,
-        "bars_count": 508
+        "bar_time": "2026-12-18 16:58:00-05:00",
+        "open": 81.029999,
+        "high": 81.050003,
+        "low": 81.019997,
+        "close": 81.050003,
+        "prev_close": 81.029999,
+        "volume": 38.0,
+        "bars_count": 510
       },
       "tf_3m": {
-        "bar_time": "2026-12-11 16:57:00-05:00",
-        "open": 76.959999,
-        "high": 76.959999,
-        "low": 76.940002,
-        "close": 76.949997,
-        "prev_close": 76.959999,
-        "volume": 33.0,
-        "bars_count": 339
+        "bar_time": "2026-12-18 16:57:00-05:00",
+        "open": 81.040001,
+        "high": 81.050003,
+        "low": 81.019997,
+        "close": 81.050003,
+        "prev_close": 81.050003,
+        "volume": 57.0,
+        "bars_count": 340
       },
       "scalp_breakdown": {
-        "delta_cvd": 4.11,
-        "volume_flow": 2.62,
-        "short_structure": 3.33,
+        "delta_cvd": 3.89,
+        "volume_flow": 4.05,
+        "short_structure": 5.0,
+        "daily_trend": 5.0
+      }
+    },
+    "EURUSD": {
+      "futures": "M6E",
+      "yf_symbol": "6E=F",
+      "tf_1m": {
+        "bar_time": "2026-12-18 16:58:00-05:00",
+        "open": 1.07055,
+        "high": 1.07065,
+        "low": 1.07055,
+        "close": 1.0706,
+        "prev_close": 1.0706,
+        "volume": 130.0,
+        "bars_count": 1007
+      },
+      "tf_2m": {
+        "bar_time": "2026-12-18 16:58:00-05:00",
+        "open": 1.07055,
+        "high": 1.07065,
+        "low": 1.07055,
+        "close": 1.0706,
+        "prev_close": 1.0706,
+        "volume": 130.0,
+        "bars_count": 506
+      },
+      "tf_3m": {
+        "bar_time": "2026-12-18 16:57:00-05:00",
+        "open": 1.07055,
+        "high": 1.07065,
+        "low": 1.0705,
+        "close": 1.0706,
+        "prev_close": 1.07055,
+        "volume": 419.0,
+        "bars_count": 337
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 3.22,
+        "volume_flow": 6.24,
+        "short_structure": 1.67,
         "daily_trend": 8.0
       }
     }
