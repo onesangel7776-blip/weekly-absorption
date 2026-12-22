@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-22",
   "week_of": "2026-12-19",
   "topN_distinct": [
     "USO",
@@ -7,28 +7,28 @@
   ],
   "best_tf_per_ticker": {
     "USO": {
-      "tf": "3m",
-      "win_rate": 28.6,
-      "pnl_usd": -372.36,
-      "trades": 7,
+      "tf": "2m",
+      "win_rate": 25.0,
+      "pnl_usd": -565.76,
+      "trades": 12,
       "by_tf": {
         "1m": {
-          "trades": 9,
-          "wins": 0,
-          "pnl_usd": -864.32,
-          "win_rate": 0.0
+          "trades": 13,
+          "wins": 2,
+          "pnl_usd": -818.24,
+          "win_rate": 15.4
         },
         "2m": {
-          "trades": 9,
-          "wins": 2,
-          "pnl_usd": -470.32,
-          "win_rate": 22.2
+          "trades": 12,
+          "wins": 3,
+          "pnl_usd": -565.76,
+          "win_rate": 25.0
         },
         "3m": {
-          "trades": 7,
+          "trades": 9,
           "wins": 2,
-          "pnl_usd": -372.36,
-          "win_rate": 28.6
+          "pnl_usd": -571.32,
+          "win_rate": 22.2
         }
       }
     },
@@ -57,26 +57,52 @@
           "win_rate": 33.3
         }
       }
+    },
+    "EURUSD": {
+      "tf": "3m",
+      "win_rate": 100.0,
+      "pnl_usd": 6.27,
+      "trades": 1,
+      "by_tf": {
+        "1m": {
+          "trades": 1,
+          "wins": 0,
+          "pnl_usd": -33.73,
+          "win_rate": 0.0
+        },
+        "2m": {
+          "trades": 1,
+          "wins": 0,
+          "pnl_usd": -42.48,
+          "win_rate": 0.0
+        },
+        "3m": {
+          "trades": 1,
+          "wins": 1,
+          "pnl_usd": 6.27,
+          "win_rate": 100.0
+        }
+      }
     }
   },
   "tf_stats": {
     "1m": {
-      "trades": 19,
-      "wins": 6,
-      "win_rate": 31.6,
-      "pnl_usd": -601.62
+      "trades": 24,
+      "wins": 8,
+      "win_rate": 33.3,
+      "pnl_usd": -589.27
     },
     "2m": {
-      "trades": 20,
-      "wins": 8,
-      "win_rate": 40.0,
-      "pnl_usd": -187.6
+      "trades": 24,
+      "wins": 9,
+      "win_rate": 37.5,
+      "pnl_usd": -325.52
     },
     "3m": {
-      "trades": 13,
-      "wins": 4,
-      "win_rate": 30.8,
-      "pnl_usd": -514.74
+      "trades": 16,
+      "wins": 5,
+      "win_rate": 31.2,
+      "pnl_usd": -707.43
     }
   }
 }
