@@ -4,28 +4,23 @@
   "leverage": 10,
   "mode": "실전",
   "marginPct": 0.05,
-  "updated_at": "2026-12-24T14:56:39Z",
-  "updated_at_kst": "2026-12-24 23:56:39",
+  "updated_at": "2026-12-24T15:00:27Z",
+  "updated_at_kst": "2026-12-25 00:00:27",
   "cleanupStatus": "정상 작동중",
   "halted": false,
   "peak": 1202.44,
-  "drawdownPct": 0.0,
+  "drawdownPct": 0.01,
   "accounts": {
     "dad": {
       "label": "아빠 계좌 · SWEEP6 6코인 (USDT)",
-      "total": 1202.44,
-      "avail": 1202.44,
+      "total": 1202.36,
+      "avail": 1182.35,
       "compounding": 60.12,
       "realizedPnl": 0,
       "realizedPct": "+0.00%",
       "winText": "오늘 0승 0패",
-      "chartCum": "+0.00% (+$0.00)",
+      "chartCum": "-0.01% (-$0.08)",
       "chartSeries": [
-        {
-          "date": "12-18",
-          "bal": 1202.44,
-          "pct": 0.0
-        },
         {
           "date": "12-19",
           "bal": 1202.44,
@@ -55,6 +50,11 @@
           "date": "12-24",
           "bal": 1202.44,
           "pct": 0.0
+        },
+        {
+          "date": "12-25",
+          "bal": 1202.36,
+          "pct": -0.01
         }
       ],
       "connected": true,
@@ -87,28 +87,42 @@
       "bot": ""
     }
   },
-  "positions": [],
+  "positions": [
+    {
+      "symbol": "XRPUSDT",
+      "strategy": "1주일 돌파",
+      "side": "LONG",
+      "entry": 0.8135,
+      "price": 0.8129,
+      "qty": 246.5,
+      "stop": 0.7647,
+      "best": 0.8135,
+      "upnl": -0.15,
+      "upnlPct": -0.07,
+      "entryTime": "12-25 00:00"
+    }
+  ],
   "coins": [
     {
       "symbol": "BTCUSDT",
-      "price": 49002.4,
-      "chg": 5.345,
+      "price": 49122.3,
+      "chg": 5.465,
       "holding": false,
       "lastSignal": "",
       "view": {
         "ma": "정배열",
         "sweep": "역배열로 바뀌면 숏 후보",
-        "cvd": "매도 전환",
+        "cvd": "매수 전환",
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1573.48,
-      "chg": 5.29,
+      "price": 1576.61,
+      "chg": 5.457,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -118,13 +132,13 @@
         "harmonic": "롱",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     },
     {
       "symbol": "SOLUSDT",
-      "price": 61.14,
-      "chg": 4.674,
+      "price": 61.16,
+      "chg": 4.547,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -134,15 +148,15 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.8135,
-      "chg": 7.435,
-      "holding": false,
-      "lastSignal": "",
+      "price": 0.8129,
+      "chg": 7.314,
+      "holding": true,
+      "lastSignal": "12-25 00:00 롱 돌파 신호 확정",
       "view": {
         "ma": "정배열",
         "sweep": "역배열로 바뀌면 숏 후보",
@@ -150,39 +164,39 @@
         "harmonic": "중립",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     },
     {
       "symbol": "DOGEUSDT",
-      "price": 0.05063,
-      "chg": 4.306,
+      "price": 0.0507,
+      "chg": 4.385,
       "holding": false,
       "lastSignal": "",
       "view": {
         "ma": "정배열",
         "sweep": "역배열로 바뀌면 숏 후보",
-        "cvd": "매도 전환",
+        "cvd": "매수 전환",
         "harmonic": "롱",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     },
     {
       "symbol": "BNBUSDT",
-      "price": 466.04,
-      "chg": 4.094,
+      "price": 466.95,
+      "chg": 4.207,
       "holding": false,
       "lastSignal": "",
       "view": {
         "ma": "정배열",
         "sweep": "역배열로 바뀌면 숏 후보",
-        "cvd": "매도 전환",
+        "cvd": "매수 전환",
         "harmonic": "롱",
         "cloud": "구름 위",
         "allowed": "롱만 가능",
-        "time": "23:54"
+        "time": "00:00"
       }
     }
   ],
@@ -193,6 +207,11 @@
   },
   "trades": [],
   "logs": [
+    {
+      "time": "12-25 00:00:26",
+      "type": "entry",
+      "msg": "XRPUSDT 1주일 돌파 롱 진입 0.8135 · 손절 0.7647"
+    },
     {
       "time": "12-24 01:33:39",
       "type": "info",
@@ -214,6 +233,6 @@
       "maxSameSide": 4
     }
   },
-  "btcPrice": 49002.4,
-  "btcChange": "+5.34%"
+  "btcPrice": 49122.3,
+  "btcChange": "+5.46%"
 }
