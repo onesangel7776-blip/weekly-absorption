@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-23",
-  "dxy": 106.17,
+  "date": "2026-12-24",
+  "dxy": 106.2,
   "dxyDate": "2026-12-19",
   "us10y": 4.96,
   "vix": 19.03,
   "bias": "SHORT_MARKET",
   "capital_krw": 10000000,
   "capital_usd": 7407.41,
-  "balance_krw": 11286716,
-  "balance_usd": 8356.57,
-  "total_pnl_krw": 1286716,
-  "total_pnl_usd": 949.16,
-  "win_rate": 56.0,
+  "balance_krw": 11181466,
+  "balance_usd": 8282.57,
+  "total_pnl_krw": 1181466,
+  "total_pnl_usd": 875.16,
+  "win_rate": 53.8,
   "win_count": 14,
-  "total_closed": 25,
+  "total_closed": 26,
   "total_weeks": 9,
   "total_entries": 29,
   "max_tickers": 4,
@@ -433,7 +433,7 @@
       "status": "OPEN",
       "pnl_krw": 0,
       "pnl_usd": 0.0,
-      "current": 1.0695,
+      "current": 1.0689,
       "is_new": true
     },
     {
@@ -449,7 +449,7 @@
       "status": "OPEN",
       "pnl_krw": 0,
       "pnl_usd": 0.0,
-      "current": 5.011,
+      "current": 5.028,
       "is_new": true
     },
     {
@@ -465,7 +465,7 @@
       "status": "OPEN",
       "pnl_krw": 0,
       "pnl_usd": 0.0,
-      "current": NaN,
+      "current": 137.47,
       "is_new": true
     },
     {
@@ -478,11 +478,13 @@
       "sl": 61.0344,
       "tp": 59.5812,
       "qty": 1,
-      "status": "OPEN",
-      "pnl_krw": 0,
-      "pnl_usd": 0.0,
-      "current": NaN,
-      "is_new": true
+      "status": "CLOSED",
+      "pnl_krw": -99900,
+      "pnl_usd": -74.0,
+      "current": 61.0344,
+      "is_new": true,
+      "exit_reason": "손절(SL)",
+      "closed_at": "2026-12-24 11:51"
     }
   ]
 }
