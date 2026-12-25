@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "week_of": "2026-12-19",
   "topN_distinct": [
     "USO",
@@ -8,27 +8,27 @@
   "best_tf_per_ticker": {
     "USO": {
       "tf": "3m",
-      "win_rate": 28.6,
-      "pnl_usd": -544.72,
-      "trades": 14,
+      "win_rate": 33.3,
+      "pnl_usd": -442.2,
+      "trades": 15,
       "by_tf": {
         "1m": {
-          "trades": 22,
-          "wins": 5,
-          "pnl_usd": -728.56,
-          "win_rate": 22.7
+          "trades": 24,
+          "wins": 7,
+          "pnl_usd": -548.52,
+          "win_rate": 29.2
         },
         "2m": {
-          "trades": 16,
-          "wins": 4,
-          "pnl_usd": -707.68,
-          "win_rate": 25.0
+          "trades": 17,
+          "wins": 5,
+          "pnl_usd": -595.16,
+          "win_rate": 29.4
         },
         "3m": {
-          "trades": 14,
-          "wins": 4,
-          "pnl_usd": -544.72,
-          "win_rate": 28.6
+          "trades": 15,
+          "wins": 5,
+          "pnl_usd": -442.2,
+          "win_rate": 33.3
         }
       }
     },
@@ -65,10 +65,10 @@
       "trades": 4,
       "by_tf": {
         "1m": {
-          "trades": 4,
+          "trades": 5,
           "wins": 1,
-          "pnl_usd": -33.67,
-          "win_rate": 25.0
+          "pnl_usd": -98.65,
+          "win_rate": 20.0
         },
         "2m": {
           "trades": 4,
@@ -87,22 +87,22 @@
   },
   "tf_stats": {
     "1m": {
-      "trades": 36,
-      "wins": 12,
-      "win_rate": 33.3,
-      "pnl_usd": -499.53
+      "trades": 39,
+      "wins": 14,
+      "win_rate": 35.9,
+      "pnl_usd": -384.47
     },
     "2m": {
-      "trades": 31,
-      "wins": 11,
-      "win_rate": 35.5,
-      "pnl_usd": -464.88
+      "trades": 32,
+      "wins": 12,
+      "win_rate": 37.5,
+      "pnl_usd": -352.36
     },
     "3m": {
-      "trades": 24,
-      "wins": 8,
-      "win_rate": 33.3,
-      "pnl_usd": -678.27
+      "trades": 25,
+      "wins": 9,
+      "win_rate": 36.0,
+      "pnl_usd": -575.75
     }
   }
 }
