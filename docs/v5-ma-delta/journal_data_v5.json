@@ -1,8 +1,8 @@
 {
   "version": "V5.1 REPLAY (MA+ICHIMOKU, EURO PROP)",
-  "date": "2026-12-25",
-  "updated_at_kst": "2026-12-25T11:39:51.030159+09:00",
-  "week_of": "2026-12-19",
+  "date": "2026-12-26",
+  "updated_at_kst": "2026-12-26T11:27:03.431328+09:00",
+  "week_of": "2026-12-26",
   "capital_usd": 50000.0,
   "capital_krw": 67500000,
   "accounts": {
@@ -188,7 +188,7 @@
     "entry": "MA2>4>8>16>32 + 일목(구름·전환/기준·선행스팬) 2봉 확인 + 거래량 + CVD(CLV 근사), 델타 과열 차단",
     "exit": "손절 -0.6% / 1차 익절 +0.8%(1계약) → 본전 손절, 전환선 역전·구름 이탈 청산"
   },
-  "news_status": "ForexFactory 고영향 일정 적용",
+  "news_status": "일정 조회 실패 → 차단 없이 진행",
   "targets": [
     {
       "ticker": "USO",
@@ -201,24 +201,30 @@
       "inverse": false
     },
     {
-      "ticker": "EURUSD",
+      "ticker": "SLV",
       "bias": "SHORT",
       "side": "SHORT",
-      "futures": "M6E",
-      "data_symbol": "6E=F",
-      "tick_size": 0.0001,
-      "tick_value": 1.25,
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tick_size": 0.005,
+      "tick_value": 5.0,
+      "inverse": false
+    },
+    {
+      "ticker": "QQQ",
+      "bias": "LONG",
+      "side": "LONG",
+      "futures": "MNQ",
+      "data_symbol": "NQ=F",
+      "tick_size": 0.25,
+      "tick_value": 0.5,
       "inverse": false
     }
   ],
   "scalp_skipped": [
     {
-      "ticker": "US10Y",
-      "reason": "프랍 단타 제외 (사용자 결정)"
-    },
-    {
-      "ticker": "XLE",
-      "reason": "선물 없음"
+      "ticker": "EEM",
+      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
     }
   ],
   "slots": [
@@ -230,7 +236,7 @@
       "family": "FATHER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "best_tf_so_far": "3m"
     },
     {
@@ -241,7 +247,7 @@
       "family": "SON",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "best_tf_so_far": "3m"
     },
     {
@@ -252,41 +258,74 @@
       "family": "DAUGHTER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "best_tf_so_far": "3m"
     },
     {
-      "id": "EURUSD-1m",
-      "ticker": "EURUSD",
-      "futures": "M6E",
+      "id": "SLV-1m",
+      "ticker": "SLV",
+      "futures": "SIL",
       "tf": "1m",
       "family": "FATHER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
-      "best_tf_so_far": "3m"
+      "date": "2026-12-26",
+      "best_tf_so_far": null
     },
     {
-      "id": "EURUSD-2m",
-      "ticker": "EURUSD",
-      "futures": "M6E",
+      "id": "SLV-2m",
+      "ticker": "SLV",
+      "futures": "SIL",
       "tf": "2m",
       "family": "SON",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
-      "best_tf_so_far": "3m"
+      "date": "2026-12-26",
+      "best_tf_so_far": null
     },
     {
-      "id": "EURUSD-3m",
-      "ticker": "EURUSD",
-      "futures": "M6E",
+      "id": "SLV-3m",
+      "ticker": "SLV",
+      "futures": "SIL",
       "tf": "3m",
       "family": "DAUGHTER",
       "side": "SHORT",
       "bias": "SHORT",
-      "date": "2026-12-19",
-      "best_tf_so_far": "3m"
+      "date": "2026-12-26",
+      "best_tf_so_far": null
+    },
+    {
+      "id": "QQQ-1m",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "LONG",
+      "bias": "LONG",
+      "date": "2026-12-26",
+      "best_tf_so_far": null
+    },
+    {
+      "id": "QQQ-2m",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "bias": "LONG",
+      "date": "2026-12-26",
+      "best_tf_so_far": null
+    },
+    {
+      "id": "QQQ-3m",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "LONG",
+      "bias": "LONG",
+      "date": "2026-12-26",
+      "best_tf_so_far": null
     }
   ],
   "positions": [],
