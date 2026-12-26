@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19",
-  "updated_at_kst": "2026-12-25T11:15:12.434810+09:00",
+  "date": "2026-12-26",
+  "updated_at_kst": "2026-12-26T10:29:16.031580+09:00",
   "delta_week_date": "2026-12-04",
   "market_regime": "하락장",
   "market_regime_code": "SHORT_MARKET",
@@ -31,22 +31,22 @@
     {
       "ticker": "USO",
       "name_ko": "원유",
-      "score": 7.44,
+      "score": 6.47,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 10.0,
-        "floor_ceiling": 6.63,
+        "cot": 9.96,
+        "floor_ceiling": 6.57,
         "news": 4.0,
-        "etf_flow": 5.82,
-        "delta": 8.48,
+        "etf_flow": 6.61,
+        "delta": 3.38,
         "ichimoku": 6.2,
         "elliott": 7.0,
-        "harmonic": 8.92
+        "harmonic": 8.11
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.89,
-        "volume_flow": 4.05,
-        "short_structure": 5.0,
+        "delta_cvd": 4.42,
+        "volume_flow": 5.34,
+        "short_structure": 9.03,
         "daily_trend": 5.0
       },
       "sources": {
@@ -61,450 +61,28 @@
         "elliott": "yfinance USO 1d",
         "harmonic": "yfinance USO 1d",
         "daily_trend": "yfinance USO 1d"
-      }
-    },
-    {
-      "ticker": "US10Y",
-      "name_ko": "미 10년물 국채금리",
-      "score": 7.0,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.62,
-        "floor_ceiling": 7.27,
-        "news": 5.0,
-        "etf_flow": 10.0,
-        "delta": 6.67,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.56
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 043602 UST 10Y NOTE",
-        "floor_ceiling": "yfinance ^TNX 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance ZN=F CMF 20일",
-        "delta": "yfinance ZN=F 근사 델타 5일",
-        "ichimoku": "yfinance ^TNX 1d",
-        "elliott": "yfinance ^TNX 1d",
-        "harmonic": "yfinance ^TNX 1d",
-        "daily_trend": "yfinance ^TNX 1d"
-      }
-    },
-    {
-      "ticker": "EURUSD",
-      "name_ko": "유로/달러",
-      "score": 6.35,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.71,
-        "floor_ceiling": 0.46,
-        "news": 5.0,
-        "etf_flow": 6.04,
-        "delta": 10.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": 3.22,
-        "volume_flow": 6.24,
-        "short_structure": 1.67,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 099741 EURO FX",
-        "floor_ceiling": "yfinance EURUSD=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6E=F CMF 20일",
-        "delta": "yfinance 6E=F 근사 델타 5일",
-        "ichimoku": "yfinance EURUSD=X 1d",
-        "elliott": "yfinance EURUSD=X 1d",
-        "harmonic": "yfinance EURUSD=X 1d",
-        "daily_trend": "yfinance EURUSD=X 1d"
-      }
-    },
-    {
-      "ticker": "XLE",
-      "name_ko": "에너지 섹터 ETF",
-      "score": 6.1,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 6.14,
-        "news": 4.0,
-        "etf_flow": 8.65,
-        "delta": 4.93,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance XLE 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance XLE CMF 20일",
-        "delta": "yfinance XLE 근사 델타 5일",
-        "ichimoku": "yfinance XLE 1d",
-        "elliott": "yfinance XLE 1d",
-        "harmonic": "yfinance XLE 1d",
-        "daily_trend": "yfinance XLE 1d"
-      }
-    }
-  ],
-  "all_scored": [
-    {
-      "ticker": "USO",
-      "name_ko": "원유",
-      "score": 7.44,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 10.0,
-        "floor_ceiling": 6.63,
-        "news": 4.0,
-        "etf_flow": 5.82,
-        "delta": 8.48,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.92
-      },
-      "scalp_breakdown": {
-        "delta_cvd": 3.89,
-        "volume_flow": 4.05,
-        "short_structure": 5.0,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 067651 WTI CRUDE OIL",
-        "floor_ceiling": "yfinance USO 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance USO CMF 20일",
-        "delta": "yfinance USO 근사 델타 5일",
-        "ichimoku": "yfinance USO 1d",
-        "elliott": "yfinance USO 1d",
-        "harmonic": "yfinance USO 1d",
-        "daily_trend": "yfinance USO 1d"
-      }
-    },
-    {
-      "ticker": "US10Y",
-      "name_ko": "미 10년물 국채금리",
-      "score": 7.0,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.62,
-        "floor_ceiling": 7.27,
-        "news": 5.0,
-        "etf_flow": 10.0,
-        "delta": 6.67,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.56
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 043602 UST 10Y NOTE",
-        "floor_ceiling": "yfinance ^TNX 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance ZN=F CMF 20일",
-        "delta": "yfinance ZN=F 근사 델타 5일",
-        "ichimoku": "yfinance ^TNX 1d",
-        "elliott": "yfinance ^TNX 1d",
-        "harmonic": "yfinance ^TNX 1d",
-        "daily_trend": "yfinance ^TNX 1d"
-      }
-    },
-    {
-      "ticker": "TLT",
-      "name_ko": "미 장기국채 ETF",
-      "score": 6.46,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 8.38,
-        "floor_ceiling": 7.29,
-        "news": 6.0,
-        "etf_flow": 4.4,
-        "delta": 6.1,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 020601 UST BOND",
-        "floor_ceiling": "yfinance TLT 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance TLT CMF 20일",
-        "delta": "yfinance TLT 근사 델타 5일",
-        "ichimoku": "yfinance TLT 1d",
-        "elliott": "yfinance TLT 1d",
-        "harmonic": "yfinance TLT 1d",
-        "daily_trend": "yfinance TLT 1d"
-      }
-    },
-    {
-      "ticker": "EURUSD",
-      "name_ko": "유로/달러",
-      "score": 6.35,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.71,
-        "floor_ceiling": 0.46,
-        "news": 5.0,
-        "etf_flow": 6.04,
-        "delta": 10.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": 3.22,
-        "volume_flow": 6.24,
-        "short_structure": 1.67,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 099741 EURO FX",
-        "floor_ceiling": "yfinance EURUSD=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6E=F CMF 20일",
-        "delta": "yfinance 6E=F 근사 델타 5일",
-        "ichimoku": "yfinance EURUSD=X 1d",
-        "elliott": "yfinance EURUSD=X 1d",
-        "harmonic": "yfinance EURUSD=X 1d",
-        "daily_trend": "yfinance EURUSD=X 1d"
-      }
-    },
-    {
-      "ticker": "USDJPY",
-      "name_ko": "달러/엔",
-      "score": 6.26,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 4.8,
-        "floor_ceiling": 2.12,
-        "news": 5.0,
-        "etf_flow": 6.07,
-        "delta": 10.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.54
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 097741 JAPANESE YEN",
-        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6J=F CMF 20일",
-        "delta": "yfinance 6J=F 근사 델타 5일",
-        "ichimoku": "yfinance JPY=X 1d",
-        "elliott": "yfinance JPY=X 1d",
-        "harmonic": "yfinance JPY=X 1d",
-        "daily_trend": "yfinance JPY=X 1d"
-      }
-    },
-    {
-      "ticker": "HYG",
-      "name_ko": "하이일드 채권 ETF",
-      "score": 6.21,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 9.63,
-        "news": 5.0,
-        "etf_flow": 4.84,
-        "delta": 9.34,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance HYG 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance HYG CMF 20일",
-        "delta": "yfinance HYG 근사 델타 5일",
-        "ichimoku": "yfinance HYG 1d",
-        "elliott": "yfinance HYG 1d",
-        "harmonic": "yfinance HYG 1d",
-        "daily_trend": "yfinance HYG 1d"
-      }
-    },
-    {
-      "ticker": "XLE",
-      "name_ko": "에너지 섹터 ETF",
-      "score": 6.1,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 6.14,
-        "news": 4.0,
-        "etf_flow": 8.65,
-        "delta": 4.93,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance XLE 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance XLE CMF 20일",
-        "delta": "yfinance XLE 근사 델타 5일",
-        "ichimoku": "yfinance XLE 1d",
-        "elliott": "yfinance XLE 1d",
-        "harmonic": "yfinance XLE 1d",
-        "daily_trend": "yfinance XLE 1d"
-      }
-    },
-    {
-      "ticker": "QQQ",
-      "name_ko": "나스닥 100",
-      "score": 5.95,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 6.33,
-        "floor_ceiling": 4.1,
-        "news": 6.5,
-        "etf_flow": 6.17,
-        "delta": 7.72,
-        "ichimoku": 6.2,
-        "elliott": 3.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 209742 NASDAQ MINI",
-        "floor_ceiling": "yfinance QQQ 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance QQQ CMF 20일",
-        "delta": "yfinance QQQ 근사 델타 5일",
-        "ichimoku": "yfinance QQQ 1d",
-        "elliott": "yfinance QQQ 1d",
-        "harmonic": "yfinance QQQ 1d",
-        "daily_trend": "yfinance QQQ 1d"
-      }
-    },
-    {
-      "ticker": "LQD",
-      "name_ko": "투자등급 회사채 ETF",
-      "score": 5.9,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 8.14,
-        "news": 5.0,
-        "etf_flow": 4.79,
-        "delta": 6.9,
-        "ichimoku": 6.2,
-        "elliott": 5.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance LQD 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance LQD CMF 20일",
-        "delta": "yfinance LQD 근사 델타 5일",
-        "ichimoku": "yfinance LQD 1d",
-        "elliott": "yfinance LQD 1d",
-        "harmonic": "yfinance LQD 1d",
-        "daily_trend": "yfinance LQD 1d"
       }
     },
     {
       "ticker": "SLV",
       "name_ko": "은",
-      "score": 5.9,
+      "score": 5.22,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 9.8,
-        "floor_ceiling": 0.53,
-        "news": 4.5,
-        "etf_flow": 5.86,
-        "delta": 4.66,
+        "cot": 10.0,
+        "floor_ceiling": 0.51,
+        "news": 5.0,
+        "etf_flow": 4.58,
+        "delta": 3.78,
         "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.98
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
+        "delta_cvd": 4.0,
+        "volume_flow": 8.31,
+        "short_structure": 5.77,
+        "daily_trend": 5.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -521,19 +99,231 @@
       }
     },
     {
-      "ticker": "NVDA",
-      "name_ko": "엔비디아",
-      "score": 5.82,
+      "ticker": "QQQ",
+      "name_ko": "나스닥 100",
+      "score": 7.28,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 8.26,
+        "floor_ceiling": 3.96,
+        "news": 6.5,
+        "etf_flow": 7.87,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 5.83,
+        "volume_flow": 5.48,
+        "short_structure": 5.88,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 209742 NASDAQ MINI",
+        "floor_ceiling": "yfinance QQQ 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance QQQ CMF 20일",
+        "delta": "yfinance QQQ 근사 델타 5일",
+        "ichimoku": "yfinance QQQ 1d",
+        "elliott": "yfinance QQQ 1d",
+        "harmonic": "yfinance QQQ 1d",
+        "daily_trend": "yfinance QQQ 1d"
+      }
+    },
+    {
+      "ticker": "EEM",
+      "name_ko": "신흥국 증시",
+      "score": 6.61,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.75,
+        "floor_ceiling": 8.07,
+        "news": 5.0,
+        "etf_flow": 8.22,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 244042 MSCI EM INDEX",
+        "floor_ceiling": "yfinance EEM 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance EEM CMF 20일",
+        "delta": "yfinance EEM 근사 델타 5일",
+        "ichimoku": "yfinance EEM 1d",
+        "elliott": "yfinance EEM 1d",
+        "harmonic": "yfinance EEM 1d",
+        "daily_trend": "yfinance EEM 1d"
+      }
+    }
+  ],
+  "all_scored": [
+    {
+      "ticker": "QQQ",
+      "name_ko": "나스닥 100",
+      "score": 7.28,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 8.26,
+        "floor_ceiling": 3.96,
+        "news": 6.5,
+        "etf_flow": 7.87,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 5.83,
+        "volume_flow": 5.48,
+        "short_structure": 5.88,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 209742 NASDAQ MINI",
+        "floor_ceiling": "yfinance QQQ 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance QQQ CMF 20일",
+        "delta": "yfinance QQQ 근사 델타 5일",
+        "ichimoku": "yfinance QQQ 1d",
+        "elliott": "yfinance QQQ 1d",
+        "harmonic": "yfinance QQQ 1d",
+        "daily_trend": "yfinance QQQ 1d"
+      }
+    },
+    {
+      "ticker": "EEM",
+      "name_ko": "신흥국 증시",
+      "score": 6.61,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.75,
+        "floor_ceiling": 8.07,
+        "news": 5.0,
+        "etf_flow": 8.22,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 244042 MSCI EM INDEX",
+        "floor_ceiling": "yfinance EEM 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance EEM CMF 20일",
+        "delta": "yfinance EEM 근사 델타 5일",
+        "ichimoku": "yfinance EEM 1d",
+        "elliott": "yfinance EEM 1d",
+        "harmonic": "yfinance EEM 1d",
+        "daily_trend": "yfinance EEM 1d"
+      }
+    },
+    {
+      "ticker": "HYG",
+      "name_ko": "하이일드 채권 ETF",
+      "score": 6.48,
       "bias": "LONG",
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.16,
-        "news": 6.5,
-        "etf_flow": 6.04,
-        "delta": 7.17,
+        "floor_ceiling": 9.02,
+        "news": 5.0,
+        "etf_flow": 6.73,
+        "delta": 10.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.32
+        "harmonic": 2.44
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance HYG 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance HYG CMF 20일",
+        "delta": "yfinance HYG 근사 델타 5일",
+        "ichimoku": "yfinance HYG 1d",
+        "elliott": "yfinance HYG 1d",
+        "harmonic": "yfinance HYG 1d",
+        "daily_trend": "yfinance HYG 1d"
+      }
+    },
+    {
+      "ticker": "USO",
+      "name_ko": "원유",
+      "score": 6.47,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 9.96,
+        "floor_ceiling": 6.57,
+        "news": 4.0,
+        "etf_flow": 6.61,
+        "delta": 3.38,
+        "ichimoku": 6.2,
+        "elliott": 7.0,
+        "harmonic": 8.11
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 4.42,
+        "volume_flow": 5.34,
+        "short_structure": 9.03,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 067651 WTI CRUDE OIL",
+        "floor_ceiling": "yfinance USO 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance USO CMF 20일",
+        "delta": "yfinance USO 근사 델타 5일",
+        "ichimoku": "yfinance USO 1d",
+        "elliott": "yfinance USO 1d",
+        "harmonic": "yfinance USO 1d",
+        "daily_trend": "yfinance USO 1d"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "name_ko": "엔비디아",
+      "score": 6.08,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 8.12,
+        "news": 6.5,
+        "etf_flow": 6.77,
+        "delta": 7.91,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.41
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -556,19 +346,19 @@
       }
     },
     {
-      "ticker": "EEM",
-      "name_ko": "신흥국 증시",
-      "score": 5.72,
-      "bias": "SHORT",
+      "ticker": "SPY",
+      "name_ko": "S&P 500",
+      "score": 6.06,
+      "bias": "LONG",
       "breakdown": {
-        "cot": 9.35,
-        "floor_ceiling": 1.96,
-        "news": 5.0,
-        "etf_flow": 4.41,
-        "delta": 4.17,
+        "cot": 3.61,
+        "floor_ceiling": 2.72,
+        "news": 6.5,
+        "etf_flow": 7.21,
+        "delta": 10.0,
         "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.47
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -579,37 +369,107 @@
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
         "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 244042 MSCI EM INDEX",
-        "floor_ceiling": "yfinance EEM 1년 범위 위치",
+        "cot": "CFTC 13874A E-MINI S&P 500",
+        "floor_ceiling": "yfinance SPY 1년 범위 위치",
         "news": "finnhub",
-        "etf_flow": "yfinance EEM CMF 20일",
-        "delta": "yfinance EEM 근사 델타 5일",
-        "ichimoku": "yfinance EEM 1d",
-        "elliott": "yfinance EEM 1d",
-        "harmonic": "yfinance EEM 1d",
-        "daily_trend": "yfinance EEM 1d"
+        "etf_flow": "yfinance SPY CMF 20일",
+        "delta": "yfinance SPY 근사 델타 5일",
+        "ichimoku": "yfinance SPY 1d",
+        "elliott": "yfinance SPY 1d",
+        "harmonic": "yfinance SPY 1d",
+        "daily_trend": "yfinance SPY 1d"
       }
     },
     {
-      "ticker": "BTC",
-      "name_ko": "비트코인",
-      "score": 5.63,
-      "bias": "SHORT",
+      "ticker": "TLT",
+      "name_ko": "미 장기국채 ETF",
+      "score": 5.9,
+      "bias": "LONG",
       "breakdown": {
-        "cot": 7.79,
-        "floor_ceiling": 1.12,
-        "news": 4.5,
-        "etf_flow": 7.25,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.55
+        "cot": 8.9,
+        "floor_ceiling": 7.75,
+        "news": 6.0,
+        "etf_flow": 3.87,
+        "delta": 4.88,
+        "ichimoku": 2.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 8.0
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 020601 UST BOND",
+        "floor_ceiling": "yfinance TLT 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance TLT CMF 20일",
+        "delta": "yfinance TLT 근사 델타 5일",
+        "ichimoku": "yfinance TLT 1d",
+        "elliott": "yfinance TLT 1d",
+        "harmonic": "yfinance TLT 1d",
+        "daily_trend": "yfinance TLT 1d"
+      }
+    },
+    {
+      "ticker": "CPER",
+      "name_ko": "구리",
+      "score": 5.72,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.71,
+        "floor_ceiling": 8.52,
+        "news": 5.0,
+        "etf_flow": 7.3,
+        "delta": 7.45,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.41
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 085692 COPPER",
+        "floor_ceiling": "yfinance CPER 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance CPER CMF 20일",
+        "delta": "yfinance CPER 근사 델타 5일",
+        "ichimoku": "yfinance CPER 1d",
+        "elliott": "yfinance CPER 1d",
+        "harmonic": "yfinance CPER 1d",
+        "daily_trend": "yfinance CPER 1d"
+      }
+    },
+    {
+      "ticker": "BTC",
+      "name_ko": "비트코인",
+      "score": 5.66,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.05,
+        "floor_ceiling": 8.04,
+        "news": 5.5,
+        "etf_flow": 6.49,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -626,19 +486,124 @@
       }
     },
     {
+      "ticker": "US10Y",
+      "name_ko": "미 10년물 국채금리",
+      "score": 5.59,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.09,
+        "floor_ceiling": 2.39,
+        "news": 5.0,
+        "etf_flow": 8.47,
+        "delta": 7.63,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 043602 UST 10Y NOTE",
+        "floor_ceiling": "yfinance ^TNX 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance ZN=F CMF 20일",
+        "delta": "yfinance ZN=F 근사 델타 5일",
+        "ichimoku": "yfinance ^TNX 1d",
+        "elliott": "yfinance ^TNX 1d",
+        "harmonic": "yfinance ^TNX 1d",
+        "daily_trend": "yfinance ^TNX 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "name_ko": "애플",
+      "score": 5.47,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 1.29,
+        "news": 6.5,
+        "etf_flow": 6.58,
+        "delta": 10.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 1.03
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance AAPL 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance AAPL CMF 20일",
+        "delta": "yfinance AAPL 근사 델타 5일",
+        "ichimoku": "yfinance AAPL 1d",
+        "elliott": "yfinance AAPL 1d",
+        "harmonic": "yfinance AAPL 1d",
+        "daily_trend": "yfinance AAPL 1d"
+      }
+    },
+    {
+      "ticker": "USDJPY",
+      "name_ko": "달러/엔",
+      "score": 5.42,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 1.85,
+        "news": 5.0,
+        "etf_flow": 7.09,
+        "delta": 6.25,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.62
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 097741 JAPANESE YEN",
+        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6J=F CMF 20일",
+        "delta": "yfinance 6J=F 근사 델타 5일",
+        "ichimoku": "yfinance JPY=X 1d",
+        "elliott": "yfinance JPY=X 1d",
+        "harmonic": "yfinance JPY=X 1d",
+        "daily_trend": "yfinance JPY=X 1d"
+      }
+    },
+    {
       "ticker": "DIA",
       "name_ko": "다우존스",
       "score": 5.41,
-      "bias": "SHORT",
+      "bias": "LONG",
       "breakdown": {
-        "cot": 4.79,
-        "floor_ceiling": 4.66,
-        "news": 3.5,
-        "etf_flow": 4.98,
-        "delta": 5.4,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.69
+        "cot": 4.71,
+        "floor_ceiling": 4.38,
+        "news": 6.5,
+        "etf_flow": 4.7,
+        "delta": 9.34,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 1.97
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -661,25 +626,60 @@
       }
     },
     {
-      "ticker": "ETH",
-      "name_ko": "이더리움",
-      "score": 5.41,
-      "bias": "SHORT",
+      "ticker": "VNQ",
+      "name_ko": "미국 리츠",
+      "score": 5.39,
+      "bias": "LONG",
       "breakdown": {
-        "cot": 6.41,
-        "floor_ceiling": 1.88,
+        "cot": 5.0,
+        "floor_ceiling": 2.51,
         "news": 5.0,
-        "etf_flow": 5.81,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.93
+        "etf_flow": 5.67,
+        "delta": 7.34,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance VNQ 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance VNQ CMF 20일",
+        "delta": "yfinance VNQ 근사 델타 5일",
+        "ichimoku": "yfinance VNQ 1d",
+        "elliott": "yfinance VNQ 1d",
+        "harmonic": "yfinance VNQ 1d",
+        "daily_trend": "yfinance VNQ 1d"
+      }
+    },
+    {
+      "ticker": "ETH",
+      "name_ko": "이더리움",
+      "score": 5.35,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 4.62,
+        "floor_ceiling": 7.8,
+        "news": 5.0,
+        "etf_flow": 5.6,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -696,369 +696,17 @@
       }
     },
     {
-      "ticker": "CPER",
-      "name_ko": "구리",
-      "score": 5.38,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 6.29,
-        "floor_ceiling": 1.11,
-        "news": 5.0,
-        "etf_flow": 4.6,
-        "delta": 6.44,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.21
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 085692 COPPER",
-        "floor_ceiling": "yfinance CPER 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance CPER CMF 20일",
-        "delta": "yfinance CPER 근사 델타 5일",
-        "ichimoku": "yfinance CPER 1d",
-        "elliott": "yfinance CPER 1d",
-        "harmonic": "yfinance CPER 1d",
-        "daily_trend": "yfinance CPER 1d"
-      }
-    },
-    {
-      "ticker": "IWM",
-      "name_ko": "러셀 2000",
-      "score": 5.15,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 6.43,
-        "floor_ceiling": 5.77,
-        "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.32,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 1.05
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 239742 RUSSELL E-MINI",
-        "floor_ceiling": "yfinance IWM 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance IWM CMF 20일",
-        "delta": "yfinance IWM 근사 델타 5일",
-        "ichimoku": "yfinance IWM 1d",
-        "elliott": "yfinance IWM 1d",
-        "harmonic": "yfinance IWM 1d",
-        "daily_trend": "yfinance IWM 1d"
-      }
-    },
-    {
-      "ticker": "GLD",
-      "name_ko": "금",
-      "score": 5.12,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 2.03,
-        "floor_ceiling": 8.98,
-        "news": 6.0,
-        "etf_flow": 5.14,
-        "delta": 7.04,
-        "ichimoku": 4.4,
-        "elliott": 3.0,
-        "harmonic": 1.38
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 088691 GOLD",
-        "floor_ceiling": "yfinance GLD 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance GLD CMF 20일",
-        "delta": "yfinance GLD 근사 델타 5일",
-        "ichimoku": "yfinance GLD 1d",
-        "elliott": "yfinance GLD 1d",
-        "harmonic": "yfinance GLD 1d",
-        "daily_trend": "yfinance GLD 1d"
-      }
-    },
-    {
-      "ticker": "SPY",
-      "name_ko": "S&P 500",
-      "score": 5.11,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 3.56,
-        "news": 6.5,
-        "etf_flow": 5.71,
-        "delta": 6.89,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 2.1
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 13874A E-MINI S&P 500",
-        "floor_ceiling": "yfinance SPY 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance SPY CMF 20일",
-        "delta": "yfinance SPY 근사 델타 5일",
-        "ichimoku": "yfinance SPY 1d",
-        "elliott": "yfinance SPY 1d",
-        "harmonic": "yfinance SPY 1d",
-        "daily_trend": "yfinance SPY 1d"
-      }
-    },
-    {
-      "ticker": "AAPL",
-      "name_ko": "애플",
-      "score": 5.1,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 8.04,
-        "news": 3.5,
-        "etf_flow": 3.69,
-        "delta": 2.1,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance AAPL 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance AAPL CMF 20일",
-        "delta": "yfinance AAPL 근사 델타 5일",
-        "ichimoku": "yfinance AAPL 1d",
-        "elliott": "yfinance AAPL 1d",
-        "harmonic": "yfinance AAPL 1d",
-        "daily_trend": "yfinance AAPL 1d"
-      }
-    },
-    {
-      "ticker": "VNQ",
-      "name_ko": "미국 리츠",
-      "score": 5.05,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 6.1,
-        "news": 4.5,
-        "etf_flow": 4.52,
-        "delta": 6.04,
-        "ichimoku": 2.0,
-        "elliott": 5.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance VNQ 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance VNQ CMF 20일",
-        "delta": "yfinance VNQ 근사 델타 5일",
-        "ichimoku": "yfinance VNQ 1d",
-        "elliott": "yfinance VNQ 1d",
-        "harmonic": "yfinance VNQ 1d",
-        "daily_trend": "yfinance VNQ 1d"
-      }
-    }
-  ],
-  "bottom": [
-    {
-      "ticker": "TLT",
-      "name_ko": "미 장기국채 ETF",
-      "score": 6.46,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 8.38,
-        "floor_ceiling": 7.29,
-        "news": 6.0,
-        "etf_flow": 4.4,
-        "delta": 6.1,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 020601 UST BOND",
-        "floor_ceiling": "yfinance TLT 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance TLT CMF 20일",
-        "delta": "yfinance TLT 근사 델타 5일",
-        "ichimoku": "yfinance TLT 1d",
-        "elliott": "yfinance TLT 1d",
-        "harmonic": "yfinance TLT 1d",
-        "daily_trend": "yfinance TLT 1d"
-      }
-    },
-    {
-      "ticker": "USDJPY",
-      "name_ko": "달러/엔",
-      "score": 6.26,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 4.8,
-        "floor_ceiling": 2.12,
-        "news": 5.0,
-        "etf_flow": 6.07,
-        "delta": 10.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.54
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 097741 JAPANESE YEN",
-        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6J=F CMF 20일",
-        "delta": "yfinance 6J=F 근사 델타 5일",
-        "ichimoku": "yfinance JPY=X 1d",
-        "elliott": "yfinance JPY=X 1d",
-        "harmonic": "yfinance JPY=X 1d",
-        "daily_trend": "yfinance JPY=X 1d"
-      }
-    },
-    {
-      "ticker": "HYG",
-      "name_ko": "하이일드 채권 ETF",
-      "score": 6.21,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 9.63,
-        "news": 5.0,
-        "etf_flow": 4.84,
-        "delta": 9.34,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 2.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance HYG 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance HYG CMF 20일",
-        "delta": "yfinance HYG 근사 델타 5일",
-        "ichimoku": "yfinance HYG 1d",
-        "elliott": "yfinance HYG 1d",
-        "harmonic": "yfinance HYG 1d",
-        "daily_trend": "yfinance HYG 1d"
-      }
-    },
-    {
-      "ticker": "QQQ",
-      "name_ko": "나스닥 100",
-      "score": 5.95,
-      "bias": "LONG",
-      "breakdown": {
-        "cot": 6.33,
-        "floor_ceiling": 4.1,
-        "news": 6.5,
-        "etf_flow": 6.17,
-        "delta": 7.72,
-        "ichimoku": 6.2,
-        "elliott": 3.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 209742 NASDAQ MINI",
-        "floor_ceiling": "yfinance QQQ 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance QQQ CMF 20일",
-        "delta": "yfinance QQQ 근사 델타 5일",
-        "ichimoku": "yfinance QQQ 1d",
-        "elliott": "yfinance QQQ 1d",
-        "harmonic": "yfinance QQQ 1d",
-        "daily_trend": "yfinance QQQ 1d"
-      }
-    },
-    {
       "ticker": "LQD",
       "name_ko": "투자등급 회사채 ETF",
-      "score": 5.9,
+      "score": 5.32,
       "bias": "LONG",
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.14,
+        "floor_ceiling": 8.29,
         "news": 5.0,
-        "etf_flow": 4.79,
-        "delta": 6.9,
-        "ichimoku": 6.2,
+        "etf_flow": 4.48,
+        "delta": 5.52,
+        "ichimoku": 2.0,
         "elliott": 5.0,
         "harmonic": 5.0
       },
@@ -1066,7 +714,7 @@
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 2.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1083,19 +731,301 @@
       }
     },
     {
-      "ticker": "NVDA",
-      "name_ko": "엔비디아",
-      "score": 5.82,
+      "ticker": "IWM",
+      "name_ko": "러셀 2000",
+      "score": 5.26,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.62,
+        "floor_ceiling": 5.58,
+        "news": 6.5,
+        "etf_flow": 5.31,
+        "delta": 8.19,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.43
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 239742 RUSSELL E-MINI",
+        "floor_ceiling": "yfinance IWM 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance IWM CMF 20일",
+        "delta": "yfinance IWM 근사 델타 5일",
+        "ichimoku": "yfinance IWM 1d",
+        "elliott": "yfinance IWM 1d",
+        "harmonic": "yfinance IWM 1d",
+        "daily_trend": "yfinance IWM 1d"
+      }
+    },
+    {
+      "ticker": "SLV",
+      "name_ko": "은",
+      "score": 5.22,
+      "bias": "SHORT",
+      "breakdown": {
+        "cot": 10.0,
+        "floor_ceiling": 0.51,
+        "news": 5.0,
+        "etf_flow": 4.58,
+        "delta": 3.78,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 4.0,
+        "volume_flow": 8.31,
+        "short_structure": 5.77,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 084691 SILVER",
+        "floor_ceiling": "yfinance SLV 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance SLV CMF 20일",
+        "delta": "yfinance SLV 근사 델타 5일",
+        "ichimoku": "yfinance SLV 1d",
+        "elliott": "yfinance SLV 1d",
+        "harmonic": "yfinance SLV 1d",
+        "daily_trend": "yfinance SLV 1d"
+      }
+    },
+    {
+      "ticker": "GLD",
+      "name_ko": "금",
+      "score": 5.16,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 2.1,
+        "floor_ceiling": 9.06,
+        "news": 6.0,
+        "etf_flow": 6.17,
+        "delta": 4.49,
+        "ichimoku": 4.4,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 088691 GOLD",
+        "floor_ceiling": "yfinance GLD 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance GLD CMF 20일",
+        "delta": "yfinance GLD 근사 델타 5일",
+        "ichimoku": "yfinance GLD 1d",
+        "elliott": "yfinance GLD 1d",
+        "harmonic": "yfinance GLD 1d",
+        "daily_trend": "yfinance GLD 1d"
+      }
+    },
+    {
+      "ticker": "XLE",
+      "name_ko": "에너지 섹터 ETF",
+      "score": 5.11,
       "bias": "LONG",
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.16,
-        "news": 6.5,
-        "etf_flow": 6.04,
-        "delta": 7.17,
+        "floor_ceiling": 3.08,
+        "news": 6.0,
+        "etf_flow": 2.64,
+        "delta": 10.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.32
+        "harmonic": 2.94
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance XLE 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance XLE CMF 20일",
+        "delta": "yfinance XLE 근사 델타 5일",
+        "ichimoku": "yfinance XLE 1d",
+        "elliott": "yfinance XLE 1d",
+        "harmonic": "yfinance XLE 1d",
+        "daily_trend": "yfinance XLE 1d"
+      }
+    },
+    {
+      "ticker": "EURUSD",
+      "name_ko": "유로/달러",
+      "score": 5.08,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 2.21,
+        "floor_ceiling": 9.93,
+        "news": 5.0,
+        "etf_flow": 4.43,
+        "delta": 6.57,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 099741 EURO FX",
+        "floor_ceiling": "yfinance EURUSD=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6E=F CMF 20일",
+        "delta": "yfinance 6E=F 근사 델타 5일",
+        "ichimoku": "yfinance EURUSD=X 1d",
+        "elliott": "yfinance EURUSD=X 1d",
+        "harmonic": "yfinance EURUSD=X 1d",
+        "daily_trend": "yfinance EURUSD=X 1d"
+      }
+    }
+  ],
+  "bottom": [
+    {
+      "ticker": "QQQ",
+      "name_ko": "나스닥 100",
+      "score": 7.28,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 8.26,
+        "floor_ceiling": 3.96,
+        "news": 6.5,
+        "etf_flow": 7.87,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 5.83,
+        "volume_flow": 5.48,
+        "short_structure": 5.88,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 209742 NASDAQ MINI",
+        "floor_ceiling": "yfinance QQQ 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance QQQ CMF 20일",
+        "delta": "yfinance QQQ 근사 델타 5일",
+        "ichimoku": "yfinance QQQ 1d",
+        "elliott": "yfinance QQQ 1d",
+        "harmonic": "yfinance QQQ 1d",
+        "daily_trend": "yfinance QQQ 1d"
+      }
+    },
+    {
+      "ticker": "EEM",
+      "name_ko": "신흥국 증시",
+      "score": 6.61,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.75,
+        "floor_ceiling": 8.07,
+        "news": 5.0,
+        "etf_flow": 8.22,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 244042 MSCI EM INDEX",
+        "floor_ceiling": "yfinance EEM 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance EEM CMF 20일",
+        "delta": "yfinance EEM 근사 델타 5일",
+        "ichimoku": "yfinance EEM 1d",
+        "elliott": "yfinance EEM 1d",
+        "harmonic": "yfinance EEM 1d",
+        "daily_trend": "yfinance EEM 1d"
+      }
+    },
+    {
+      "ticker": "HYG",
+      "name_ko": "하이일드 채권 ETF",
+      "score": 6.48,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 9.02,
+        "news": 5.0,
+        "etf_flow": 6.73,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.44
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance HYG 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance HYG CMF 20일",
+        "delta": "yfinance HYG 근사 델타 5일",
+        "ichimoku": "yfinance HYG 1d",
+        "elliott": "yfinance HYG 1d",
+        "harmonic": "yfinance HYG 1d",
+        "daily_trend": "yfinance HYG 1d"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "name_ko": "엔비디아",
+      "score": 6.08,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 8.12,
+        "news": 6.5,
+        "etf_flow": 6.77,
+        "delta": 7.91,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.41
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -1118,25 +1048,410 @@
       }
     },
     {
-      "ticker": "IWM",
-      "name_ko": "러셀 2000",
-      "score": 5.15,
+      "ticker": "SPY",
+      "name_ko": "S&P 500",
+      "score": 6.06,
       "bias": "LONG",
       "breakdown": {
-        "cot": 6.43,
-        "floor_ceiling": 5.77,
+        "cot": 3.61,
+        "floor_ceiling": 2.72,
         "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.32,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 1.05
+        "etf_flow": 7.21,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 13874A E-MINI S&P 500",
+        "floor_ceiling": "yfinance SPY 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance SPY CMF 20일",
+        "delta": "yfinance SPY 근사 델타 5일",
+        "ichimoku": "yfinance SPY 1d",
+        "elliott": "yfinance SPY 1d",
+        "harmonic": "yfinance SPY 1d",
+        "daily_trend": "yfinance SPY 1d"
+      }
+    },
+    {
+      "ticker": "TLT",
+      "name_ko": "미 장기국채 ETF",
+      "score": 5.9,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 8.9,
+        "floor_ceiling": 7.75,
+        "news": 6.0,
+        "etf_flow": 3.87,
+        "delta": 4.88,
+        "ichimoku": 2.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
         "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 020601 UST BOND",
+        "floor_ceiling": "yfinance TLT 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance TLT CMF 20일",
+        "delta": "yfinance TLT 근사 델타 5일",
+        "ichimoku": "yfinance TLT 1d",
+        "elliott": "yfinance TLT 1d",
+        "harmonic": "yfinance TLT 1d",
+        "daily_trend": "yfinance TLT 1d"
+      }
+    },
+    {
+      "ticker": "CPER",
+      "name_ko": "구리",
+      "score": 5.72,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.71,
+        "floor_ceiling": 8.52,
+        "news": 5.0,
+        "etf_flow": 7.3,
+        "delta": 7.45,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.41
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 085692 COPPER",
+        "floor_ceiling": "yfinance CPER 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance CPER CMF 20일",
+        "delta": "yfinance CPER 근사 델타 5일",
+        "ichimoku": "yfinance CPER 1d",
+        "elliott": "yfinance CPER 1d",
+        "harmonic": "yfinance CPER 1d",
+        "daily_trend": "yfinance CPER 1d"
+      }
+    },
+    {
+      "ticker": "BTC",
+      "name_ko": "비트코인",
+      "score": 5.66,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.05,
+        "floor_ceiling": 8.04,
+        "news": 5.5,
+        "etf_flow": 6.49,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 133741 BITCOIN",
+        "floor_ceiling": "yfinance BTC-USD 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance BTC-USD CMF 20일",
+        "delta": "Binance BTCUSDT 실패 (중립)",
+        "ichimoku": "yfinance BTC-USD 1d",
+        "elliott": "yfinance BTC-USD 1d",
+        "harmonic": "yfinance BTC-USD 1d",
+        "daily_trend": "yfinance BTC-USD 1d"
+      }
+    },
+    {
+      "ticker": "US10Y",
+      "name_ko": "미 10년물 국채금리",
+      "score": 5.59,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.09,
+        "floor_ceiling": 2.39,
+        "news": 5.0,
+        "etf_flow": 8.47,
+        "delta": 7.63,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 043602 UST 10Y NOTE",
+        "floor_ceiling": "yfinance ^TNX 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance ZN=F CMF 20일",
+        "delta": "yfinance ZN=F 근사 델타 5일",
+        "ichimoku": "yfinance ^TNX 1d",
+        "elliott": "yfinance ^TNX 1d",
+        "harmonic": "yfinance ^TNX 1d",
+        "daily_trend": "yfinance ^TNX 1d"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "name_ko": "애플",
+      "score": 5.47,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 1.29,
+        "news": 6.5,
+        "etf_flow": 6.58,
+        "delta": 10.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 1.03
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance AAPL 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance AAPL CMF 20일",
+        "delta": "yfinance AAPL 근사 델타 5일",
+        "ichimoku": "yfinance AAPL 1d",
+        "elliott": "yfinance AAPL 1d",
+        "harmonic": "yfinance AAPL 1d",
+        "daily_trend": "yfinance AAPL 1d"
+      }
+    },
+    {
+      "ticker": "USDJPY",
+      "name_ko": "달러/엔",
+      "score": 5.42,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 4.45,
+        "floor_ceiling": 1.85,
+        "news": 5.0,
+        "etf_flow": 7.09,
+        "delta": 6.25,
+        "ichimoku": 8.0,
+        "elliott": 7.0,
+        "harmonic": 6.62
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 097741 JAPANESE YEN",
+        "floor_ceiling": "yfinance JPY=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6J=F CMF 20일",
+        "delta": "yfinance 6J=F 근사 델타 5일",
+        "ichimoku": "yfinance JPY=X 1d",
+        "elliott": "yfinance JPY=X 1d",
+        "harmonic": "yfinance JPY=X 1d",
+        "daily_trend": "yfinance JPY=X 1d"
+      }
+    },
+    {
+      "ticker": "DIA",
+      "name_ko": "다우존스",
+      "score": 5.41,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 4.71,
+        "floor_ceiling": 4.38,
+        "news": 6.5,
+        "etf_flow": 4.7,
+        "delta": 9.34,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 1.97
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 124603 DJIA x $5",
+        "floor_ceiling": "yfinance DIA 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance DIA CMF 20일",
+        "delta": "yfinance DIA 근사 델타 5일",
+        "ichimoku": "yfinance DIA 1d",
+        "elliott": "yfinance DIA 1d",
+        "harmonic": "yfinance DIA 1d",
+        "daily_trend": "yfinance DIA 1d"
+      }
+    },
+    {
+      "ticker": "VNQ",
+      "name_ko": "미국 리츠",
+      "score": 5.39,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 2.51,
+        "news": 5.0,
+        "etf_flow": 5.67,
+        "delta": 7.34,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance VNQ 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance VNQ CMF 20일",
+        "delta": "yfinance VNQ 근사 델타 5일",
+        "ichimoku": "yfinance VNQ 1d",
+        "elliott": "yfinance VNQ 1d",
+        "harmonic": "yfinance VNQ 1d",
+        "daily_trend": "yfinance VNQ 1d"
+      }
+    },
+    {
+      "ticker": "ETH",
+      "name_ko": "이더리움",
+      "score": 5.35,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 4.62,
+        "floor_ceiling": 7.8,
+        "news": 5.0,
+        "etf_flow": 5.6,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 146021 ETHER",
+        "floor_ceiling": "yfinance ETH-USD 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance ETH-USD CMF 20일",
+        "delta": "Binance ETHUSDT 실패 (중립)",
+        "ichimoku": "yfinance ETH-USD 1d",
+        "elliott": "yfinance ETH-USD 1d",
+        "harmonic": "yfinance ETH-USD 1d",
+        "daily_trend": "yfinance ETH-USD 1d"
+      }
+    },
+    {
+      "ticker": "LQD",
+      "name_ko": "투자등급 회사채 ETF",
+      "score": 5.32,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 5.0,
+        "floor_ceiling": 8.29,
+        "news": 5.0,
+        "etf_flow": 4.48,
+        "delta": 5.52,
+        "ichimoku": 2.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance LQD 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance LQD CMF 20일",
+        "delta": "yfinance LQD 근사 델타 5일",
+        "ichimoku": "yfinance LQD 1d",
+        "elliott": "yfinance LQD 1d",
+        "harmonic": "yfinance LQD 1d",
+        "daily_trend": "yfinance LQD 1d"
+      }
+    },
+    {
+      "ticker": "IWM",
+      "name_ko": "러셀 2000",
+      "score": 5.26,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 3.62,
+        "floor_ceiling": 5.58,
+        "news": 6.5,
+        "etf_flow": 5.31,
+        "delta": 8.19,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.43
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 5.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1155,23 +1470,23 @@
     {
       "ticker": "GLD",
       "name_ko": "금",
-      "score": 5.12,
+      "score": 5.16,
       "bias": "LONG",
       "breakdown": {
-        "cot": 2.03,
-        "floor_ceiling": 8.98,
+        "cot": 2.1,
+        "floor_ceiling": 9.06,
         "news": 6.0,
-        "etf_flow": 5.14,
-        "delta": 7.04,
+        "etf_flow": 6.17,
+        "delta": 4.49,
         "ichimoku": 4.4,
-        "elliott": 3.0,
-        "harmonic": 1.38
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 2.0
+        "daily_trend": 5.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1188,38 +1503,73 @@
       }
     },
     {
-      "ticker": "SPY",
-      "name_ko": "S&P 500",
+      "ticker": "XLE",
+      "name_ko": "에너지 섹터 ETF",
       "score": 5.11,
       "bias": "LONG",
       "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 3.56,
-        "news": 6.5,
-        "etf_flow": 5.71,
-        "delta": 6.89,
+        "cot": 5.0,
+        "floor_ceiling": 3.08,
+        "news": 6.0,
+        "etf_flow": 2.64,
+        "delta": 10.0,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.1
+        "harmonic": 2.94
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
         "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 13874A E-MINI S&P 500",
-        "floor_ceiling": "yfinance SPY 1년 범위 위치",
+        "cot": "COT 보고서 없음 (중립 5.0)",
+        "floor_ceiling": "yfinance XLE 1년 범위 위치",
         "news": "finnhub",
-        "etf_flow": "yfinance SPY CMF 20일",
-        "delta": "yfinance SPY 근사 델타 5일",
-        "ichimoku": "yfinance SPY 1d",
-        "elliott": "yfinance SPY 1d",
-        "harmonic": "yfinance SPY 1d",
-        "daily_trend": "yfinance SPY 1d"
+        "etf_flow": "yfinance XLE CMF 20일",
+        "delta": "yfinance XLE 근사 델타 5일",
+        "ichimoku": "yfinance XLE 1d",
+        "elliott": "yfinance XLE 1d",
+        "harmonic": "yfinance XLE 1d",
+        "daily_trend": "yfinance XLE 1d"
+      }
+    },
+    {
+      "ticker": "EURUSD",
+      "name_ko": "유로/달러",
+      "score": 5.08,
+      "bias": "LONG",
+      "breakdown": {
+        "cot": 2.21,
+        "floor_ceiling": 9.93,
+        "news": 5.0,
+        "etf_flow": 4.43,
+        "delta": 6.57,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
+        "harmonic": 5.0
+      },
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      },
+      "sources": {
+        "dxy": "yfinance (DX-Y.NYB)",
+        "nasdaq": "yfinance (^IXIC)",
+        "cot": "CFTC 099741 EURO FX",
+        "floor_ceiling": "yfinance EURUSD=X 1년 범위 위치",
+        "news": "finnhub",
+        "etf_flow": "yfinance 6E=F CMF 20일",
+        "delta": "yfinance 6E=F 근사 델타 5일",
+        "ichimoku": "yfinance EURUSD=X 1d",
+        "elliott": "yfinance EURUSD=X 1d",
+        "harmonic": "yfinance EURUSD=X 1d",
+        "daily_trend": "yfinance EURUSD=X 1d"
       }
     }
   ],
@@ -1227,22 +1577,22 @@
     {
       "ticker": "USO",
       "name_ko": "원유",
-      "score": 7.44,
+      "score": 6.47,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 10.0,
-        "floor_ceiling": 6.63,
+        "cot": 9.96,
+        "floor_ceiling": 6.57,
         "news": 4.0,
-        "etf_flow": 5.82,
-        "delta": 8.48,
+        "etf_flow": 6.61,
+        "delta": 3.38,
         "ichimoku": 6.2,
         "elliott": 7.0,
-        "harmonic": 8.92
+        "harmonic": 8.11
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.89,
-        "volume_flow": 4.05,
-        "short_structure": 5.0,
+        "delta_cvd": 4.42,
+        "volume_flow": 5.34,
+        "short_structure": 9.03,
         "daily_trend": 5.0
       },
       "sources": {
@@ -1260,130 +1610,25 @@
       }
     },
     {
-      "ticker": "US10Y",
-      "name_ko": "미 10년물 국채금리",
-      "score": 7.0,
+      "ticker": "SLV",
+      "name_ko": "은",
+      "score": 5.22,
       "bias": "SHORT",
       "breakdown": {
-        "cot": 5.62,
-        "floor_ceiling": 7.27,
+        "cot": 10.0,
+        "floor_ceiling": 0.51,
         "news": 5.0,
-        "etf_flow": 10.0,
-        "delta": 6.67,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.56
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 043602 UST 10Y NOTE",
-        "floor_ceiling": "yfinance ^TNX 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance ZN=F CMF 20일",
-        "delta": "yfinance ZN=F 근사 델타 5일",
-        "ichimoku": "yfinance ^TNX 1d",
-        "elliott": "yfinance ^TNX 1d",
-        "harmonic": "yfinance ^TNX 1d",
-        "daily_trend": "yfinance ^TNX 1d"
-      }
-    },
-    {
-      "ticker": "EURUSD",
-      "name_ko": "유로/달러",
-      "score": 6.35,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.71,
-        "floor_ceiling": 0.46,
-        "news": 5.0,
-        "etf_flow": 6.04,
-        "delta": 10.0,
+        "etf_flow": 4.58,
+        "delta": 3.78,
         "ichimoku": 8.0,
-        "elliott": 7.0,
+        "elliott": 5.0,
         "harmonic": 5.0
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.22,
-        "volume_flow": 6.24,
-        "short_structure": 1.67,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 099741 EURO FX",
-        "floor_ceiling": "yfinance EURUSD=X 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance 6E=F CMF 20일",
-        "delta": "yfinance 6E=F 근사 델타 5일",
-        "ichimoku": "yfinance EURUSD=X 1d",
-        "elliott": "yfinance EURUSD=X 1d",
-        "harmonic": "yfinance EURUSD=X 1d",
-        "daily_trend": "yfinance EURUSD=X 1d"
-      }
-    },
-    {
-      "ticker": "XLE",
-      "name_ko": "에너지 섹터 ETF",
-      "score": 6.1,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 6.14,
-        "news": 4.0,
-        "etf_flow": 8.65,
-        "delta": 4.93,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance XLE 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance XLE CMF 20일",
-        "delta": "yfinance XLE 근사 델타 5일",
-        "ichimoku": "yfinance XLE 1d",
-        "elliott": "yfinance XLE 1d",
-        "harmonic": "yfinance XLE 1d",
-        "daily_trend": "yfinance XLE 1d"
-      }
-    },
-    {
-      "ticker": "SLV",
-      "name_ko": "은",
-      "score": 5.9,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 9.8,
-        "floor_ceiling": 0.53,
-        "news": 4.5,
-        "etf_flow": 5.86,
-        "delta": 4.66,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.98
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
+        "delta_cvd": 4.0,
+        "volume_flow": 8.31,
+        "short_structure": 5.77,
+        "daily_trend": 5.0
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1397,251 +1642,6 @@
         "elliott": "yfinance SLV 1d",
         "harmonic": "yfinance SLV 1d",
         "daily_trend": "yfinance SLV 1d"
-      }
-    },
-    {
-      "ticker": "EEM",
-      "name_ko": "신흥국 증시",
-      "score": 5.72,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 9.35,
-        "floor_ceiling": 1.96,
-        "news": 5.0,
-        "etf_flow": 4.41,
-        "delta": 4.17,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.47
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 244042 MSCI EM INDEX",
-        "floor_ceiling": "yfinance EEM 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance EEM CMF 20일",
-        "delta": "yfinance EEM 근사 델타 5일",
-        "ichimoku": "yfinance EEM 1d",
-        "elliott": "yfinance EEM 1d",
-        "harmonic": "yfinance EEM 1d",
-        "daily_trend": "yfinance EEM 1d"
-      }
-    },
-    {
-      "ticker": "BTC",
-      "name_ko": "비트코인",
-      "score": 5.63,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 7.79,
-        "floor_ceiling": 1.12,
-        "news": 4.5,
-        "etf_flow": 7.25,
-        "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.55
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 133741 BITCOIN",
-        "floor_ceiling": "yfinance BTC-USD 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance BTC-USD CMF 20일",
-        "delta": "Binance BTCUSDT 실패 (중립)",
-        "ichimoku": "yfinance BTC-USD 1d",
-        "elliott": "yfinance BTC-USD 1d",
-        "harmonic": "yfinance BTC-USD 1d",
-        "daily_trend": "yfinance BTC-USD 1d"
-      }
-    },
-    {
-      "ticker": "DIA",
-      "name_ko": "다우존스",
-      "score": 5.41,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 4.79,
-        "floor_ceiling": 4.66,
-        "news": 3.5,
-        "etf_flow": 4.98,
-        "delta": 5.4,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.69
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 124603 DJIA x $5",
-        "floor_ceiling": "yfinance DIA 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance DIA CMF 20일",
-        "delta": "yfinance DIA 근사 델타 5일",
-        "ichimoku": "yfinance DIA 1d",
-        "elliott": "yfinance DIA 1d",
-        "harmonic": "yfinance DIA 1d",
-        "daily_trend": "yfinance DIA 1d"
-      }
-    },
-    {
-      "ticker": "ETH",
-      "name_ko": "이더리움",
-      "score": 5.41,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 6.41,
-        "floor_ceiling": 1.88,
-        "news": 5.0,
-        "etf_flow": 5.81,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.93
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 146021 ETHER",
-        "floor_ceiling": "yfinance ETH-USD 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance ETH-USD CMF 20일",
-        "delta": "Binance ETHUSDT 실패 (중립)",
-        "ichimoku": "yfinance ETH-USD 1d",
-        "elliott": "yfinance ETH-USD 1d",
-        "harmonic": "yfinance ETH-USD 1d",
-        "daily_trend": "yfinance ETH-USD 1d"
-      }
-    },
-    {
-      "ticker": "CPER",
-      "name_ko": "구리",
-      "score": 5.38,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 6.29,
-        "floor_ceiling": 1.11,
-        "news": 5.0,
-        "etf_flow": 4.6,
-        "delta": 6.44,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.21
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "CFTC 085692 COPPER",
-        "floor_ceiling": "yfinance CPER 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance CPER CMF 20일",
-        "delta": "yfinance CPER 근사 델타 5일",
-        "ichimoku": "yfinance CPER 1d",
-        "elliott": "yfinance CPER 1d",
-        "harmonic": "yfinance CPER 1d",
-        "daily_trend": "yfinance CPER 1d"
-      }
-    },
-    {
-      "ticker": "AAPL",
-      "name_ko": "애플",
-      "score": 5.1,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 8.04,
-        "news": 3.5,
-        "etf_flow": 3.69,
-        "delta": 2.1,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.49
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance AAPL 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance AAPL CMF 20일",
-        "delta": "yfinance AAPL 근사 델타 5일",
-        "ichimoku": "yfinance AAPL 1d",
-        "elliott": "yfinance AAPL 1d",
-        "harmonic": "yfinance AAPL 1d",
-        "daily_trend": "yfinance AAPL 1d"
-      }
-    },
-    {
-      "ticker": "VNQ",
-      "name_ko": "미국 리츠",
-      "score": 5.05,
-      "bias": "SHORT",
-      "breakdown": {
-        "cot": 5.0,
-        "floor_ceiling": 6.1,
-        "news": 4.5,
-        "etf_flow": 4.52,
-        "delta": 6.04,
-        "ichimoku": 2.0,
-        "elliott": 5.0,
-        "harmonic": 5.0
-      },
-      "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
-      },
-      "sources": {
-        "dxy": "yfinance (DX-Y.NYB)",
-        "nasdaq": "yfinance (^IXIC)",
-        "cot": "COT 보고서 없음 (중립 5.0)",
-        "floor_ceiling": "yfinance VNQ 1년 범위 위치",
-        "news": "finnhub",
-        "etf_flow": "yfinance VNQ CMF 20일",
-        "delta": "yfinance VNQ 근사 델타 5일",
-        "ichimoku": "yfinance VNQ 1d",
-        "elliott": "yfinance VNQ 1d",
-        "harmonic": "yfinance VNQ 1d",
-        "daily_trend": "yfinance VNQ 1d"
       }
     }
   ],
@@ -1654,49 +1654,49 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "프랍 단타 제외 (사용자 결정)",
-      "confidence_pct": 70,
-      "raw_score": 3.0,
+      "confidence_pct": 56,
+      "raw_score": 5.59,
       "breakdown": {
-        "cot": 5.62,
-        "floor_ceiling": 7.27,
+        "cot": 5.09,
+        "floor_ceiling": 2.39,
         "news": 5.0,
-        "etf_flow": 10.0,
-        "delta": 6.67,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.56
+        "etf_flow": 8.47,
+        "delta": 7.63,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 4.38,
-        "floor_ceiling": 2.73,
+        "cot": 5.09,
+        "floor_ceiling": 2.39,
         "news": 5.0,
-        "etf_flow": 0.0,
-        "delta": 3.33,
+        "etf_flow": 8.47,
+        "delta": 7.63,
         "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 1.44
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
       },
-      "news_buzz": 8,
-      "delta_raw": 0.167,
+      "news_buzz": 10,
+      "delta_raw": -0.2626,
       "cot_detail": {
         "source": "CFTC 043602 UST 10Y NOTE",
-        "report_date": "2026-12-16",
-        "noncomm_net": -673617,
-        "cot_index_3y": 4.38
+        "report_date": "2026-12-21",
+        "noncomm_net": -733206,
+        "cot_index_3y": 5.09
       },
       "floor_ceiling_detail": {
         "source": "yfinance ^TNX 1년 범위 위치",
-        "range_pos_pct": 72.7
+        "range_pos_pct": 76.1
       },
       "etf_flow_detail": {
         "source": "yfinance ZN=F CMF 20일",
-        "raw": 0.531
+        "raw": -0.2777
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1720,49 +1720,49 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "마이크로 선물 없음 (사용자 결정으로 제외)",
-      "confidence_pct": 65,
-      "raw_score": 6.46,
+      "confidence_pct": 59,
+      "raw_score": 5.9,
       "breakdown": {
-        "cot": 8.38,
-        "floor_ceiling": 7.29,
+        "cot": 8.9,
+        "floor_ceiling": 7.75,
         "news": 6.0,
-        "etf_flow": 4.4,
-        "delta": 6.1,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
+        "etf_flow": 3.87,
+        "delta": 4.88,
+        "ichimoku": 2.0,
+        "elliott": 5.0,
         "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 8.38,
-        "floor_ceiling": 7.29,
+        "cot": 8.9,
+        "floor_ceiling": 7.75,
         "news": 6.0,
-        "etf_flow": 4.4,
-        "delta": 6.1,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
+        "etf_flow": 3.87,
+        "delta": 4.88,
+        "ichimoku": 2.0,
+        "elliott": 5.0,
         "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 2.0
       },
-      "news_buzz": 31,
-      "delta_raw": 0.1101,
+      "news_buzz": 25,
+      "delta_raw": -0.0118,
       "cot_detail": {
         "source": "CFTC 020601 UST BOND",
-        "report_date": "2026-12-16",
-        "noncomm_net": 4525,
-        "cot_index_3y": 8.38
+        "report_date": "2026-12-21",
+        "noncomm_net": 18365,
+        "cot_index_3y": 8.9
       },
       "floor_ceiling_detail": {
         "source": "yfinance TLT 1년 범위 위치",
-        "range_pos_pct": 27.1
+        "range_pos_pct": 22.5
       },
       "etf_flow_detail": {
         "source": "yfinance TLT CMF 20일",
-        "raw": -0.0484
+        "raw": -0.0905
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1786,25 +1786,25 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 59,
-      "raw_score": 5.9,
+      "confidence_pct": 53,
+      "raw_score": 5.32,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.14,
+        "floor_ceiling": 8.29,
         "news": 5.0,
-        "etf_flow": 4.79,
-        "delta": 6.9,
-        "ichimoku": 6.2,
+        "etf_flow": 4.48,
+        "delta": 5.52,
+        "ichimoku": 2.0,
         "elliott": 5.0,
         "harmonic": 5.0
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 8.14,
+        "floor_ceiling": 8.29,
         "news": 5.0,
-        "etf_flow": 4.79,
-        "delta": 6.9,
-        "ichimoku": 6.2,
+        "etf_flow": 4.48,
+        "delta": 5.52,
+        "ichimoku": 2.0,
         "elliott": 5.0,
         "harmonic": 5.0
       },
@@ -1812,20 +1812,20 @@
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 2.0
       },
-      "news_buzz": 6,
-      "delta_raw": 0.1899,
+      "news_buzz": 1,
+      "delta_raw": 0.0523,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance LQD 1년 범위 위치",
-        "range_pos_pct": 18.6
+        "range_pos_pct": 17.1
       },
       "etf_flow_detail": {
         "source": "yfinance LQD CMF 20일",
-        "raw": -0.0167
+        "raw": -0.0412
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1849,46 +1849,46 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 62,
-      "raw_score": 6.21,
+      "confidence_pct": 65,
+      "raw_score": 6.48,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 9.63,
+        "floor_ceiling": 9.02,
         "news": 5.0,
-        "etf_flow": 4.84,
-        "delta": 9.34,
-        "ichimoku": 2.0,
+        "etf_flow": 6.73,
+        "delta": 10.0,
+        "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 5.0
+        "harmonic": 2.44
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 9.63,
+        "floor_ceiling": 9.02,
         "news": 5.0,
-        "etf_flow": 4.84,
-        "delta": 9.34,
-        "ichimoku": 2.0,
+        "etf_flow": 6.73,
+        "delta": 10.0,
+        "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 5.0
+        "harmonic": 2.44
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 2.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 4,
-      "delta_raw": 0.4343,
+      "news_buzz": 6,
+      "delta_raw": 0.6603,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance HYG 1년 범위 위치",
-        "range_pos_pct": 3.7
+        "range_pos_pct": 9.8
       },
       "etf_flow_detail": {
         "source": "yfinance HYG CMF 20일",
-        "raw": -0.013
+        "raw": 0.1386
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1912,49 +1912,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 51,
-      "raw_score": 5.11,
+      "confidence_pct": 61,
+      "raw_score": 6.06,
       "breakdown": {
-        "cot": 5.48,
-        "floor_ceiling": 3.56,
+        "cot": 3.61,
+        "floor_ceiling": 2.72,
         "news": 6.5,
-        "etf_flow": 5.71,
-        "delta": 6.89,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 2.1
+        "etf_flow": 7.21,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 5.48,
-        "floor_ceiling": 3.56,
+        "cot": 3.61,
+        "floor_ceiling": 2.72,
         "news": 6.5,
-        "etf_flow": 5.71,
-        "delta": 6.89,
-        "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 2.1
+        "etf_flow": 7.21,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
       },
-      "news_buzz": 250,
-      "delta_raw": 0.1886,
+      "news_buzz": 244,
+      "delta_raw": 0.7366,
       "cot_detail": {
         "source": "CFTC 13874A E-MINI S&P 500",
-        "report_date": "2026-12-16",
-        "noncomm_net": -46234,
-        "cot_index_3y": 5.48
+        "report_date": "2026-12-21",
+        "noncomm_net": -112151,
+        "cot_index_3y": 3.61
       },
       "floor_ceiling_detail": {
         "source": "yfinance SPY 1년 범위 위치",
-        "range_pos_pct": 64.4
+        "range_pos_pct": 72.8
       },
       "etf_flow_detail": {
         "source": "yfinance SPY CMF 20일",
-        "raw": 0.0569
+        "raw": 0.1769
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -1978,49 +1978,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 60,
-      "raw_score": 5.95,
+      "confidence_pct": 73,
+      "raw_score": 7.28,
       "breakdown": {
-        "cot": 6.33,
-        "floor_ceiling": 4.1,
+        "cot": 8.26,
+        "floor_ceiling": 3.96,
         "news": 6.5,
-        "etf_flow": 6.17,
-        "delta": 7.72,
-        "ichimoku": 6.2,
-        "elliott": 3.0,
+        "etf_flow": 7.87,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
         "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 6.33,
-        "floor_ceiling": 4.1,
+        "cot": 8.26,
+        "floor_ceiling": 3.96,
         "news": 6.5,
-        "etf_flow": 6.17,
-        "delta": 7.72,
-        "ichimoku": 6.2,
-        "elliott": 3.0,
+        "etf_flow": 7.87,
+        "delta": 10.0,
+        "ichimoku": 8.0,
+        "elliott": 5.0,
         "harmonic": 5.0
       },
       "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 5.0
+        "delta_cvd": 5.83,
+        "volume_flow": 5.48,
+        "short_structure": 5.88,
+        "daily_trend": 8.0
       },
-      "news_buzz": 213,
-      "delta_raw": 0.2718,
+      "news_buzz": 178,
+      "delta_raw": 0.6339,
       "cot_detail": {
         "source": "CFTC 209742 NASDAQ MINI",
-        "report_date": "2026-12-16",
-        "noncomm_net": 22343,
-        "cot_index_3y": 6.33
+        "report_date": "2026-12-21",
+        "noncomm_net": 41209,
+        "cot_index_3y": 8.26
       },
       "floor_ceiling_detail": {
         "source": "yfinance QQQ 1년 범위 위치",
-        "range_pos_pct": 59.0
+        "range_pos_pct": 60.4
       },
       "etf_flow_detail": {
         "source": "yfinance QQQ CMF 20일",
-        "raw": 0.0935
+        "raw": 0.2299
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2034,6 +2034,38 @@
         "elliott": "yfinance QQQ 1d",
         "harmonic": "yfinance QQQ 1d",
         "daily_trend": "yfinance QQQ 1d"
+      },
+      "scalp_123m": {
+        "tf_1m": {
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 28250.75,
+          "high": 28266.5,
+          "low": 28249.25,
+          "close": 28262.5,
+          "prev_close": 28253.25,
+          "volume": 1091.0,
+          "bars_count": 209
+        },
+        "tf_2m": {
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 28250.75,
+          "high": 28266.5,
+          "low": 28249.25,
+          "close": 28262.5,
+          "prev_close": 28253.25,
+          "volume": 1091.0,
+          "bars_count": 105
+        },
+        "tf_3m": {
+          "bar_time": "2026-12-24 12:57:00-05:00",
+          "open": 28237.25,
+          "high": 28266.5,
+          "low": 28228.25,
+          "close": 28262.5,
+          "prev_close": 28237.25,
+          "volume": 2221.0,
+          "bars_count": 70
+        }
       }
     },
     "DIA": {
@@ -2045,26 +2077,26 @@
       "scalp_eligible": true,
       "scalp_reason": null,
       "confidence_pct": 54,
-      "raw_score": 4.59,
+      "raw_score": 5.41,
       "breakdown": {
-        "cot": 4.79,
-        "floor_ceiling": 4.66,
-        "news": 3.5,
-        "etf_flow": 4.98,
-        "delta": 5.4,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.69
+        "cot": 4.71,
+        "floor_ceiling": 4.38,
+        "news": 6.5,
+        "etf_flow": 4.7,
+        "delta": 9.34,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 1.97
       },
       "breakdown_bullish": {
-        "cot": 5.21,
-        "floor_ceiling": 5.34,
+        "cot": 4.71,
+        "floor_ceiling": 4.38,
         "news": 6.5,
-        "etf_flow": 5.02,
-        "delta": 4.6,
-        "ichimoku": 2.0,
+        "etf_flow": 4.7,
+        "delta": 9.34,
+        "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 1.31
+        "harmonic": 1.97
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2072,21 +2104,21 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 114,
-      "delta_raw": -0.0399,
+      "news_buzz": 99,
+      "delta_raw": 0.4338,
       "cot_detail": {
         "source": "CFTC 124603 DJIA x $5",
-        "report_date": "2026-12-16",
-        "noncomm_net": 2631,
-        "cot_index_3y": 5.21
+        "report_date": "2026-12-21",
+        "noncomm_net": 400,
+        "cot_index_3y": 4.71
       },
       "floor_ceiling_detail": {
         "source": "yfinance DIA 1년 범위 위치",
-        "range_pos_pct": 46.6
+        "range_pos_pct": 56.2
       },
       "etf_flow_detail": {
         "source": "yfinance DIA CMF 20일",
-        "raw": 0.0017
+        "raw": -0.024
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2110,49 +2142,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 52,
-      "raw_score": 5.15,
+      "confidence_pct": 53,
+      "raw_score": 5.26,
       "breakdown": {
-        "cot": 6.43,
-        "floor_ceiling": 5.77,
+        "cot": 3.62,
+        "floor_ceiling": 5.58,
         "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.32,
+        "etf_flow": 5.31,
+        "delta": 8.19,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 1.05
+        "harmonic": 2.43
       },
       "breakdown_bullish": {
-        "cot": 6.43,
-        "floor_ceiling": 5.77,
+        "cot": 3.62,
+        "floor_ceiling": 5.58,
         "news": 6.5,
-        "etf_flow": 5.06,
-        "delta": 5.32,
+        "etf_flow": 5.31,
+        "delta": 8.19,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 1.05
+        "harmonic": 2.43
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 2.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 109,
-      "delta_raw": 0.0318,
+      "news_buzz": 103,
+      "delta_raw": 0.319,
       "cot_detail": {
         "source": "CFTC 239742 RUSSELL E-MINI",
-        "report_date": "2026-12-16",
-        "noncomm_net": -17046,
-        "cot_index_3y": 6.43
+        "report_date": "2026-12-21",
+        "noncomm_net": -51252,
+        "cot_index_3y": 3.62
       },
       "floor_ceiling_detail": {
         "source": "yfinance IWM 1년 범위 위치",
-        "range_pos_pct": 42.3
+        "range_pos_pct": 44.2
       },
       "etf_flow_detail": {
         "source": "yfinance IWM CMF 20일",
-        "raw": 0.0049
+        "raw": 0.0247
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2176,27 +2208,27 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 61,
-      "raw_score": 3.9,
+      "confidence_pct": 51,
+      "raw_score": 5.11,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 6.14,
-        "news": 4.0,
-        "etf_flow": 8.65,
-        "delta": 4.93,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.49
+        "floor_ceiling": 3.08,
+        "news": 6.0,
+        "etf_flow": 2.64,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.94
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 3.86,
+        "floor_ceiling": 3.08,
         "news": 6.0,
-        "etf_flow": 1.35,
-        "delta": 5.07,
-        "ichimoku": 2.0,
+        "etf_flow": 2.64,
+        "delta": 10.0,
+        "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.51
+        "harmonic": 2.94
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2204,18 +2236,18 @@
         "short_structure": null,
         "daily_trend": 8.0
       },
-      "news_buzz": 49,
-      "delta_raw": 0.0069,
+      "news_buzz": 38,
+      "delta_raw": 0.5505,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance XLE 1년 범위 위치",
-        "range_pos_pct": 61.4
+        "range_pos_pct": 69.2
       },
       "etf_flow_detail": {
         "source": "yfinance XLE CMF 20일",
-        "raw": -0.2917
+        "raw": -0.1885
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2239,27 +2271,27 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 58,
-      "raw_score": 5.82,
+      "confidence_pct": 61,
+      "raw_score": 6.08,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.16,
+        "floor_ceiling": 8.12,
         "news": 6.5,
-        "etf_flow": 6.04,
-        "delta": 7.17,
+        "etf_flow": 6.77,
+        "delta": 7.91,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.32
+        "harmonic": 2.41
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 8.16,
+        "floor_ceiling": 8.12,
         "news": 6.5,
-        "etf_flow": 6.04,
-        "delta": 7.17,
+        "etf_flow": 6.77,
+        "delta": 7.91,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.32
+        "harmonic": 2.41
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2267,18 +2299,18 @@
         "short_structure": null,
         "daily_trend": 5.0
       },
-      "news_buzz": 245,
-      "delta_raw": 0.2172,
+      "news_buzz": 246,
+      "delta_raw": 0.2914,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance NVDA 1년 범위 위치",
-        "range_pos_pct": 18.4
+        "range_pos_pct": 18.8
       },
       "etf_flow_detail": {
         "source": "yfinance NVDA CMF 20일",
-        "raw": 0.0836
+        "raw": 0.142
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2302,46 +2334,46 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 51,
-      "raw_score": 4.9,
+      "confidence_pct": 55,
+      "raw_score": 5.47,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 8.04,
-        "news": 3.5,
-        "etf_flow": 3.69,
-        "delta": 2.1,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.49
+        "floor_ceiling": 1.29,
+        "news": 6.5,
+        "etf_flow": 6.58,
+        "delta": 10.0,
+        "ichimoku": 5.6,
+        "elliott": 3.0,
+        "harmonic": 1.03
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 1.96,
+        "floor_ceiling": 1.29,
         "news": 6.5,
-        "etf_flow": 6.31,
-        "delta": 7.9,
-        "ichimoku": 2.0,
+        "etf_flow": 6.58,
+        "delta": 10.0,
+        "ichimoku": 5.6,
         "elliott": 3.0,
-        "harmonic": 1.51
+        "harmonic": 1.03
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 8.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 249,
-      "delta_raw": 0.29,
+      "news_buzz": 223,
+      "delta_raw": 0.6124,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance AAPL 1년 범위 위치",
-        "range_pos_pct": 80.4
+        "range_pos_pct": 87.1
       },
       "etf_flow_detail": {
         "source": "yfinance AAPL CMF 20일",
-        "raw": 0.1049
+        "raw": 0.1266
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2365,49 +2397,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 51,
-      "raw_score": 5.12,
+      "confidence_pct": 52,
+      "raw_score": 5.16,
       "breakdown": {
-        "cot": 2.03,
-        "floor_ceiling": 8.98,
+        "cot": 2.1,
+        "floor_ceiling": 9.06,
         "news": 6.0,
-        "etf_flow": 5.14,
-        "delta": 7.04,
+        "etf_flow": 6.17,
+        "delta": 4.49,
         "ichimoku": 4.4,
-        "elliott": 3.0,
-        "harmonic": 1.38
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 2.03,
-        "floor_ceiling": 8.98,
+        "cot": 2.1,
+        "floor_ceiling": 9.06,
         "news": 6.0,
-        "etf_flow": 5.14,
-        "delta": 7.04,
+        "etf_flow": 6.17,
+        "delta": 4.49,
         "ichimoku": 4.4,
-        "elliott": 3.0,
-        "harmonic": 1.38
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 2.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 48,
-      "delta_raw": 0.2044,
+      "news_buzz": 41,
+      "delta_raw": -0.0513,
       "cot_detail": {
         "source": "CFTC 088691 GOLD",
-        "report_date": "2026-12-16",
-        "noncomm_net": 168557,
-        "cot_index_3y": 2.03
+        "report_date": "2026-12-21",
+        "noncomm_net": 169813,
+        "cot_index_3y": 2.1
       },
       "floor_ceiling_detail": {
         "source": "yfinance GLD 1년 범위 위치",
-        "range_pos_pct": 10.2
+        "range_pos_pct": 9.4
       },
       "etf_flow_detail": {
         "source": "yfinance GLD CMF 20일",
-        "raw": 0.0114
+        "raw": 0.0936
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2431,49 +2463,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 59,
-      "raw_score": 4.1,
+      "confidence_pct": 52,
+      "raw_score": 4.78,
       "breakdown": {
-        "cot": 9.8,
-        "floor_ceiling": 0.53,
-        "news": 4.5,
-        "etf_flow": 5.86,
-        "delta": 4.66,
+        "cot": 10.0,
+        "floor_ceiling": 0.51,
+        "news": 5.0,
+        "etf_flow": 4.58,
+        "delta": 3.78,
         "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.98
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 0.2,
-        "floor_ceiling": 9.47,
-        "news": 5.5,
-        "etf_flow": 4.14,
-        "delta": 5.34,
+        "cot": 0.0,
+        "floor_ceiling": 9.49,
+        "news": 5.0,
+        "etf_flow": 5.42,
+        "delta": 6.22,
         "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 1.02
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
-        "delta_cvd": null,
-        "volume_flow": null,
-        "short_structure": null,
-        "daily_trend": 8.0
+        "delta_cvd": 4.0,
+        "volume_flow": 8.31,
+        "short_structure": 5.77,
+        "daily_trend": 5.0
       },
-      "news_buzz": 12,
-      "delta_raw": 0.0336,
+      "news_buzz": 8,
+      "delta_raw": 0.1219,
       "cot_detail": {
         "source": "CFTC 084691 SILVER",
-        "report_date": "2026-12-16",
-        "noncomm_net": 13527,
-        "cot_index_3y": 0.2
+        "report_date": "2026-12-21",
+        "noncomm_net": 11837,
+        "cot_index_3y": 0.0
       },
       "floor_ceiling_detail": {
         "source": "yfinance SLV 1년 범위 위치",
-        "range_pos_pct": 5.3
+        "range_pos_pct": 5.1
       },
       "etf_flow_detail": {
         "source": "yfinance SLV CMF 20일",
-        "raw": -0.0692
+        "raw": 0.0338
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2487,6 +2519,38 @@
         "elliott": "yfinance SLV 1d",
         "harmonic": "yfinance SLV 1d",
         "daily_trend": "yfinance SLV 1d"
+      },
+      "scalp_123m": {
+        "tf_1m": {
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 42.630001,
+          "high": 42.645,
+          "low": 42.625,
+          "close": 42.639999,
+          "prev_close": 42.630001,
+          "volume": 73.0,
+          "bars_count": 209
+        },
+        "tf_2m": {
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 42.630001,
+          "high": 42.645,
+          "low": 42.625,
+          "close": 42.639999,
+          "prev_close": 42.630001,
+          "volume": 73.0,
+          "bars_count": 105
+        },
+        "tf_3m": {
+          "bar_time": "2026-12-24 12:57:00-05:00",
+          "open": 42.630001,
+          "high": 42.645,
+          "low": 42.615002,
+          "close": 42.639999,
+          "prev_close": 42.625,
+          "volume": 86.0,
+          "bars_count": 70
+        }
       }
     },
     "CPER": {
@@ -2497,49 +2561,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 54,
-      "raw_score": 4.62,
+      "confidence_pct": 57,
+      "raw_score": 5.72,
       "breakdown": {
-        "cot": 6.29,
-        "floor_ceiling": 1.11,
+        "cot": 3.71,
+        "floor_ceiling": 8.52,
         "news": 5.0,
-        "etf_flow": 4.6,
-        "delta": 6.44,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 7.21
+        "etf_flow": 7.3,
+        "delta": 7.45,
+        "ichimoku": 3.8,
+        "elliott": 3.0,
+        "harmonic": 2.41
       },
       "breakdown_bullish": {
         "cot": 3.71,
-        "floor_ceiling": 8.89,
+        "floor_ceiling": 8.52,
         "news": 5.0,
-        "etf_flow": 5.4,
-        "delta": 3.56,
-        "ichimoku": 2.0,
+        "etf_flow": 7.3,
+        "delta": 7.45,
+        "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 2.79
+        "harmonic": 2.41
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 8.0
+        "daily_trend": 2.0
       },
       "news_buzz": 4,
-      "delta_raw": -0.1441,
+      "delta_raw": 0.2446,
       "cot_detail": {
         "source": "CFTC 085692 COPPER",
-        "report_date": "2026-12-16",
-        "noncomm_net": 13729,
+        "report_date": "2026-12-21",
+        "noncomm_net": 13788,
         "cot_index_3y": 3.71
       },
       "floor_ceiling_detail": {
         "source": "yfinance CPER 1년 범위 위치",
-        "range_pos_pct": 11.1
+        "range_pos_pct": 14.8
       },
       "etf_flow_detail": {
         "source": "yfinance CPER CMF 20일",
-        "raw": 0.0323
+        "raw": 0.1844
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2563,49 +2627,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 74,
-      "raw_score": 2.56,
+      "confidence_pct": 65,
+      "raw_score": 3.53,
       "breakdown": {
-        "cot": 10.0,
-        "floor_ceiling": 6.63,
+        "cot": 9.96,
+        "floor_ceiling": 6.57,
         "news": 4.0,
-        "etf_flow": 5.82,
-        "delta": 8.48,
+        "etf_flow": 6.61,
+        "delta": 3.38,
         "ichimoku": 6.2,
         "elliott": 7.0,
-        "harmonic": 8.92
+        "harmonic": 8.11
       },
       "breakdown_bullish": {
-        "cot": 0.0,
-        "floor_ceiling": 3.37,
+        "cot": 0.04,
+        "floor_ceiling": 3.43,
         "news": 6.0,
-        "etf_flow": 4.18,
-        "delta": 1.52,
+        "etf_flow": 3.39,
+        "delta": 6.62,
         "ichimoku": 3.8,
         "elliott": 3.0,
-        "harmonic": 1.08
+        "harmonic": 1.89
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.89,
-        "volume_flow": 4.05,
-        "short_structure": 5.0,
+        "delta_cvd": 4.42,
+        "volume_flow": 5.34,
+        "short_structure": 9.03,
         "daily_trend": 5.0
       },
-      "news_buzz": 38,
-      "delta_raw": -0.3476,
+      "news_buzz": 27,
+      "delta_raw": 0.1615,
       "cot_detail": {
         "source": "CFTC 067651 WTI CRUDE OIL",
-        "report_date": "2026-12-16",
-        "noncomm_net": 28824,
-        "cot_index_3y": 0.0
+        "report_date": "2026-12-21",
+        "noncomm_net": 30039,
+        "cot_index_3y": 0.04
       },
       "floor_ceiling_detail": {
         "source": "yfinance USO 1년 범위 위치",
-        "range_pos_pct": 66.3
+        "range_pos_pct": 65.7
       },
       "etf_flow_detail": {
         "source": "yfinance USO CMF 20일",
-        "raw": -0.0657
+        "raw": -0.1289
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2622,34 +2686,34 @@
       },
       "scalp_123m": {
         "tf_1m": {
-          "bar_time": "2026-12-18 16:58:00-05:00",
-          "open": 81.029999,
-          "high": 81.050003,
-          "low": 81.019997,
-          "close": 81.050003,
-          "prev_close": 81.029999,
-          "volume": 38.0,
-          "bars_count": 1018
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 80.669998,
+          "high": 80.68,
+          "low": 80.610001,
+          "close": 80.639999,
+          "prev_close": 80.68,
+          "volume": 196.0,
+          "bars_count": 209
         },
         "tf_2m": {
-          "bar_time": "2026-12-18 16:58:00-05:00",
-          "open": 81.029999,
-          "high": 81.050003,
-          "low": 81.019997,
-          "close": 81.050003,
-          "prev_close": 81.029999,
-          "volume": 38.0,
-          "bars_count": 510
+          "bar_time": "2026-12-24 12:58:00-05:00",
+          "open": 80.669998,
+          "high": 80.68,
+          "low": 80.610001,
+          "close": 80.639999,
+          "prev_close": 80.68,
+          "volume": 196.0,
+          "bars_count": 105
         },
         "tf_3m": {
-          "bar_time": "2026-12-18 16:57:00-05:00",
-          "open": 81.040001,
-          "high": 81.050003,
-          "low": 81.019997,
-          "close": 81.050003,
-          "prev_close": 81.050003,
-          "volume": 57.0,
-          "bars_count": 340
+          "bar_time": "2026-12-24 12:57:00-05:00",
+          "open": 80.690002,
+          "high": 80.699997,
+          "low": 80.610001,
+          "close": 80.639999,
+          "prev_close": 80.690002,
+          "volume": 275.0,
+          "bars_count": 70
         }
       }
     },
@@ -2661,24 +2725,24 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "선물 없음",
-      "confidence_pct": 50,
-      "raw_score": 4.95,
+      "confidence_pct": 54,
+      "raw_score": 5.39,
       "breakdown": {
         "cot": 5.0,
-        "floor_ceiling": 6.1,
-        "news": 4.5,
-        "etf_flow": 4.52,
-        "delta": 6.04,
-        "ichimoku": 2.0,
+        "floor_ceiling": 2.51,
+        "news": 5.0,
+        "etf_flow": 5.67,
+        "delta": 7.34,
+        "ichimoku": 8.0,
         "elliott": 5.0,
         "harmonic": 5.0
       },
       "breakdown_bullish": {
         "cot": 5.0,
-        "floor_ceiling": 3.9,
-        "news": 5.5,
-        "etf_flow": 5.48,
-        "delta": 3.96,
+        "floor_ceiling": 2.51,
+        "news": 5.0,
+        "etf_flow": 5.67,
+        "delta": 7.34,
         "ichimoku": 8.0,
         "elliott": 5.0,
         "harmonic": 5.0
@@ -2687,20 +2751,20 @@
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
       },
-      "news_buzz": 16,
-      "delta_raw": -0.1039,
+      "news_buzz": 9,
+      "delta_raw": 0.2345,
       "cot_detail": {
         "source": "COT 보고서 없음 (중립 5.0)"
       },
       "floor_ceiling_detail": {
         "source": "yfinance VNQ 1년 범위 위치",
-        "range_pos_pct": 61.0
+        "range_pos_pct": 74.9
       },
       "etf_flow_detail": {
         "source": "yfinance VNQ CMF 20일",
-        "raw": 0.0381
+        "raw": 0.0534
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2724,49 +2788,49 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 64,
-      "raw_score": 3.65,
+      "confidence_pct": 51,
+      "raw_score": 5.08,
       "breakdown": {
-        "cot": 7.71,
-        "floor_ceiling": 0.46,
+        "cot": 2.21,
+        "floor_ceiling": 9.93,
         "news": 5.0,
-        "etf_flow": 6.04,
-        "delta": 10.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
+        "etf_flow": 4.43,
+        "delta": 6.57,
+        "ichimoku": 2.0,
+        "elliott": 3.0,
         "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 2.29,
-        "floor_ceiling": 9.54,
+        "cot": 2.21,
+        "floor_ceiling": 9.93,
         "news": 5.0,
-        "etf_flow": 3.96,
-        "delta": 0.0,
+        "etf_flow": 4.43,
+        "delta": 6.57,
         "ichimoku": 2.0,
         "elliott": 3.0,
         "harmonic": 5.0
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.22,
-        "volume_flow": 6.24,
-        "short_structure": 1.67,
-        "daily_trend": 8.0
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
       },
       "news_buzz": 0,
-      "delta_raw": -0.9029,
+      "delta_raw": 0.1574,
       "cot_detail": {
         "source": "CFTC 099741 EURO FX",
-        "report_date": "2026-12-16",
-        "noncomm_net": -80294,
-        "cot_index_3y": 2.29
+        "report_date": "2026-12-21",
+        "noncomm_net": -83079,
+        "cot_index_3y": 2.21
       },
       "floor_ceiling_detail": {
         "source": "yfinance EURUSD=X 1년 범위 위치",
-        "range_pos_pct": 4.6
+        "range_pos_pct": 0.7
       },
       "etf_flow_detail": {
         "source": "yfinance 6E=F CMF 20일",
-        "raw": -0.0829
+        "raw": -0.0456
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2780,38 +2844,6 @@
         "elliott": "yfinance EURUSD=X 1d",
         "harmonic": "yfinance EURUSD=X 1d",
         "daily_trend": "yfinance EURUSD=X 1d"
-      },
-      "scalp_123m": {
-        "tf_1m": {
-          "bar_time": "2026-12-18 16:58:00-05:00",
-          "open": 1.07055,
-          "high": 1.07065,
-          "low": 1.07055,
-          "close": 1.0706,
-          "prev_close": 1.0706,
-          "volume": 130.0,
-          "bars_count": 1007
-        },
-        "tf_2m": {
-          "bar_time": "2026-12-18 16:58:00-05:00",
-          "open": 1.07055,
-          "high": 1.07065,
-          "low": 1.07055,
-          "close": 1.0706,
-          "prev_close": 1.0706,
-          "volume": 130.0,
-          "bars_count": 506
-        },
-        "tf_3m": {
-          "bar_time": "2026-12-18 16:57:00-05:00",
-          "open": 1.07055,
-          "high": 1.07065,
-          "low": 1.0705,
-          "close": 1.0706,
-          "prev_close": 1.07055,
-          "volume": 419.0,
-          "bars_count": 337
-        }
       }
     },
     "USDJPY": {
@@ -2822,27 +2854,27 @@
       "has_micro": true,
       "scalp_eligible": true,
       "scalp_reason": null,
-      "confidence_pct": 63,
-      "raw_score": 6.26,
+      "confidence_pct": 54,
+      "raw_score": 5.42,
       "breakdown": {
-        "cot": 4.8,
-        "floor_ceiling": 2.12,
+        "cot": 4.45,
+        "floor_ceiling": 1.85,
         "news": 5.0,
-        "etf_flow": 6.07,
-        "delta": 10.0,
+        "etf_flow": 7.09,
+        "delta": 6.25,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 8.54
+        "harmonic": 6.62
       },
       "breakdown_bullish": {
-        "cot": 4.8,
-        "floor_ceiling": 2.12,
+        "cot": 4.45,
+        "floor_ceiling": 1.85,
         "news": 5.0,
-        "etf_flow": 6.07,
-        "delta": 10.0,
+        "etf_flow": 7.09,
+        "delta": 6.25,
         "ichimoku": 8.0,
         "elliott": 7.0,
-        "harmonic": 8.54
+        "harmonic": 6.62
       },
       "scalp_breakdown": {
         "delta_cvd": null,
@@ -2851,20 +2883,20 @@
         "daily_trend": 8.0
       },
       "news_buzz": 0,
-      "delta_raw": -0.8564,
+      "delta_raw": -0.1251,
       "cot_detail": {
         "source": "CFTC 097741 JAPANESE YEN",
-        "report_date": "2026-12-16",
-        "noncomm_net": 4824,
-        "cot_index_3y": 4.8
+        "report_date": "2026-12-21",
+        "noncomm_net": 17512,
+        "cot_index_3y": 4.45
       },
       "floor_ceiling_detail": {
         "source": "yfinance JPY=X 1년 범위 위치",
-        "range_pos_pct": 78.8
+        "range_pos_pct": 81.5
       },
       "etf_flow_detail": {
         "source": "yfinance 6J=F CMF 20일",
-        "raw": -0.0857
+        "raw": -0.1675
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2888,49 +2920,49 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "마이크로 선물 없음 (사용자 결정으로 제외)",
-      "confidence_pct": 57,
-      "raw_score": 4.28,
+      "confidence_pct": 66,
+      "raw_score": 6.61,
       "breakdown": {
-        "cot": 9.35,
-        "floor_ceiling": 1.96,
+        "cot": 3.75,
+        "floor_ceiling": 8.07,
         "news": 5.0,
-        "etf_flow": 4.41,
-        "delta": 4.17,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 8.47
+        "etf_flow": 8.22,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 0.65,
-        "floor_ceiling": 8.04,
+        "cot": 3.75,
+        "floor_ceiling": 8.07,
         "news": 5.0,
-        "etf_flow": 5.59,
-        "delta": 5.83,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 1.53
+        "etf_flow": 8.22,
+        "delta": 10.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 8.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 3,
-      "delta_raw": 0.0835,
+      "news_buzz": 6,
+      "delta_raw": 0.6639,
       "cot_detail": {
         "source": "CFTC 244042 MSCI EM INDEX",
-        "report_date": "2026-12-16",
-        "noncomm_net": -53516,
-        "cot_index_3y": 0.65
+        "report_date": "2026-12-21",
+        "noncomm_net": 17567,
+        "cot_index_3y": 3.75
       },
       "floor_ceiling_detail": {
         "source": "yfinance EEM 1년 범위 위치",
-        "range_pos_pct": 19.6
+        "range_pos_pct": 19.3
       },
       "etf_flow_detail": {
         "source": "yfinance EEM CMF 20일",
-        "raw": 0.047
+        "raw": 0.2573
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -2954,49 +2986,49 @@
       "has_micro": false,
       "scalp_eligible": false,
       "scalp_reason": "프랍 단타 제외 (사용자 결정)",
-      "confidence_pct": 56,
-      "raw_score": 4.37,
+      "confidence_pct": 57,
+      "raw_score": 5.66,
       "breakdown": {
-        "cot": 7.79,
-        "floor_ceiling": 1.12,
-        "news": 4.5,
-        "etf_flow": 7.25,
+        "cot": 5.05,
+        "floor_ceiling": 8.04,
+        "news": 5.5,
+        "etf_flow": 6.49,
         "delta": 5.0,
-        "ichimoku": 8.0,
-        "elliott": 7.0,
-        "harmonic": 5.55
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "breakdown_bullish": {
-        "cot": 2.21,
-        "floor_ceiling": 8.88,
+        "cot": 5.05,
+        "floor_ceiling": 8.04,
         "news": 5.5,
-        "etf_flow": 2.75,
+        "etf_flow": 6.49,
         "delta": 5.0,
-        "ichimoku": 2.0,
-        "elliott": 3.0,
-        "harmonic": 4.45
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 8.0
+        "daily_trend": 5.0
       },
-      "news_buzz": 20,
+      "news_buzz": 14,
       "delta_raw": null,
       "cot_detail": {
         "source": "CFTC 133741 BITCOIN",
-        "report_date": "2026-12-16",
-        "noncomm_net": -1075,
-        "cot_index_3y": 2.21
+        "report_date": "2026-12-21",
+        "noncomm_net": 739,
+        "cot_index_3y": 5.05
       },
       "floor_ceiling_detail": {
         "source": "yfinance BTC-USD 1년 범위 위치",
-        "range_pos_pct": 11.2
+        "range_pos_pct": 19.6
       },
       "etf_flow_detail": {
         "source": "yfinance BTC-USD CMF 20일",
-        "raw": -0.1798
+        "raw": 0.1194
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -3021,48 +3053,48 @@
       "scalp_eligible": false,
       "scalp_reason": "프랍 단타 제외 (사용자 결정)",
       "confidence_pct": 54,
-      "raw_score": 4.59,
+      "raw_score": 5.35,
       "breakdown": {
-        "cot": 6.41,
-        "floor_ceiling": 1.88,
+        "cot": 4.62,
+        "floor_ceiling": 7.8,
         "news": 5.0,
-        "etf_flow": 5.81,
-        "delta": 5.0,
-        "ichimoku": 6.2,
-        "elliott": 7.0,
-        "harmonic": 8.93
-      },
-      "breakdown_bullish": {
-        "cot": 3.59,
-        "floor_ceiling": 8.12,
-        "news": 5.0,
-        "etf_flow": 4.19,
+        "etf_flow": 5.6,
         "delta": 5.0,
         "ichimoku": 3.8,
-        "elliott": 3.0,
-        "harmonic": 1.07
+        "elliott": 5.0,
+        "harmonic": 5.0
+      },
+      "breakdown_bullish": {
+        "cot": 4.62,
+        "floor_ceiling": 7.8,
+        "news": 5.0,
+        "etf_flow": 5.6,
+        "delta": 5.0,
+        "ichimoku": 3.8,
+        "elliott": 5.0,
+        "harmonic": 5.0
       },
       "scalp_breakdown": {
         "delta_cvd": null,
         "volume_flow": null,
         "short_structure": null,
-        "daily_trend": 5.0
+        "daily_trend": 8.0
       },
-      "news_buzz": 7,
+      "news_buzz": 8,
       "delta_raw": null,
       "cot_detail": {
         "source": "CFTC 146021 ETHER",
-        "report_date": "2026-12-16",
-        "noncomm_net": 903,
-        "cot_index_3y": 3.59
+        "report_date": "2026-12-21",
+        "noncomm_net": 1606,
+        "cot_index_3y": 4.62
       },
       "floor_ceiling_detail": {
         "source": "yfinance ETH-USD 1년 범위 위치",
-        "range_pos_pct": 18.8
+        "range_pos_pct": 22.0
       },
       "etf_flow_detail": {
         "source": "yfinance ETH-USD CMF 20일",
-        "raw": -0.0648
+        "raw": 0.0481
       },
       "sources": {
         "dxy": "yfinance (DX-Y.NYB)",
@@ -3087,20 +3119,22 @@
       "data_symbol": "CL=F"
     },
     {
-      "ticker": "EURUSD",
+      "ticker": "SLV",
       "bias": "SHORT",
-      "futures": "M6E",
-      "data_symbol": "6E=F"
+      "futures": "SIL",
+      "data_symbol": "SI=F"
+    },
+    {
+      "ticker": "QQQ",
+      "bias": "LONG",
+      "futures": "MNQ",
+      "data_symbol": "NQ=F"
     }
   ],
   "scalp_skipped": [
     {
-      "ticker": "US10Y",
-      "reason": "프랍 단타 제외 (사용자 결정)"
-    },
-    {
-      "ticker": "XLE",
-      "reason": "선물 없음"
+      "ticker": "EEM",
+      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
     }
   ],
   "scalp_123m": {
@@ -3108,79 +3142,119 @@
       "futures": "MCL",
       "yf_symbol": "CL=F",
       "tf_1m": {
-        "bar_time": "2026-12-18 16:58:00-05:00",
-        "open": 81.029999,
-        "high": 81.050003,
-        "low": 81.019997,
-        "close": 81.050003,
-        "prev_close": 81.029999,
-        "volume": 38.0,
-        "bars_count": 1018
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 80.669998,
+        "high": 80.68,
+        "low": 80.610001,
+        "close": 80.639999,
+        "prev_close": 80.68,
+        "volume": 196.0,
+        "bars_count": 209
       },
       "tf_2m": {
-        "bar_time": "2026-12-18 16:58:00-05:00",
-        "open": 81.029999,
-        "high": 81.050003,
-        "low": 81.019997,
-        "close": 81.050003,
-        "prev_close": 81.029999,
-        "volume": 38.0,
-        "bars_count": 510
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 80.669998,
+        "high": 80.68,
+        "low": 80.610001,
+        "close": 80.639999,
+        "prev_close": 80.68,
+        "volume": 196.0,
+        "bars_count": 105
       },
       "tf_3m": {
-        "bar_time": "2026-12-18 16:57:00-05:00",
-        "open": 81.040001,
-        "high": 81.050003,
-        "low": 81.019997,
-        "close": 81.050003,
-        "prev_close": 81.050003,
-        "volume": 57.0,
-        "bars_count": 340
+        "bar_time": "2026-12-24 12:57:00-05:00",
+        "open": 80.690002,
+        "high": 80.699997,
+        "low": 80.610001,
+        "close": 80.639999,
+        "prev_close": 80.690002,
+        "volume": 275.0,
+        "bars_count": 70
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.89,
-        "volume_flow": 4.05,
-        "short_structure": 5.0,
+        "delta_cvd": 4.42,
+        "volume_flow": 5.34,
+        "short_structure": 9.03,
         "daily_trend": 5.0
       }
     },
-    "EURUSD": {
-      "futures": "M6E",
-      "yf_symbol": "6E=F",
+    "SLV": {
+      "futures": "SIL",
+      "yf_symbol": "SI=F",
       "tf_1m": {
-        "bar_time": "2026-12-18 16:58:00-05:00",
-        "open": 1.07055,
-        "high": 1.07065,
-        "low": 1.07055,
-        "close": 1.0706,
-        "prev_close": 1.0706,
-        "volume": 130.0,
-        "bars_count": 1007
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 42.630001,
+        "high": 42.645,
+        "low": 42.625,
+        "close": 42.639999,
+        "prev_close": 42.630001,
+        "volume": 73.0,
+        "bars_count": 209
       },
       "tf_2m": {
-        "bar_time": "2026-12-18 16:58:00-05:00",
-        "open": 1.07055,
-        "high": 1.07065,
-        "low": 1.07055,
-        "close": 1.0706,
-        "prev_close": 1.0706,
-        "volume": 130.0,
-        "bars_count": 506
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 42.630001,
+        "high": 42.645,
+        "low": 42.625,
+        "close": 42.639999,
+        "prev_close": 42.630001,
+        "volume": 73.0,
+        "bars_count": 105
       },
       "tf_3m": {
-        "bar_time": "2026-12-18 16:57:00-05:00",
-        "open": 1.07055,
-        "high": 1.07065,
-        "low": 1.0705,
-        "close": 1.0706,
-        "prev_close": 1.07055,
-        "volume": 419.0,
-        "bars_count": 337
+        "bar_time": "2026-12-24 12:57:00-05:00",
+        "open": 42.630001,
+        "high": 42.645,
+        "low": 42.615002,
+        "close": 42.639999,
+        "prev_close": 42.625,
+        "volume": 86.0,
+        "bars_count": 70
       },
       "scalp_breakdown": {
-        "delta_cvd": 3.22,
-        "volume_flow": 6.24,
-        "short_structure": 1.67,
+        "delta_cvd": 4.0,
+        "volume_flow": 8.31,
+        "short_structure": 5.77,
+        "daily_trend": 5.0
+      }
+    },
+    "QQQ": {
+      "futures": "MNQ",
+      "yf_symbol": "NQ=F",
+      "tf_1m": {
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 28250.75,
+        "high": 28266.5,
+        "low": 28249.25,
+        "close": 28262.5,
+        "prev_close": 28253.25,
+        "volume": 1091.0,
+        "bars_count": 209
+      },
+      "tf_2m": {
+        "bar_time": "2026-12-24 12:58:00-05:00",
+        "open": 28250.75,
+        "high": 28266.5,
+        "low": 28249.25,
+        "close": 28262.5,
+        "prev_close": 28253.25,
+        "volume": 1091.0,
+        "bars_count": 105
+      },
+      "tf_3m": {
+        "bar_time": "2026-12-24 12:57:00-05:00",
+        "open": 28237.25,
+        "high": 28266.5,
+        "low": 28228.25,
+        "close": 28262.5,
+        "prev_close": 28237.25,
+        "volume": 2221.0,
+        "bars_count": 70
+      },
+      "scalp_breakdown": {
+        "delta_cvd": 5.83,
+        "volume_flow": 5.48,
+        "short_structure": 5.88,
         "daily_trend": 8.0
       }
     }
