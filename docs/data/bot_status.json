@@ -4,8 +4,8 @@
   "leverage": 10,
   "mode": "실전",
   "marginPct": 0.05,
-  "updated_at": "2026-12-28T13:01:00Z",
-  "updated_at_kst": "2026-12-28 22:01:00",
+  "updated_at": "2026-12-28T13:06:01Z",
+  "updated_at_kst": "2026-12-28 22:06:01",
   "cleanupStatus": "정상 작동중",
   "halted": false,
   "peak": 1202.44,
@@ -91,72 +91,8 @@
   "coins": [
     {
       "symbol": "BTCUSDT",
-      "price": 48290.1,
-      "chg": -2.973,
-      "holding": false,
-      "lastSignal": "",
-      "view": {
-        "ma": "역배열",
-        "sweep": "정배열로 바뀌면 롱 후보",
-        "cvd": "매수 전환",
-        "harmonic": "롱",
-        "cloud": "구름 아래",
-        "allowed": "차단",
-        "time": "22:00"
-      }
-    },
-    {
-      "symbol": "ETHUSDT",
-      "price": 1534.52,
-      "chg": -3.622,
-      "holding": false,
-      "lastSignal": "12-25 20:00 롱 돌파 신호 확정",
-      "view": {
-        "ma": "역배열",
-        "sweep": "정배열로 바뀌면 롱 후보",
-        "cvd": "매수 전환",
-        "harmonic": "롱",
-        "cloud": "구름 아래",
-        "allowed": "차단",
-        "time": "22:00"
-      }
-    },
-    {
-      "symbol": "SOLUSDT",
-      "price": 58.79,
-      "chg": -2.762,
-      "holding": false,
-      "lastSignal": "",
-      "view": {
-        "ma": "역배열",
-        "sweep": "정배열로 바뀌면 롱 후보",
-        "cvd": "매수 전환",
-        "harmonic": "롱",
-        "cloud": "구름 아래",
-        "allowed": "차단",
-        "time": "22:00"
-      }
-    },
-    {
-      "symbol": "XRPUSDT",
-      "price": 0.7656,
-      "chg": -4.93,
-      "holding": false,
-      "lastSignal": "12-25 00:00 롱 돌파 신호 확정",
-      "view": {
-        "ma": "역배열",
-        "sweep": "정배열로 바뀌면 롱 후보",
-        "cvd": "없음",
-        "harmonic": "롱",
-        "cloud": "구름 아래",
-        "allowed": "차단",
-        "time": "22:00"
-      }
-    },
-    {
-      "symbol": "DOGEUSDT",
-      "price": 0.04715,
-      "chg": -3.282,
+      "price": 48316.0,
+      "chg": -2.916,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -166,13 +102,29 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "22:00"
+        "time": "22:03"
       }
     },
     {
-      "symbol": "BNBUSDT",
-      "price": 456.55,
-      "chg": -2.764,
+      "symbol": "ETHUSDT",
+      "price": 1535.87,
+      "chg": -3.545,
+      "holding": false,
+      "lastSignal": "12-25 20:00 롱 돌파 신호 확정",
+      "view": {
+        "ma": "역배열",
+        "sweep": "정배열로 바뀌면 롱 후보",
+        "cvd": "매수 전환",
+        "harmonic": "롱",
+        "cloud": "구름 아래",
+        "allowed": "차단",
+        "time": "22:03"
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "price": 58.81,
+      "chg": -2.713,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -182,7 +134,55 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "22:00"
+        "time": "22:03"
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "price": 0.7654,
+      "chg": -5.002,
+      "holding": false,
+      "lastSignal": "12-25 00:00 롱 돌파 신호 확정",
+      "view": {
+        "ma": "역배열",
+        "sweep": "정배열로 바뀌면 롱 후보",
+        "cvd": "없음",
+        "harmonic": "롱",
+        "cloud": "구름 아래",
+        "allowed": "차단",
+        "time": "22:03"
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "price": 0.0472,
+      "chg": -3.12,
+      "holding": false,
+      "lastSignal": "",
+      "view": {
+        "ma": "역배열",
+        "sweep": "정배열로 바뀌면 롱 후보",
+        "cvd": "매도 전환",
+        "harmonic": "롱",
+        "cloud": "구름 아래",
+        "allowed": "차단",
+        "time": "22:03"
+      }
+    },
+    {
+      "symbol": "BNBUSDT",
+      "price": 457.02,
+      "chg": -2.642,
+      "holding": false,
+      "lastSignal": "",
+      "view": {
+        "ma": "역배열",
+        "sweep": "정배열로 바뀌면 롱 후보",
+        "cvd": "매수 전환",
+        "harmonic": "롱",
+        "cloud": "구름 아래",
+        "allowed": "차단",
+        "time": "22:03"
       }
     }
   ],
@@ -334,6 +334,6 @@
       "maxSameSide": 4
     }
   },
-  "btcPrice": 48290.1,
-  "btcChange": "-2.97%"
+  "btcPrice": 48316.0,
+  "btcChange": "-2.92%"
 }
