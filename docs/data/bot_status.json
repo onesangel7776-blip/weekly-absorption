@@ -4,8 +4,8 @@
   "leverage": 10,
   "mode": "실전",
   "marginPct": 0.05,
-  "updated_at": "2026-12-29T21:04:52Z",
-  "updated_at_kst": "2026-12-30 06:04:52",
+  "updated_at": "2026-12-29T21:09:52Z",
+  "updated_at_kst": "2026-12-30 06:09:52",
   "cleanupStatus": "정상 작동중",
   "halted": false,
   "peak": 1202.44,
@@ -91,8 +91,8 @@
   "coins": [
     {
       "symbol": "BTCUSDT",
-      "price": 48054.4,
-      "chg": -1.277,
+      "price": 48105.6,
+      "chg": -1.255,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -102,13 +102,13 @@
         "harmonic": "중립",
         "cloud": "구름 아래",
         "allowed": "숏만 가능",
-        "time": "06:03"
+        "time": "06:09"
       }
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1536.65,
-      "chg": -1.268,
+      "price": 1540.28,
+      "chg": -1.179,
       "holding": false,
       "lastSignal": "12-25 20:00 롱 돌파 신호 확정",
       "view": {
@@ -118,29 +118,29 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "06:03"
+        "time": "06:09"
       }
     },
     {
       "symbol": "SOLUSDT",
-      "price": 59.13,
-      "chg": -0.371,
+      "price": 59.26,
+      "chg": -0.219,
       "holding": false,
       "lastSignal": "",
       "view": {
         "ma": "역배열",
         "sweep": "정배열로 바뀌면 롱 후보",
-        "cvd": "매도 전환",
+        "cvd": "매수 전환",
         "harmonic": "중립",
         "cloud": "구름 아래",
         "allowed": "숏만 가능",
-        "time": "06:03"
+        "time": "06:09"
       }
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.7483,
-      "chg": -2.196,
+      "price": 0.7501,
+      "chg": -1.999,
       "holding": false,
       "lastSignal": "12-25 00:00 롱 돌파 신호 확정",
       "view": {
@@ -150,13 +150,13 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "06:03"
+        "time": "06:09"
       }
     },
     {
       "symbol": "DOGEUSDT",
-      "price": 0.0462,
-      "chg": -1.556,
+      "price": 0.04629,
+      "chg": -1.511,
       "holding": false,
       "lastSignal": "12-29 20:00 숏 돌파 차단 · 일봉 하모닉 반대",
       "view": {
@@ -166,13 +166,13 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "06:03"
+        "time": "06:09"
       }
     },
     {
       "symbol": "BNBUSDT",
-      "price": 458.83,
-      "chg": -0.386,
+      "price": 459.19,
+      "chg": -0.356,
       "holding": false,
       "lastSignal": "",
       "view": {
@@ -182,7 +182,7 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "06:03"
+        "time": "06:09"
       }
     }
   ],
@@ -334,6 +334,6 @@
       "maxSameSide": 4
     }
   },
-  "btcPrice": 48054.4,
-  "btcChange": "-1.28%"
+  "btcPrice": 48105.6,
+  "btcChange": "-1.25%"
 }
