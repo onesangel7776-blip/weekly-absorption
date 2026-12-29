@@ -1,89 +1,89 @@
 {
   "version": "V5.1 REPLAY (MA+ICHIMOKU, EURO PROP)",
-  "date": "2026-12-26",
-  "updated_at_kst": "2026-12-26T11:27:03.431328+09:00",
+  "date": "2026-12-29",
+  "updated_at_kst": "2026-12-29T13:15:18.903708+09:00",
   "week_of": "2026-12-26",
   "capital_usd": 50000.0,
   "capital_krw": 67500000,
   "accounts": {
     "1m": {
-      "balance": 49615.53,
-      "hwm": 50000.0,
-      "total_pnl": -384.47,
-      "wins": 14,
-      "losses": 25,
-      "trades": 39,
+      "balance": 49233.65,
+      "hwm": 50164.57,
+      "total_pnl": -766.35,
+      "wins": 16,
+      "losses": 29,
+      "trades": 45,
       "blown": false,
       "blown_reason": "",
       "blown_date": "",
       "resets": 0,
       "reset_log": [],
-      "win_rate": 35.9,
+      "win_rate": 35.6,
       "loss_line": 48200.0
     },
     "2m": {
-      "balance": 49647.64,
-      "hwm": 50036.82,
-      "total_pnl": -352.36,
-      "wins": 12,
-      "losses": 20,
-      "trades": 32,
+      "balance": 50399.68,
+      "hwm": 50570.16,
+      "total_pnl": 399.68,
+      "wins": 13,
+      "losses": 21,
+      "trades": 34,
       "blown": false,
       "blown_reason": "",
       "blown_date": "",
       "resets": 0,
       "reset_log": [],
-      "win_rate": 37.5,
-      "loss_line": 48200.0
+      "win_rate": 38.2,
+      "loss_line": 48570.16
     },
     "3m": {
-      "balance": 49424.25,
+      "balance": 48995.84,
       "hwm": 50000.0,
-      "total_pnl": -575.75,
-      "wins": 9,
-      "losses": 16,
-      "trades": 25,
+      "total_pnl": -1004.16,
+      "wins": 10,
+      "losses": 20,
+      "trades": 30,
       "blown": false,
       "blown_reason": "",
       "blown_date": "",
       "resets": 0,
       "reset_log": [],
-      "win_rate": 36.0,
+      "win_rate": 33.3,
       "loss_line": 48200.0
     }
   },
   "tf_stats": {
     "1m": {
-      "trades": 39,
-      "wins": 14,
-      "win_rate": 35.9,
-      "pnl_usd": -384.47
+      "trades": 45,
+      "wins": 16,
+      "win_rate": 35.6,
+      "pnl_usd": -766.35
     },
     "2m": {
-      "trades": 32,
-      "wins": 12,
-      "win_rate": 37.5,
-      "pnl_usd": -352.36
+      "trades": 34,
+      "wins": 13,
+      "win_rate": 38.2,
+      "pnl_usd": 399.68
     },
     "3m": {
-      "trades": 25,
-      "wins": 9,
-      "win_rate": 36.0,
-      "pnl_usd": -575.75
+      "trades": 30,
+      "wins": 10,
+      "win_rate": 33.3,
+      "pnl_usd": -1004.15
     }
   },
   "best_tf_per_ticker": {
     "USO": {
-      "tf": "3m",
-      "win_rate": 33.3,
-      "pnl_usd": -442.2,
-      "trades": 15,
+      "tf": "2m",
+      "win_rate": 29.4,
+      "pnl_usd": -595.16,
+      "trades": 17,
       "by_tf": {
         "1m": {
-          "trades": 24,
+          "trades": 26,
           "wins": 7,
-          "pnl_usd": -548.52,
-          "win_rate": 29.2
+          "pnl_usd": -745.48,
+          "win_rate": 26.9
         },
         "2m": {
           "trades": 17,
@@ -92,10 +92,10 @@
           "win_rate": 29.4
         },
         "3m": {
-          "trades": 15,
+          "trades": 17,
           "wins": 5,
-          "pnl_usd": -442.2,
-          "win_rate": 33.3
+          "pnl_usd": -639.16,
+          "win_rate": 29.4
         }
       }
     },
@@ -150,12 +150,64 @@
           "win_rate": 50.0
         }
       }
+    },
+    "SLV": {
+      "tf": "2m",
+      "win_rate": 100.0,
+      "pnl_usd": 922.52,
+      "trades": 1,
+      "by_tf": {
+        "1m": {
+          "trades": 3,
+          "wins": 2,
+          "pnl_usd": 492.56,
+          "win_rate": 66.7
+        },
+        "2m": {
+          "trades": 1,
+          "wins": 1,
+          "pnl_usd": 922.52,
+          "win_rate": 100.0
+        },
+        "3m": {
+          "trades": 2,
+          "wins": 0,
+          "pnl_usd": -734.96,
+          "win_rate": 0.0
+        }
+      }
+    },
+    "QQQ": {
+      "tf": "3m",
+      "win_rate": 100.0,
+      "pnl_usd": 503.52,
+      "trades": 1,
+      "by_tf": {
+        "1m": {
+          "trades": 1,
+          "wins": 0,
+          "pnl_usd": -677.48,
+          "win_rate": 0.0
+        },
+        "2m": {
+          "trades": 1,
+          "wins": 0,
+          "pnl_usd": -170.48,
+          "win_rate": 0.0
+        },
+        "3m": {
+          "trades": 1,
+          "wins": 1,
+          "pnl_usd": 503.52,
+          "win_rate": 100.0
+        }
+      }
     }
   },
-  "balance_usd": 49562.47,
+  "balance_usd": 49543.06,
   "balance_note": "세 분봉 계좌(1m/2m/3m) 잔고 평균",
-  "total_pnl_usd": -1312.58,
-  "total_pnl_krw": -1771983,
+  "total_pnl_usd": -1370.83,
+  "total_pnl_krw": -1850620,
   "max_tickers": 4,
   "max_slots": 12,
   "account_blown": false,
@@ -188,7 +240,7 @@
     "entry": "MA2>4>8>16>32 + 일목(구름·전환/기준·선행스팬) 2봉 확인 + 거래량 + CVD(CLV 근사), 델타 과열 차단",
     "exit": "손절 -0.6% / 1차 익절 +0.8%(1계약) → 본전 손절, 전환선 역전·구름 이탈 청산"
   },
-  "news_status": "일정 조회 실패 → 차단 없이 진행",
+  "news_status": "ForexFactory 고영향 일정 적용",
   "targets": [
     {
       "ticker": "USO",
@@ -237,7 +289,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": "3m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "USO-2m",
@@ -248,7 +300,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": "3m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "USO-3m",
@@ -259,7 +311,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": "3m"
+      "best_tf_so_far": "2m"
     },
     {
       "id": "SLV-1m",
@@ -270,7 +322,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "2m"
     },
     {
       "id": "SLV-2m",
@@ -281,7 +333,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "2m"
     },
     {
       "id": "SLV-3m",
@@ -292,7 +344,7 @@
       "side": "SHORT",
       "bias": "SHORT",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "2m"
     },
     {
       "id": "QQQ-1m",
@@ -303,7 +355,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "3m"
     },
     {
       "id": "QQQ-2m",
@@ -314,7 +366,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "3m"
     },
     {
       "id": "QQQ-3m",
@@ -325,7 +377,7 @@
       "side": "LONG",
       "bias": "LONG",
       "date": "2026-12-26",
-      "best_tf_so_far": null
+      "best_tf_so_far": "3m"
     }
   ],
   "positions": [],
@@ -789,6 +841,72 @@
           "halt": "",
           "notes": [],
           "balance_after": 49424.25
+        }
+      }
+    },
+    {
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "replayed_at_kst": "2026-12-29T13:15:18.903708+09:00",
+      "targets": [
+        {
+          "ticker": "USO",
+          "bias": "SHORT",
+          "side": "SHORT",
+          "futures": "MCL"
+        },
+        {
+          "ticker": "SLV",
+          "bias": "SHORT",
+          "side": "SHORT",
+          "futures": "SIL"
+        },
+        {
+          "ticker": "QQQ",
+          "bias": "LONG",
+          "side": "LONG",
+          "futures": "MNQ"
+        }
+      ],
+      "by_tf": {
+        "1m": {
+          "pnl": -381.88,
+          "trades": 6,
+          "wins": 2,
+          "losses": 4,
+          "halt": "일일손실 $650 도달",
+          "notes": [
+            "SLV 19:02 델타 과열 진입 차단"
+          ],
+          "balance_after": 49233.65
+        },
+        "2m": {
+          "pnl": 752.04,
+          "trades": 2,
+          "wins": 1,
+          "losses": 1,
+          "halt": "일일수익 상한 $800 도달",
+          "notes": [],
+          "balance_after": 50399.68
+        },
+        "3m": {
+          "pnl": -428.41,
+          "trades": 5,
+          "wins": 1,
+          "losses": 4,
+          "halt": "일일손실 $650 도달",
+          "notes": [
+            "SLV 20:51 델타 과열 진입 차단",
+            "SLV 20:54 델타 과열 진입 차단",
+            "SLV 20:57 델타 과열 진입 차단",
+            "SLV 02:48 델타 과열 진입 차단",
+            "USO 09:39 델타 과열 진입 차단",
+            "USO 09:51 델타 과열 진입 차단",
+            "USO 09:54 델타 과열 진입 차단",
+            "SLV 11:27 델타 과열 진입 차단",
+            "SLV 11:30 델타 과열 진입 차단"
+          ],
+          "balance_after": 48995.84
         }
       }
     }
@@ -4321,6 +4439,475 @@
       "pnl_krw": 138402,
       "cost_usd": 2.48,
       "balance_after": 49424.25
+    },
+    {
+      "id": "2026-12-28-1m-USO-1",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 18:13",
+      "entry": 80.45999908,
+      "qty": 2,
+      "sl": 80.94,
+      "tp1": 79.82,
+      "exits": [
+        {
+          "time": "2026-12-27 20:50",
+          "price": 80.94,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-27 20:50",
+      "exit_price": 80.94,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 49517.05
+    },
+    {
+      "id": "2026-12-28-1m-SLV-2",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 20:33",
+      "entry": 42.58000183,
+      "qty": 2,
+      "sl": 42.835,
+      "tp1": 42.24,
+      "exits": [
+        {
+          "time": "2026-12-27 20:52",
+          "price": 42.24,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 338.76
+        },
+        {
+          "time": "2026-12-27 21:42",
+          "price": 42.27000046,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 308.76
+        }
+      ],
+      "exit_time": "2026-12-27 21:42",
+      "exit_price": 42.27000046,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 647.52,
+      "pnl_usd": 647.52,
+      "pnl_krw": 874156,
+      "cost_usd": 2.48,
+      "balance_after": 50164.57
+    },
+    {
+      "id": "2026-12-28-1m-USO-3",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 22:31",
+      "entry": 80.55999756,
+      "qty": 2,
+      "sl": 81.04,
+      "tp1": 79.92,
+      "exits": [
+        {
+          "time": "2026-12-27 22:54",
+          "price": 81.04,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-27 22:54",
+      "exit_price": 81.04,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132949,
+      "cost_usd": 2.48,
+      "balance_after": 50066.09
+    },
+    {
+      "id": "2026-12-28-1m-SLV-4",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 22:01",
+      "entry": 41.99000168,
+      "qty": 2,
+      "sl": 42.24,
+      "tp1": 41.655,
+      "exits": [
+        {
+          "time": "2026-12-27 23:41",
+          "price": 42.24,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -502.48
+        }
+      ],
+      "exit_time": "2026-12-27 23:41",
+      "exit_price": 42.24,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -502.48,
+      "pnl_usd": -502.48,
+      "pnl_krw": -678343,
+      "cost_usd": 2.48,
+      "balance_after": 49563.62
+    },
+    {
+      "id": "2026-12-28-1m-QQQ-5",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "data_symbol": "NQ=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "LONG",
+      "entry_time": "2026-12-27 21:32",
+      "entry": 28130.25,
+      "qty": 2,
+      "sl": 27961.5,
+      "tp1": 28355.25,
+      "exits": [
+        {
+          "time": "2026-12-28 02:18",
+          "price": 27961.5,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -677.48
+        }
+      ],
+      "exit_time": "2026-12-28 02:18",
+      "exit_price": 27961.5,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -677.48,
+      "pnl_usd": -677.48,
+      "pnl_krw": -914598,
+      "cost_usd": 2.48,
+      "balance_after": 48886.14
+    },
+    {
+      "id": "2026-12-28-1m-SLV-6",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "1m",
+      "family": "FATHER",
+      "side": "SHORT",
+      "entry_time": "2026-12-28 00:31",
+      "entry": 42.06999969,
+      "qty": 2,
+      "sl": 42.32,
+      "tp1": 41.735,
+      "exits": [
+        {
+          "time": "2026-12-28 02:18",
+          "price": 41.89500046,
+          "qty": 2,
+          "reason": "일일손실 정리",
+          "pnl_usd": 347.52
+        }
+      ],
+      "exit_time": "2026-12-28 02:18",
+      "exit_price": 41.89500046,
+      "exit_reason": "일일손실 정리",
+      "status": "CLOSED",
+      "pnl": 347.52,
+      "pnl_usd": 347.52,
+      "pnl_krw": 469150,
+      "cost_usd": 2.48,
+      "balance_after": 49233.65
+    },
+    {
+      "id": "2026-12-28-2m-SLV-1",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 20:46",
+      "entry": 42.52500153,
+      "qty": 2,
+      "sl": 42.78,
+      "tp1": 42.185,
+      "exits": [
+        {
+          "time": "2026-12-27 20:52",
+          "price": 42.185,
+          "qty": 1,
+          "reason": "1차 익절(TP1)",
+          "pnl_usd": 338.76
+        },
+        {
+          "time": "2026-12-27 23:24",
+          "price": 41.93999863,
+          "qty": 1,
+          "reason": "2차 익절(전환선 이탈)",
+          "pnl_usd": 583.76
+        }
+      ],
+      "exit_time": "2026-12-27 23:24",
+      "exit_price": 41.93999863,
+      "exit_reason": "2차 익절(전환선 이탈)",
+      "status": "CLOSED",
+      "pnl": 922.52,
+      "pnl_usd": 922.52,
+      "pnl_krw": 1245408,
+      "cost_usd": 2.48,
+      "balance_after": 50570.16
+    },
+    {
+      "id": "2026-12-28-2m-QQQ-2",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "data_symbol": "NQ=F",
+      "tf": "2m",
+      "family": "SON",
+      "side": "LONG",
+      "entry_time": "2026-12-27 22:46",
+      "entry": 28124.5,
+      "qty": 2,
+      "sl": 27955.75,
+      "tp1": 28349.5,
+      "exits": [
+        {
+          "time": "2026-12-27 23:24",
+          "price": 28082.5,
+          "qty": 2,
+          "reason": "일일수익 상한 정리",
+          "pnl_usd": -170.48
+        }
+      ],
+      "exit_time": "2026-12-27 23:24",
+      "exit_price": 28082.5,
+      "exit_reason": "일일수익 상한 정리",
+      "status": "CLOSED",
+      "pnl": -170.48,
+      "pnl_usd": -170.48,
+      "pnl_krw": -230148,
+      "cost_usd": 2.48,
+      "balance_after": 50399.68
+    },
+    {
+      "id": "2026-12-28-3m-USO-1",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "entry_time": "2026-12-27 19:48",
+      "entry": 79.91999817,
+      "qty": 2,
+      "sl": 80.4,
+      "tp1": 79.28,
+      "exits": [
+        {
+          "time": "2026-12-27 20:36",
+          "price": 80.4,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-27 20:36",
+      "exit_price": 80.4,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 49325.77
+    },
+    {
+      "id": "2026-12-28-3m-SLV-2",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "entry_time": "2026-12-28 07:36",
+      "entry": 41.81499863,
+      "qty": 2,
+      "sl": 42.065,
+      "tp1": 41.48,
+      "exits": [
+        {
+          "time": "2026-12-28 09:06",
+          "price": 42.065,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -502.48
+        }
+      ],
+      "exit_time": "2026-12-28 09:06",
+      "exit_price": 42.065,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -502.48,
+      "pnl_usd": -502.48,
+      "pnl_krw": -678352,
+      "cost_usd": 2.48,
+      "balance_after": 48823.29
+    },
+    {
+      "id": "2026-12-28-3m-USO-3",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "USO",
+      "futures": "MCL",
+      "data_symbol": "CL=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "entry_time": "2026-12-28 10:18",
+      "entry": 79.72000122,
+      "qty": 2,
+      "sl": 80.2,
+      "tp1": 79.08,
+      "exits": [
+        {
+          "time": "2026-12-28 15:09",
+          "price": 80.2,
+          "qty": 2,
+          "reason": "손절(SL)",
+          "pnl_usd": -98.48
+        }
+      ],
+      "exit_time": "2026-12-28 15:09",
+      "exit_price": 80.2,
+      "exit_reason": "손절(SL)",
+      "status": "CLOSED",
+      "pnl": -98.48,
+      "pnl_usd": -98.48,
+      "pnl_krw": -132948,
+      "cost_usd": 2.48,
+      "balance_after": 48724.81
+    },
+    {
+      "id": "2026-12-28-3m-QQQ-4",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "QQQ",
+      "futures": "MNQ",
+      "data_symbol": "NQ=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "LONG",
+      "entry_time": "2026-12-28 06:06",
+      "entry": 28026.25,
+      "qty": 2,
+      "sl": 27858.0,
+      "tp1": 28250.5,
+      "exits": [
+        {
+          "time": "2026-12-28 15:09",
+          "price": 28152.75,
+          "qty": 2,
+          "reason": "일일손실 정리",
+          "pnl_usd": 503.52
+        }
+      ],
+      "exit_time": "2026-12-28 15:09",
+      "exit_price": 28152.75,
+      "exit_reason": "일일손실 정리",
+      "status": "CLOSED",
+      "pnl": 503.52,
+      "pnl_usd": 503.52,
+      "pnl_krw": 679752,
+      "cost_usd": 2.48,
+      "balance_after": 49228.33
+    },
+    {
+      "id": "2026-12-28-3m-SLV-5",
+      "date": "2026-12-28",
+      "session_date": "2026-12-28",
+      "week_of": "2026-12-26",
+      "ticker": "SLV",
+      "futures": "SIL",
+      "data_symbol": "SI=F",
+      "tf": "3m",
+      "family": "DAUGHTER",
+      "side": "SHORT",
+      "entry_time": "2026-12-28 11:42",
+      "entry": 41.875,
+      "qty": 2,
+      "sl": 42.125,
+      "tp1": 41.54,
+      "exits": [
+        {
+          "time": "2026-12-28 15:09",
+          "price": 41.99000168,
+          "qty": 2,
+          "reason": "일일손실 정리",
+          "pnl_usd": -232.48
+        }
+      ],
+      "exit_time": "2026-12-28 15:09",
+      "exit_price": 41.99000168,
+      "exit_reason": "일일손실 정리",
+      "status": "CLOSED",
+      "pnl": -232.48,
+      "pnl_usd": -232.48,
+      "pnl_krw": -313853,
+      "cost_usd": 2.48,
+      "balance_after": 48995.84
     }
   ]
 }
