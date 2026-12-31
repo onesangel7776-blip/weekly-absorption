@@ -4,8 +4,8 @@
   "leverage": 10,
   "mode": "실전",
   "marginPct": 0.05,
-  "updated_at": "2026-12-31T18:11:44Z",
-  "updated_at_kst": "2027-01-01 03:11:44",
+  "updated_at": "2026-12-31T18:16:44Z",
+  "updated_at_kst": "2027-01-01 03:16:44",
   "cleanupStatus": "정상 작동중",
   "halted": false,
   "peak": 1202.44,
@@ -93,12 +93,12 @@
       "strategy": "1주일 돌파",
       "side": "SHORT",
       "entry": 0.7425,
-      "price": 0.7383,
+      "price": 0.7389,
       "qty": 265.5,
       "stop": 0.7757,
       "best": 0.7318,
-      "upnl": 1.12,
-      "upnlPct": 0.57,
+      "upnl": 0.96,
+      "upnlPct": 0.48,
       "entryTime": "12-31 03:00"
     },
     {
@@ -106,12 +106,12 @@
       "strategy": "1주일 돌파",
       "side": "LONG",
       "entry": 51464.6,
-      "price": 49135.0,
+      "price": 49113.1,
       "qty": 0.003,
       "stop": 48635.6,
       "best": 51740.0,
-      "upnl": -6.99,
-      "upnlPct": -4.53,
+      "upnl": -7.05,
+      "upnlPct": -4.57,
       "entryTime": "12-31 10:00"
     },
     {
@@ -119,12 +119,12 @@
       "strategy": "1주일 돌파",
       "side": "LONG",
       "entry": 1649.62,
-      "price": 1581.57,
+      "price": 1582.56,
       "qty": 0.119,
       "stop": 1560.25,
       "best": 1659.84,
-      "upnl": -8.1,
-      "upnlPct": -4.13,
+      "upnl": -7.98,
+      "upnlPct": -4.07,
       "entryTime": "12-31 10:00"
     },
     {
@@ -132,20 +132,20 @@
       "strategy": "1주일 돌파",
       "side": "LONG",
       "entry": 477.27,
-      "price": 461.79,
+      "price": 462.22,
       "qty": 0.41,
       "stop": 450.44,
       "best": 479.19,
-      "upnl": -6.35,
-      "upnlPct": -3.24,
+      "upnl": -6.17,
+      "upnlPct": -3.15,
       "entryTime": "12-31 13:00"
     }
   ],
   "coins": [
     {
       "symbol": "BTCUSDT",
-      "price": 49135.0,
-      "chg": 1.796,
+      "price": 49113.1,
+      "chg": 1.837,
       "holding": true,
       "lastSignal": "12-31 10:00 롱 돌파 신호 확정",
       "view": {
@@ -160,8 +160,8 @@
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1581.57,
-      "chg": 1.848,
+      "price": 1582.56,
+      "chg": 2.003,
       "holding": true,
       "lastSignal": "12-31 10:00 롱 돌파 신호 확정",
       "view": {
@@ -176,8 +176,8 @@
     },
     {
       "symbol": "SOLUSDT",
-      "price": 59.36,
-      "chg": 1.314,
+      "price": 59.4,
+      "chg": 1.4,
       "holding": false,
       "lastSignal": "12-30 14:48 롱 차단 · 1시간 일목 구름 반대",
       "view": {
@@ -187,13 +187,13 @@
         "harmonic": "중립",
         "cloud": "구름 아래",
         "allowed": "숏만 가능",
-        "time": "03:09"
+        "time": "03:15"
       }
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.7383,
-      "chg": -0.525,
+      "price": 0.7389,
+      "chg": -0.324,
       "holding": true,
       "lastSignal": "12-31 03:00 숏 돌파 신호 확정",
       "view": {
@@ -208,8 +208,8 @@
     },
     {
       "symbol": "DOGEUSDT",
-      "price": 0.04617,
-      "chg": 0.588,
+      "price": 0.04621,
+      "chg": 0.807,
       "holding": false,
       "lastSignal": "12-29 20:00 숏 돌파 차단 · 일봉 하모닉 반대",
       "view": {
@@ -219,13 +219,13 @@
         "harmonic": "롱",
         "cloud": "구름 아래",
         "allowed": "차단",
-        "time": "03:09"
+        "time": "03:15"
       }
     },
     {
       "symbol": "BNBUSDT",
-      "price": 461.79,
-      "chg": 1.463,
+      "price": 462.22,
+      "chg": 1.625,
       "holding": true,
       "lastSignal": "12-31 13:00 롱 돌파 신호 확정",
       "view": {
@@ -387,6 +387,6 @@
       "maxSameSide": 4
     }
   },
-  "btcPrice": 49135.0,
-  "btcChange": "+1.80%"
+  "btcPrice": 49113.1,
+  "btcChange": "+1.84%"
 }
