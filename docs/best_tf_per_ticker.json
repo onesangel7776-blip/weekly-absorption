@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "week_of": "2026-12-26",
   "topN_distinct": [
     "USO",
@@ -8,28 +8,28 @@
   ],
   "best_tf_per_ticker": {
     "USO": {
-      "tf": "2m",
-      "win_rate": 33.3,
-      "pnl_usd": -499.64,
-      "trades": 18,
+      "tf": "3m",
+      "win_rate": 35.0,
+      "pnl_usd": -435.6,
+      "trades": 20,
       "by_tf": {
         "1m": {
-          "trades": 27,
+          "trades": 28,
           "wins": 8,
-          "pnl_usd": -735.96,
-          "win_rate": 29.6
+          "pnl_usd": -768.44,
+          "win_rate": 28.6
         },
         "2m": {
-          "trades": 18,
-          "wins": 6,
-          "pnl_usd": -499.64,
-          "win_rate": 33.3
+          "trades": 20,
+          "wins": 7,
+          "pnl_usd": -584.6,
+          "win_rate": 35.0
         },
         "3m": {
-          "trades": 18,
-          "wins": 6,
-          "pnl_usd": -529.64,
-          "win_rate": 33.3
+          "trades": 20,
+          "wins": 7,
+          "pnl_usd": -435.6,
+          "win_rate": 35.0
         }
       }
     },
@@ -87,75 +87,75 @@
     },
     "SLV": {
       "tf": "2m",
-      "win_rate": 66.7,
-      "pnl_usd": 747.56,
-      "trades": 3,
+      "win_rate": 40.0,
+      "pnl_usd": -247.4,
+      "trades": 5,
       "by_tf": {
         "1m": {
-          "trades": 5,
+          "trades": 6,
           "wins": 2,
-          "pnl_usd": -532.4,
-          "win_rate": 40.0
+          "pnl_usd": -1024.88,
+          "win_rate": 33.3
         },
         "2m": {
-          "trades": 3,
+          "trades": 5,
           "wins": 2,
-          "pnl_usd": 747.56,
-          "win_rate": 66.7
+          "pnl_usd": -247.4,
+          "win_rate": 40.0
         },
         "3m": {
-          "trades": 4,
-          "wins": 0,
-          "pnl_usd": -1759.92,
-          "win_rate": 0.0
+          "trades": 7,
+          "wins": 1,
+          "pnl_usd": -2052.36,
+          "win_rate": 14.3
         }
       }
     },
     "QQQ": {
-      "tf": "3m",
-      "win_rate": 50.0,
-      "pnl_usd": -34.96,
-      "trades": 2,
+      "tf": "1m",
+      "win_rate": 66.7,
+      "pnl_usd": -355.44,
+      "trades": 3,
       "by_tf": {
         "1m": {
-          "trades": 2,
-          "wins": 1,
-          "pnl_usd": -479.96,
-          "win_rate": 50.0
+          "trades": 3,
+          "wins": 2,
+          "pnl_usd": -355.44,
+          "win_rate": 66.7
         },
         "2m": {
-          "trades": 2,
-          "wins": 0,
-          "pnl_usd": -850.96,
-          "win_rate": 0.0
+          "trades": 3,
+          "wins": 1,
+          "pnl_usd": -704.44,
+          "win_rate": 33.3
         },
         "3m": {
-          "trades": 2,
+          "trades": 3,
           "wins": 1,
-          "pnl_usd": -34.96,
-          "win_rate": 50.0
+          "pnl_usd": -710.44,
+          "win_rate": 33.3
         }
       }
     }
   },
   "tf_stats": {
     "1m": {
-      "trades": 49,
-      "wins": 18,
-      "win_rate": 36.7,
-      "pnl_usd": -1584.27
+      "trades": 52,
+      "wins": 19,
+      "win_rate": 36.5,
+      "pnl_usd": -1984.71
     },
     "2m": {
-      "trades": 38,
-      "wins": 15,
+      "trades": 43,
+      "wins": 17,
       "win_rate": 39.5,
-      "pnl_usd": -360.24
+      "pnl_usd": -1293.64
     },
     "3m": {
-      "trades": 34,
-      "wins": 11,
-      "win_rate": 32.4,
-      "pnl_usd": -2458.07
+      "trades": 40,
+      "wins": 13,
+      "win_rate": 32.5,
+      "pnl_usd": -3331.95
     }
   }
 }
