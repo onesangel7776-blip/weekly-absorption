@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-26",
-  "updated_at_kst": "2026-12-26T10:29:16.031580+09:00",
+  "date": "2027-01-02",
+  "updated_at_kst": "2027-01-02T11:08:22.162630+09:00",
   "selected_tickers": [
     "USO",
     "SLV",
-    "QQQ",
-    "EEM"
+    "CPER",
+    "GLD"
   ],
   "scalp_targets": [
     {
@@ -21,136 +21,69 @@
       "data_symbol": "SI=F"
     },
     {
-      "ticker": "QQQ",
-      "bias": "LONG",
-      "futures": "MNQ",
-      "data_symbol": "NQ=F"
-    }
-  ],
-  "scalp_skipped": [
+      "ticker": "CPER",
+      "bias": "SHORT",
+      "futures": "MHG",
+      "data_symbol": "HG=F"
+    },
     {
-      "ticker": "EEM",
-      "reason": "마이크로 선물 없음 (사용자 결정으로 제외)"
+      "ticker": "GLD",
+      "bias": "SHORT",
+      "futures": "MGC",
+      "data_symbol": "GC=F"
     }
   ],
+  "scalp_skipped": [],
   "data": {
     "USO": {
       "futures": "MCL",
       "yf_symbol": "CL=F",
-      "tf_1m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 80.669998,
-        "high": 80.68,
-        "low": 80.610001,
-        "close": 80.639999,
-        "prev_close": 80.68,
-        "volume": 196.0,
-        "bars_count": 209
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 80.669998,
-        "high": 80.68,
-        "low": 80.610001,
-        "close": 80.639999,
-        "prev_close": 80.68,
-        "volume": 196.0,
-        "bars_count": 105
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-24 12:57:00-05:00",
-        "open": 80.690002,
-        "high": 80.699997,
-        "low": 80.610001,
-        "close": 80.639999,
-        "prev_close": 80.690002,
-        "volume": 275.0,
-        "bars_count": 70
-      },
+      "tf_1m": null,
+      "tf_2m": null,
+      "tf_3m": null,
       "scalp_breakdown": {
-        "delta_cvd": 4.42,
-        "volume_flow": 5.34,
-        "short_structure": 9.03,
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
         "daily_trend": 5.0
       }
     },
     "SLV": {
       "futures": "SIL",
       "yf_symbol": "SI=F",
-      "tf_1m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 42.630001,
-        "high": 42.645,
-        "low": 42.625,
-        "close": 42.639999,
-        "prev_close": 42.630001,
-        "volume": 73.0,
-        "bars_count": 209
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 42.630001,
-        "high": 42.645,
-        "low": 42.625,
-        "close": 42.639999,
-        "prev_close": 42.630001,
-        "volume": 73.0,
-        "bars_count": 105
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-24 12:57:00-05:00",
-        "open": 42.630001,
-        "high": 42.645,
-        "low": 42.615002,
-        "close": 42.639999,
-        "prev_close": 42.625,
-        "volume": 86.0,
-        "bars_count": 70
-      },
+      "tf_1m": null,
+      "tf_2m": null,
+      "tf_3m": null,
       "scalp_breakdown": {
-        "delta_cvd": 4.0,
-        "volume_flow": 8.31,
-        "short_structure": 5.77,
-        "daily_trend": 5.0
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 8.0
       }
     },
-    "QQQ": {
-      "futures": "MNQ",
-      "yf_symbol": "NQ=F",
-      "tf_1m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 28250.75,
-        "high": 28266.5,
-        "low": 28249.25,
-        "close": 28262.5,
-        "prev_close": 28253.25,
-        "volume": 1091.0,
-        "bars_count": 209
-      },
-      "tf_2m": {
-        "bar_time": "2026-12-24 12:58:00-05:00",
-        "open": 28250.75,
-        "high": 28266.5,
-        "low": 28249.25,
-        "close": 28262.5,
-        "prev_close": 28253.25,
-        "volume": 1091.0,
-        "bars_count": 105
-      },
-      "tf_3m": {
-        "bar_time": "2026-12-24 12:57:00-05:00",
-        "open": 28237.25,
-        "high": 28266.5,
-        "low": 28228.25,
-        "close": 28262.5,
-        "prev_close": 28237.25,
-        "volume": 2221.0,
-        "bars_count": 70
-      },
+    "CPER": {
+      "futures": "MHG",
+      "yf_symbol": "HG=F",
+      "tf_1m": null,
+      "tf_2m": null,
+      "tf_3m": null,
       "scalp_breakdown": {
-        "delta_cvd": 5.83,
-        "volume_flow": 5.48,
-        "short_structure": 5.88,
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
+        "daily_trend": 2.0
+      }
+    },
+    "GLD": {
+      "futures": "MGC",
+      "yf_symbol": "GC=F",
+      "tf_1m": null,
+      "tf_2m": null,
+      "tf_3m": null,
+      "scalp_breakdown": {
+        "delta_cvd": null,
+        "volume_flow": null,
+        "short_structure": null,
         "daily_trend": 8.0
       }
     }
